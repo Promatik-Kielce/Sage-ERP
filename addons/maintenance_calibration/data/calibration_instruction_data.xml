@@ -1,0 +1,1507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Work instructions IS-MW-01..09 (text converted from the controlled documents) and the periodic
+         check of indicator tools. Points and limits encode the acceptance criteria of each instruction;
+         they are data and can be adjusted in Calibration > Configuration > Instructions. -->
+    <record id="instruction_is_mw_01" model="maintenance.calibration.instruction">
+        <field name="code">IS-MW-01</field>
+        <field name="name">Wzorcowanie wewnętrzne suwmiarek</field>
+        <field name="revision">1</field>
+        <field name="scheme">deviation</field>
+        <field name="reading_unit">mm</field>
+        <field name="readings_per_point" eval="1"/>
+        <field name="temp_tolerance" eval="2.0"/>
+        <field name="stabilization_hours" eval="2"/>
+        <field name="method_text">Metoda porównawcza z użyciem płytek wzorcowych</field>
+        <field name="content_html" type="html"><div><h4>1. Cel i zakres</h4>
+<p>Instrukcja określa sposób wykonywania okresowego wzorcowania wewnętrznego suwmiarek (noniuszowych, zegarowych oraz elektronicznych) w celu potwierdzenia ich zdatności do stosowania w kontroli jakości.</p>
+<h4>2. Wyposażenie pomiarowe (wzorce)</h4>
+<ul>
+<li>Zestaw płytek wzorcowych (klasa min. 0 lub 1) z aktualnym świadectwem wzorcowania zewnętrznego.</li>
+<li>Zestaw do wzorcowania suwmiarek</li>
+<li>Pierścień wzorcowy (opcjonalnie – do kontroli szczęk wewnętrznych) oraz płyta pomiarowa lub płaska płytka wzorcowa (do kontroli głębokościomierza).</li>
+<li>Szmatka bezpyłowa oraz benzyna ekstrakcyjna lub alkohol izopropylowy (IPA) do czyszczenia.</li>
+<li>Rękawiczki bawełniane (do ograniczenia nagrzewania płytek i suwmiarki od dłoni).</li>
+</ul>
+<h4>3. Warunki wykonania pomiaru</h4>
+<ul>
+<li>Temperatura w pomieszczeniu: 20 °C ± 2 °C (zalecana stabilizacja temperaturowa suwmiarki i płytek w tym samym pomieszczeniu przez min. 2 godziny przed pomiarem).</li>
+<li>Stanowisko czyste, dobrze oświetlone, wolne od wibracji i bezpośredniego nawiewu powietrza lub nasłonecznienia.</li>
+</ul>
+<h4>4. Przebieg wzorcowania</h4>
+<h5>A. Przygotowanie i ocena wizualna</h5>
+<ul>
+<li>Sprawdź stan techniczny suwmiarki: brak wyszczerbień i wgnieceń na szczękach, brak korozji, płynny przesuw suwaka bez zacięć, działająca śruba blokująca oraz czytelność podziałki lub wyświetlacza (w suwmiarkach elektronicznych w razie potrzeby wymień baterię).</li>
+<li>Oczyść powierzchnie pomiarowe szczęk, wysuwkę głębokościomierza oraz wybrane płytki wzorcowe szmatką zwilżoną środkiem czyszczącym i dokładnie osusz.</li>
+<li>Zsuń szczęki do pomiarów zewnętrznych i sprawdź:</li>
+<li>szczelinę świetlną (pod światło – nie powinien być widoczny prześwit między płaszczyznami pomiarowymi),</li>
+<li>wskazanie zerowe (w suwmiarkach elektronicznych naciśnij przycisk ZERO; w zegarowych skoryguj tarczę; w noniuszowych sprawdź pokrycie kreski „0”).</li>
+</ul>
+<h5>B. Pomiar zewnętrzny</h5>
+<ul>
+<li>Wybierz minimum 4–5 punktów pomiarowych rozłożonych równomiernie w całym zakresie pomiarowym suwmiarki (np. dla suwmiarki 0–150 mm: 10 mm, 30 mm, 70 mm, 100 mm, 150 mm).</li>
+<li>Umieść płytkę wzorcową prostopadle między szczękami do pomiarów zewnętrznych (w połowie długości części roboczej szczęk) i dosuń szczęki z umiarkowanym, powtarzalnym wyczuciem.</li>
+<li>Odczytaj wynik (przy suwmiarkach noniuszowych patrz prostopadle do podziałki, aby uniknąć błędu paralaksy) i zapisz w protokole.</li>
+<li>(Opcjonalnie) W jednym punkcie (np. 20 mm) wykonaj pomiar przy samym końcu szczęk oraz u ich nasady, aby sprawdzić równoległość i brak zużycia końcówek.</li>
+</ul>
+<h5>C. Pomiar wewnętrzny i głębokości</h5>
+<ul>
+<li>Szczęki wewnętrzne: Zmierz średnicę wzorcowego pierścienia lub wymiar wewnętrzny złożonych płytek wzorcowych z uchwytem (przynajmniej w 1 punkcie kontrolnym, np. 20 mm) i zapisz wynik.</li>
+<li>Głębokościomierz: Oprzyj płaską powierzchnię końcówki prowadnicy na płycie pomiarowej lub płytce wzorcowej, wysuń pręt głębokościomierza do oporu o podłoże (przynajmniej w 1 punkcie kontrolnym, np. 20 mm) i zapisz wynik.</li>
+</ul>
+<h4>5. Kryteria oceny (dopuszczalne błędy graniczne MPE)</h4>
+<p>Suwmiarkę uznaje się za zdatną do użytku, jeśli błąd wskazania (różnica między odczytem a wartością nominalną wzorca) w każdym badanym punkcie mieści się w dopuszczalnych granicach (wg normy DIN 862 / ISO 13385-1):</p>
+<ul>
+<li>Suwmiarka o rozdzielczości 0,01 mm lub 0,02 mm (zakres do 150 mm): ± 0,02 mm (dla zakresu 150–300 mm: ± 0,03 mm).</li>
+<li>Suwmiarka o rozdzielczości 0,05 mm (zakres do 150 mm): ± 0,05 mm.</li>
+</ul>
+<p>(Uwaga: W przypadku pomiaru szczękami wewnętrznymi dopuszcza się dodatkowo błąd wynikający z zaokrąglenia szczęk – zazwyczaj +0,01 mm / +0,02 mm, zgodnie z danymi producenta).</p>
+<h4>6. Postępowanie po pomiarze</h4>
+<ul>
+<li>Wynik pozytywny: Wypełnij protokół wzorcowania, zaktualizuj rejestr wyposażenia pomiarowego i naklej na suwmiarkę etykietę z datą ważności kolejnego wzorcowania.</li>
+<li>Wynik negatywny: Oznacz suwmiarkę czerwoną etykietą „NIEZDATNY / WYCOFANY Z UŻYCIA”, odizoluj od sprawnych narzędzi i przekaż do naprawy, kasacji lub przeklasyfikuj na narzędzie wskaźnikowe (jeśli odchyłka jest niewielka i stan techniczny na to pozwala).</li>
+</ul></div></field>
+    </record>
+    <record id="instruction_is_mw_01_point_01" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="10"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Stan techniczny: szczęki bez wyszczerbień, brak korozji, płynny przesuw, śruba blokująca, czytelny odczyt</field>
+    </record>
+    <record id="instruction_is_mw_01_point_02" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="20"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Szczelina świetlna przy zsuniętych szczękach</field>
+    </record>
+    <record id="instruction_is_mw_01_point_03" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="30"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+    </record>
+    <record id="instruction_is_mw_01_point_04" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="40"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="10"/>
+    </record>
+    <record id="instruction_is_mw_01_point_05" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="50"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="30"/>
+    </record>
+    <record id="instruction_is_mw_01_point_06" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="60"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="70"/>
+    </record>
+    <record id="instruction_is_mw_01_point_07" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="70"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="100"/>
+    </record>
+    <record id="instruction_is_mw_01_point_08" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="80"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="150"/>
+    </record>
+    <record id="instruction_is_mw_01_point_09" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="90"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="200"/>
+    </record>
+    <record id="instruction_is_mw_01_point_10" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="100"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="label">Szczęki wewnętrzne</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="20"/>
+    </record>
+    <record id="instruction_is_mw_01_point_11" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="110"/>
+        <field name="line_type">measure</field>
+        <field name="section">depth</field>
+        <field name="label">Głębokościomierz</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="20"/>
+    </record>
+    <record id="instruction_is_mw_01_point_12" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="120"/>
+        <field name="line_type">manual</field>
+        <field name="section">general</field>
+        <field name="label">Nierównoległość szczęk (koniec / nasada, 20 mm) [µm]</field>
+        <field name="limit_um" eval="20"/>
+        <field name="required" eval="False"/>
+    </record>
+    <record id="instruction_is_mw_01_limit_01" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="10"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="section">internal</field>
+        <field name="value_to" eval="150"/>
+        <field name="resolution_to" eval="0.02"/>
+        <field name="fixed_um" eval="30"/>
+    </record>
+    <record id="instruction_is_mw_01_limit_02" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="20"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="value_to" eval="150"/>
+        <field name="resolution_to" eval="0.02"/>
+        <field name="fixed_um" eval="20"/>
+    </record>
+    <record id="instruction_is_mw_01_limit_03" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="30"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="value_from" eval="150"/>
+        <field name="value_to" eval="300"/>
+        <field name="resolution_to" eval="0.02"/>
+        <field name="fixed_um" eval="30"/>
+    </record>
+    <record id="instruction_is_mw_01_limit_04" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_01"/>
+        <field name="sequence" eval="40"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="value_to" eval="150"/>
+        <field name="resolution_from" eval="0.03"/>
+        <field name="resolution_to" eval="0.05"/>
+        <field name="fixed_um" eval="50"/>
+    </record>
+    <record id="instruction_is_mw_02" model="maintenance.calibration.instruction">
+        <field name="code">IS-MW-02</field>
+        <field name="name">Wzorcowanie wewnętrzne mikrometrów zewnętrznych</field>
+        <field name="revision">1</field>
+        <field name="scheme">deviation</field>
+        <field name="reading_unit">mm</field>
+        <field name="readings_per_point" eval="1"/>
+        <field name="temp_tolerance" eval="2.0"/>
+        <field name="stabilization_hours" eval="2"/>
+        <field name="method_text">Metoda porównawcza z użyciem płytek wzorcowych</field>
+        <field name="content_html" type="html"><div><h4>1. Cel i zakres</h4>
+<p>Instrukcja określa sposób wykonywania okresowego wzorcowania wewnętrznego mikrometrów zewnętrznych (analogowych z podziałką noniuszową oraz elektronicznych) w celu potwierdzenia ich zdatności do stosowania w kontroli jakości.</p>
+<h4>2. Wyposażenie pomiarowe (wzorce)</h4>
+<ul>
+<li>Zestaw płytek wzorcowych (klasa min. 1 lub 2) z aktualnym świadectwem wzorcowania zewnętrznego.</li>
+<li>Wzorce nastawcze (tzw. wałeczki/pręty nastawcze) – dla mikrometrów o zakresie pomiarowym rozpoczynającym się powyżej 0 mm (np. 25–50 mm, 50–75 mm).</li>
+<li>Płaska płytka interferencyjna (opcjonalnie – do kontroli płaskości i równoległości powierzchni pomiarowych).</li>
+<li>Statyw do mikrometru (zalecany w celu wyeliminowania nagrzewania kabłąka od dłoni).</li>
+<li>Szmatka bezpyłowa oraz benzyna ekstrakcyjna lub alkohol izopropylowy (IPA) do czyszczenia.</li>
+<li>Rękawiczki bawełniane.</li>
+</ul>
+<h4>3. Warunki wykonania pomiaru</h4>
+<ul>
+<li>Temperatura w pomieszczeniu: 20 °C ± 1 °C (lub maksymalnie ± 2 °C; obowiązkowa stabilizacja temperaturowa mikrometru i płytek wzorcowych w tym samym pomieszczeniu przez min. 2–3 godziny przed pomiarem).</li>
+<li>Stanowisko czyste, dobrze oświetlone, wolne od wibracji, przeciągów i bezpośredniego nasłonecznienia.</li>
+</ul>
+<h4>4. Przebieg wzorcowania</h4>
+<h5>A. Przygotowanie i ocena wizualna</h5>
+<ul>
+<li>Sprawdź stan techniczny mikrometru: brak uszkodzeń i wgnieceń na powierzchniach pomiarowych (kowadełku i wrzecionie), brak korozji, płynny obrót bębna bez zacięć i luzów promieniowych, sprawne sprzęgiełko zapadkowe (grzechotka), działający zacisk wrzeciona oraz czytelność podziałki lub wyświetlacza (w mikrometrach elektronicznych wymień baterię w razie słabego kontrastu).</li>
+<li>Zamocuj mikrometr w statywie (lub chwytaj wyłącznie za okładziny izolacyjne na kabłąku).</li>
+<li>Oczyść powierzchnie pomiarowe mikrometru oraz wybrane płytki wzorcowe szmatką zwilżoną środkiem czyszczącym i osusz. (Powierzchnie pomiarowe mikrometru można dodatkowo przetrzeć czystą kartką papieru wsuniętą między zaciśnięte lekko powierzchnie i delikatnie wysuniętą).</li>
+</ul>
+<h5>B. Kontrola i ustawienie punktu zerowego</h5>
+<ul>
+<li>Dla mikrometrów o zakresie 0–25 mm: dosuń wrzeciono do kowadełka za pomocą sprzęgiełka zapadkowego (2–3 przeskoki).</li>
+<li>Dla mikrometrów o zakresie powyżej 25 mm (np. 25–50 mm): umieść między kowadełkiem a wrzecionem odpowiedni wzorzec nastawczy i dociśnij za pomocą sprzęgiełka zapadkowego.</li>
+<li>Sprawdź wskazanie początkowe:</li>
+<li>W mikrometrze elektronicznym: wyzeruj wskazanie przyciskiem ZERO / ORIGIN (lub ustaw wartość początkową wzorca nastawczego).</li>
+<li>W mikrometrze analogowym: kreska „0” na bębnie powinna pokrywać się ze wzdłużną kreską odniesienia na tulei. Jeśli odchyłka przekracza dopuszczalną tolerancję (zwykle &gt; 0,002 mm), wyreguluj tuleję kluczykiem nastawczym dostarczonym przez producenta.</li>
+</ul>
+<h5>C. Pomiar błędów wskazania</h5>
+<ul>
+<li>Wybierz minimum 5 punktów pomiarowych w zakresie roboczym śruby mikrometrycznej (skok 25 mm). Punkty muszą być dobrane tak, aby sprawdzać różne położenia kątowe bębna (nie pełne obroty co 0,5 mm!), np.:</li>
+<li>dla zakresu 0–25 mm: 2,5 mm; 5,1 mm; 10,3 mm; 17,6 mm; 25,0 mm (lub 2,5 mm; 7,7 mm; 12,9 mm; 18,1 mm; 25,0 mm).</li>
+<li>dla wyższych zakresów (np. 25–50 mm) dodaj odpowiednio wartość początkową zakresu (np. 27,5 mm; 30,1 mm itd.).</li>
+<li>Umieść płytkę wzorcową prostopadle między kowadełkiem a wrzecionem.</li>
+<li>Dokręcaj wrzeciono wyłącznie za pomocą sprzęgiełka zapadkowego (grzechotki) – wykonaj 2–3 równomierne przeskoki z tą samą prędkością.</li>
+<li>Odczytaj wynik i zapisz w protokole (nie zaciskaj blokady wrzeciona przed odczytem, jeśli wpływa ona na zmianę wskazania).</li>
+</ul>
+<h4>5. Kryteria oceny (dopuszczalne błędy graniczne MPE)</h4>
+<p>Mikrometr uznaje się za zdatny do użytku, jeśli błąd wskazania (różnica między odczytem a wartością nominalną płytki wzorcowej) w każdym badanym punkcie mieści się w granicach określonych przez normę DIN 863 / ISO 3611 (lub specyfikację producenta):</p>
+<ul>
+<li>Zakres 0–25 mm oraz 25–50 mm: ± 0,004 mm (4 µm).</li>
+<li>Zakres 50–75 mm oraz 75–100 mm: ± 0,005 mm (5 µm).</li>
+<li>Zakres 100–125 mm oraz 125–150 mm: ± 0,006 mm (6 µm).</li>
+</ul>
+<p>(Uwaga: W przypadku mikrometrów elektronicznych o rozdzielczości 0,001 mm dopuszczalny błąd graniczny według wielu producentów jest ostrzejszy i wynosi ± 0,002 mm dla zakresu 0–25 mm – zawsze zweryfikuj dokumentację konkretnego modelu).</p>
+<h4>6. Postępowanie po pomiarze</h4>
+<ul>
+<li>Wynik pozytywny: Wypełnij protokół wzorcowania, zaktualizuj rejestr wyposażenia pomiarowego, naklej na kabłąk etykietę z datą ważności kolejnego wzorcowania, a przed odłożeniem do pudełka pozostaw niewielką szczelinę między kowadełkiem a wrzecionem (ok. 1–2 mm) bez zaciskania blokady.</li>
+<li>Wynik negatywny: Oznacz mikrometr czerwoną etykietą „NIEZDATNY / WYCOFANY Z UŻYCIA”, odizoluj od sprawnych narzędzi i przekaż do serwisu/naprawy lub kasacji.</li>
+</ul></div></field>
+    </record>
+    <record id="instruction_is_mw_02_point_01" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_02"/>
+        <field name="sequence" eval="10"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Stan techniczny: kowadełko i wrzeciono, płynny obrót bębna, sprzęgiełko, zacisk, czytelny odczyt</field>
+    </record>
+    <record id="instruction_is_mw_02_point_02" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_02"/>
+        <field name="sequence" eval="20"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="label">Punkt zerowy / wzorzec nastawczy</field>
+        <field name="nominal_mode">offset</field>
+    </record>
+    <record id="instruction_is_mw_02_point_03" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_02"/>
+        <field name="sequence" eval="30"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">offset</field>
+        <field name="nominal" eval="2.5"/>
+    </record>
+    <record id="instruction_is_mw_02_point_04" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_02"/>
+        <field name="sequence" eval="40"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">offset</field>
+        <field name="nominal" eval="5.1"/>
+    </record>
+    <record id="instruction_is_mw_02_point_05" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_02"/>
+        <field name="sequence" eval="50"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">offset</field>
+        <field name="nominal" eval="10.3"/>
+    </record>
+    <record id="instruction_is_mw_02_point_06" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_02"/>
+        <field name="sequence" eval="60"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">offset</field>
+        <field name="nominal" eval="17.6"/>
+    </record>
+    <record id="instruction_is_mw_02_point_07" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_02"/>
+        <field name="sequence" eval="70"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">offset</field>
+        <field name="nominal" eval="25.0"/>
+    </record>
+    <record id="instruction_is_mw_02_limit_01" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_02"/>
+        <field name="sequence" eval="10"/>
+        <field name="kind">error</field>
+        <field name="basis">range_max</field>
+        <field name="value_to" eval="50"/>
+        <field name="fixed_um" eval="4"/>
+    </record>
+    <record id="instruction_is_mw_02_limit_02" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_02"/>
+        <field name="sequence" eval="20"/>
+        <field name="kind">error</field>
+        <field name="basis">range_max</field>
+        <field name="value_from" eval="50"/>
+        <field name="value_to" eval="100"/>
+        <field name="fixed_um" eval="5"/>
+    </record>
+    <record id="instruction_is_mw_02_limit_03" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_02"/>
+        <field name="sequence" eval="30"/>
+        <field name="kind">error</field>
+        <field name="basis">range_max</field>
+        <field name="value_from" eval="100"/>
+        <field name="value_to" eval="150"/>
+        <field name="fixed_um" eval="6"/>
+    </record>
+    <record id="instruction_is_mw_03" model="maintenance.calibration.instruction">
+        <field name="code">IS-MW-03</field>
+        <field name="name">Wzorcowanie wewnętrzne mikrometrów wewnętrznych</field>
+        <field name="revision">1</field>
+        <field name="scheme">deviation</field>
+        <field name="reading_unit">mm</field>
+        <field name="readings_per_point" eval="3"/>
+        <field name="temp_tolerance" eval="2.0"/>
+        <field name="stabilization_hours" eval="2"/>
+        <field name="method_text">Przy użyciu pierścieni wzorcowych</field>
+        <field name="content_html" type="html"><div><h4>Cel i zakres</h4>
+<ul>
+<li>Instrukcja określa sposób wykonywania okresowego wzorcowania wewnętrznego mikrometrów wewnętrznych (szczękowych, prętowych/rurowych dwupunktowych oraz trójpunktowych samocentrujących – analogowych i elektronicznych) w celu potwierdzenia ich zdatności do stosowania w kontroli jakości.</li>
+</ul>
+<h4>Wyposażenie pomiarowe (wzorce)</h4>
+<ul>
+<li>Pierścienie wzorcowe (klasa dokładności min. I lub A) z aktualnym świadectwem wzorcowania zewnętrznego – jako podstawowy wzorzec odniesienia.</li>
+<li>Zestaw płytek wzorcowych (klasa min. 1 lub 2) wraz z uchwytem i końcówkami pomiarowymi (szczękami wewnętrznymi) – dla mikrometrów dwupunktowych (alternatywnie do pierścieni).</li>
+<li>Statyw lub uchwyt izolujący (zalecany przy dłuższych przyrządach w celu wyeliminowania nagrzewania korpusu i przedłużaczy od dłoni).</li>
+<li>Szmatka bezpyłowa oraz benzyna ekstrakcyjna lub alkohol izopropylowy (IPA) do czyszczenia.</li>
+<li>Rękawiczki bawełniane.</li>
+</ul>
+<h4>Warunki wykonania pomiaru</h4>
+<ul>
+<li>Temperatura w pomieszczeniu: 20 °C ± 1 °C (lub maksymalnie ± 2 °C; obowiązkowa stabilizacja temperaturowa mikrometru oraz pierścieni lub płytek wzorcowych w tym samym pomieszczeniu przez min. 2–3 godziny przed pomiarem).</li>
+<li>Stanowisko czyste, dobrze oświetlone, wolne od wibracji, przeciągów i bezpośredniego nasłonecznienia.</li>
+</ul>
+<h4>Przebieg wzorcowania</h4>
+<ul>
+<li>A. Przygotowanie i ocena wizualna</li>
+<li>Sprawdź stan techniczny mikrometru: brak uszkodzeń i wgnieceń na powierzchniach pomiarowych (szczękach lub końcówkach pomiarowych), brak korozji, płynny obrót bębna i wysuw końcówek bez zacięć i luzów, sprawne sprzęgiełko zapadkowe (grzechotka), działający zacisk wrzeciona oraz czytelność podziałki lub wyświetlacza (w mikrometrach elektronicznych wymień baterię w razie słabego kontrastu).</li>
+<li>Używaj rękawiczek bawełnianych (lub chwytaj przyrząd wyłącznie za okładziny izolacyjne na korpusie lub przedłużaczach).</li>
+<li>Oczyść powierzchnie pomiarowe mikrometru oraz wewnętrzne powierzchnie pierścieni wzorcowych (lub płytek wzorcowych) szmatką zwilżoną środkiem czyszczącym i osusz.</li>
+<li>B. Kontrola i ustawienie punktu bazowego (zerowego)</li>
+<li>Wprowadź końcówki pomiarowe mikrometru do pierścienia wzorcowego (lub zmontowanego stosu płytek ze szczękami wewnętrznymi) odpowiadającego dolnej granicy zakresu pomiarowego (np. 5 mm dla zakresu 5–30 mm lub 20 mm dla zakresu 20–25 mm).</li>
+<li>Dla mikrometrów dwupunktowych (szczękowych/prętowych): delikatnie poruszaj przyrządem wahadłowo na boki oraz w górę i w dół w celu znalezienia maksymalnego wymiaru (osi średnicy otworu), jednocześnie dociskając wrzeciono za pomocą sprzęgiełka zapadkowego (2–3 przeskoki).</li>
+<li>Dla mikrometrów trójpunktowych: wprowadź głowicę pomiarową prostopadle w pierścień wzorcowy i dociśnij za pomocą sprzęgiełka zapadkowego (2–3 przeskoki) – przyrząd samocentruje się w otworze.</li>
+<li>Sprawdź wskazanie początkowe:</li>
+<li>W mikrometrze elektronicznym: ustaw wartość nominalną (lub rzeczywistą ze świadectwa) pierścienia wzorcowego przyciskiem PRESET / SET / ORIGIN.</li>
+<li>W mikrometrze analogowym: kreska odpowiadająca wartości pierścienia na bębnie powinna pokrywać się ze wzdłużną kreską odniesienia na tulei. Jeśli odchyłka przekracza dopuszczalną tolerancję (zwykle &gt; 0,002 mm), wyreguluj tuleję kluczykiem nastawczym dostarczonym przez producenta.</li>
+<li>C. Pomiar błędów wskazania</li>
+<li>Wybierz minimum 3 do 5 punktów pomiarowych rozłożonych równomiernie w całym zakresie roboczym śruby mikrometrycznej (np. dla zakresu 5–30 mm: 5 mm; 10 mm; 15 mm; 20 mm; 30 mm, a dla węższych zakresów jak 20–25 mm: 20 mm; 22,5 mm; 25 mm). Jeśli do mikrometru dołączone są przedłużacze, wykonaj pomiar kontrolny również z zamontowanym przedłużaczem.</li>
+<li>Wprowadź końcówki pomiarowe w odpowiedni pierścień wzorcowy (lub między szczęki ze stosem płytek wzorcowych).</li>
+<li>Dokręcaj wrzeciono wyłącznie za pomocą sprzęgiełka zapadkowego (grzechotki) – wykonaj 2–3 równomierne przeskoki z tą samą prędkością (w przyrządach dwupunktowych wykonaj lekki ruch wahadłowy w celu znalezienia maksimum).</li>
+<li>W każdym punkcie wykonaj 3 powtórzenia pomiaru (po każdym odczycie lekko cofnij wrzeciono, obróć mikrometr w pierścieniu o ok. 60°–90° i ponów pomiar).</li>
+<li>Odczytaj wynik i zapisz w protokole (nie zaciskaj blokady wrzeciona przed odczytem, jeśli wpływa ona na zmianę wskazania).</li>
+</ul>
+<h4>Kryteria oceny (dopuszczalne błędy graniczne MPE)</h4>
+<ul>
+<li>Mikrometr uznaje się za zdatny do użytku, jeśli błąd wskazania (różnica między średnim odczytem a wartością pierścienia lub płytek wzorcowych) w każdym badanym punkcie mieści się w granicach określonych przez normę DIN 863-4 / ISO 3611 (lub specyfikację producenta):</li>
+<li>Mikrometry dwupunktowe (szczękowe i prętowe), zakres 5–30 mm: ± 0,005 mm (5 µm).</li>
+<li>Mikrometry dwupunktowe (szczękowe i prętowe), zakres 30–50 mm: ± 0,006 mm (6 µm).</li>
+<li>Mikrometry dwupunktowe (szczękowe i prętowe), zakres 50–100 mm: ± 0,007 mm (7 µm).</li>
+<li>Mikrometry dwupunktowe (szczękowe i prętowe), zakres 100–150 mm: ± 0,008 mm (8 µm).</li>
+<li>Mikrometry trójpunktowe, zakres do 40 mm: ± 0,004 mm (4 µm).</li>
+<li>Mikrometry trójpunktowe, zakres 40–100 mm: ± 0,005 mm (5 µm).</li>
+<li>Mikrometry trójpunktowe, zakres 100–200 mm: ± 0,007 mm (7 µm).</li>
+<li>(Uwaga: W przypadku mikrometrów elektronicznych o rozdzielczości 0,001 mm dopuszczalny błąd graniczny według wielu producentów jest ostrzejszy – zawsze zweryfikuj dokumentację konkretnego modelu).</li>
+</ul>
+<h4>Postępowanie po pomiarze</h4>
+<ul>
+<li>Wynik pozytywny: Wypełnij protokół wzorcowania, zaktualizuj rejestr wyposażenia pomiarowego, naklej na korpus przyrządu etykietę z datą ważności kolejnego wzorcowania, a przed odłożeniem do pudełka cofnij lekko końcówki lub szczęki pomiarowe od pozycji skrajnej bez zaciskania blokady.</li>
+<li>Wynik negatywny: Oznacz mikrometr czerwoną etykietą „NIEZDATNY / WYCOFANY Z UŻYCIA”, odizoluj od sprawnych narzędzi i przekaż do serwisu/naprawy lub kasacji.</li>
+</ul></div></field>
+    </record>
+    <record id="instruction_is_mw_03_point_01" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="10"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Stan techniczny: końcówki pomiarowe, płynny obrót bębna, sprzęgiełko, zacisk, czytelny odczyt</field>
+    </record>
+    <record id="instruction_is_mw_03_point_02" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="20"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="10"/>
+    </record>
+    <record id="instruction_is_mw_03_point_03" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="30"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="20"/>
+    </record>
+    <record id="instruction_is_mw_03_point_04" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="40"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="35"/>
+    </record>
+    <record id="instruction_is_mw_03_point_05" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="50"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="65"/>
+    </record>
+    <record id="instruction_is_mw_03_point_06" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="60"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="80"/>
+    </record>
+    <record id="instruction_is_mw_03_limit_01" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="10"/>
+        <field name="kind">error</field>
+        <field name="basis">range_max</field>
+        <field name="class_code">3P</field>
+        <field name="value_to" eval="40"/>
+        <field name="fixed_um" eval="4"/>
+    </record>
+    <record id="instruction_is_mw_03_limit_02" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="20"/>
+        <field name="kind">error</field>
+        <field name="basis">range_max</field>
+        <field name="class_code">3P</field>
+        <field name="value_from" eval="40"/>
+        <field name="value_to" eval="100"/>
+        <field name="fixed_um" eval="5"/>
+    </record>
+    <record id="instruction_is_mw_03_limit_03" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="30"/>
+        <field name="kind">error</field>
+        <field name="basis">range_max</field>
+        <field name="class_code">3P</field>
+        <field name="value_from" eval="100"/>
+        <field name="value_to" eval="200"/>
+        <field name="fixed_um" eval="7"/>
+    </record>
+    <record id="instruction_is_mw_03_limit_04" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="40"/>
+        <field name="kind">error</field>
+        <field name="basis">range_max</field>
+        <field name="value_to" eval="30"/>
+        <field name="fixed_um" eval="5"/>
+    </record>
+    <record id="instruction_is_mw_03_limit_05" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="50"/>
+        <field name="kind">error</field>
+        <field name="basis">range_max</field>
+        <field name="value_from" eval="30"/>
+        <field name="value_to" eval="50"/>
+        <field name="fixed_um" eval="6"/>
+    </record>
+    <record id="instruction_is_mw_03_limit_06" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="60"/>
+        <field name="kind">error</field>
+        <field name="basis">range_max</field>
+        <field name="value_from" eval="50"/>
+        <field name="value_to" eval="100"/>
+        <field name="fixed_um" eval="7"/>
+    </record>
+    <record id="instruction_is_mw_03_limit_07" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_03"/>
+        <field name="sequence" eval="70"/>
+        <field name="kind">error</field>
+        <field name="basis">range_max</field>
+        <field name="value_from" eval="100"/>
+        <field name="value_to" eval="150"/>
+        <field name="fixed_um" eval="8"/>
+    </record>
+    <record id="instruction_is_mw_04" model="maintenance.calibration.instruction">
+        <field name="code">IS-MW-04</field>
+        <field name="name">Wzorcowanie wewnętrzne czujników zegarowych</field>
+        <field name="revision">1</field>
+        <field name="scheme">dial</field>
+        <field name="reading_unit">mm</field>
+        <field name="readings_per_point" eval="2"/>
+        <field name="temp_tolerance" eval="2.0"/>
+        <field name="stabilization_hours" eval="2"/>
+        <field name="method_text">Przy użyciu płytek wzorcowych klasy 0 (wznoszący / opadający)</field>
+        <field name="content_html" type="html"><div><h4>1. Cel i zakres</h4>
+<p>Instrukcja określa sposób wykonywania okresowego wzorcowania wewnętrznego czujników zegarowych (analogowych oraz elektronicznych – cyfrowych) w celu potwierdzenia ich zdatności do stosowania w kontroli jakości.</p>
+<h4>2. Wyposażenie pomiarowe (wzorce)</h4>
+<ul>
+<li>Zestaw płytek wzorcowych (klasa min. 1 lub 2) z aktualnym świadectwem wzorcowania zewnętrznego lub kalibrator do czujników zegarowych (głowica mikrometryczna o wysokiej dokładności zamocowana w statywie).</li>
+<li>Sztywny statyw pomiarowy z płytą granitową lub stalową (płaską i wolną od rys) z uchwytem o średnicy tulei mocującej Ø 8 mm (standard dla większości czujników).</li>
+<li>Szmatka bezpyłowa oraz benzyna ekstrakcyjna lub alkohol izopropylowy (IPA) do czyszczenia.</li>
+<li>Rękawiczki bawełniane.</li>
+</ul>
+<h4>3. Warunki wykonania pomiaru</h4>
+<ul>
+<li>Temperatura w pomieszczeniu: 20 °C ± 2 °C (zalecana stabilizacja temperaturowa czujnika i płytek wzorcowych w tym samym pomieszczeniu przez min. 2 godziny przed pomiarem).</li>
+<li>Stanowisko sztywne, stabilne, wolne od drgań i bezpośredniego nawiewu powietrza.</li>
+</ul>
+<h4>4. Przebieg wzorcowania</h4>
+<h5>A. Przygotowanie i ocena wizualna</h5>
+<ul>
+<li>Sprawdź stan techniczny czujnika: brak uszkodzeń i pęknięć szybki, brak korozji na trzpieniu pomiarowym, płynny ruch trzpienia bez zacięć (kilkukrotnie naciśnij trzpień lub podnieś go dźwigienką), sprawne obracanie tarczy z podziałką oraz pierścienia blokującego, brak skrzywienia wskazówki i pełna czytelność skali/wyświetlacza (w czujnikach elektronicznych wymień baterię w razie potrzeby).</li>
+<li>Sprawdź kulistą końcówkę pomiarową – nie może być starta na płasko ani wyszczerbiona; dokręć ją lekko palcami, aby wykluczyć luz.</li>
+<li>Oczyść końcówkę pomiarową czujnika, płytę bazową statywu oraz wybrane płytki wzorcowe szmatką zwilżoną środkiem czyszczącym i osusz.</li>
+<li>Zamocuj czujnik w uchwycie statywu za tuleję mocującą (nie ściskaj zbyt mocno tulei, aby nie zablokować ruchu trzpienia!) tak, aby oś trzpienia była ściśle prostopadła do powierzchni płyty bazowej.</li>
+</ul>
+<h5>B. Ustawienie punktu początkowego (napięcie wstępne)</h5>
+<ul>
+<li>Opuść czujnik na uchwycie statywu, aż końcówka dotknie płyty bazowej (lub płytki początkowej, np. 1,0 mm), i nadaj napięcie wstępne o wartości ok. 0,1–0,5 mm (w czujnikach analogowych ok. 1/4 do 1/2 obrotu dużej wskazówki).</li>
+<li>Wyzeruj czujnik:</li>
+<li>w czujniku analogowym: obróć tarczę tak, aby kreska „0” pokryła się ze wskazówką (patrz prostopadle do tarczy, aby uniknąć błędu paralaksy),</li>
+<li>w czujniku elektronicznym: naciśnij przycisk ZERO / ORIGIN.</li>
+<li>Delikatnie unieś i opuść trzpień 2–3 razy, aby sprawdzić powtarzalność powrotu do zera.</li>
+</ul>
+<h5>C. Pomiar błędów wskazania i histerezy</h5>
+<ul>
+<li>Wybierz minimum 5–6 punktów pomiarowych w całym zakresie pomiarowym czujnika (np. dla czujnika 0–10 mm o działce elementarnej 0,01 mm: 0,1 mm; 0,5 mm; 1,0 mm; 3,0 mm; 6,0 mm; 10,0 mm).</li>
+<li>Kierunek wznoszący (wciskanie trzpienia):</li>
+<li>Unieś ostrożnie trzpień czujnika, wsuń pierwszą płytkę wzorcową na płytę bazową pod końcówkę pomiarową i powoli, bez uderzania, opuść trzpień na środek płytki.</li>
+<li>Odczytaj wskazanie i zapisz w protokole.</li>
+<li>Powtórz czynność dla kolejnych coraz grubszych płytek aż do górnej granicy zakresu (np. 10 mm).</li>
+<li>Kierunek opadający (wysuwanie trzpienia – sprawdzenie histerezy/nawrotu):</li>
+<li>Po osiągnięciu maksymalnego punktu pomiarowego wykonuj pomiary w odwrotnej kolejności (zdejmując płytki na coraz mniejsze wartości: np. 6,0 mm; 3,0 mm; 1,0 mm; 0,5 mm; 0,1 mm; 0,0 mm) i zapisz wyniki w protokole.</li>
+<li>Sprawdzenie powtarzalności: W wybranym punkcie (np. 5,0 mm) wykonaj 5 kolejnych przyłożeń z tego samego kierunku – rozrzut wyników nie powinien przekraczać dopuszczalnej wartości.</li>
+</ul>
+<h4>5. Kryteria oceny (dopuszczalne błędy graniczne MPE)</h4>
+<p>Czujnik uznaje się za zdatny do użytku, jeśli uzyskane błędy mieszczą się w granicach określonych przez normę DIN 878 / ISO 463 (lub specyfikację producenta). Przykładowe wartości dla standardowego czujnika zegarowego o działce elementarnej 0,01 mm i zakresie 0–10 mm:</p>
+<ul>
+<li>Całkowity błąd wskazania w pełnym zakresie pomiarowym (kierunek wznoszący): ≤ 0,015 mm (15 µm).</li>
+<li>Błąd wskazania na odcinku 0,1 mm (tzw. błąd miejscowy): ≤ 0,005 mm (5 µm).</li>
+<li>Błąd nawrotu (histereza) – różnica między wskazaniem przy wciskaniu i wysuwaniu trzpienia w tym samym punkcie: ≤ 0,003 mm (3 µm).</li>
+<li>Powtarzalność wskazań: ≤ 0,003 mm (3 µm).</li>
+</ul>
+<p>(Uwaga: Dla czujników o dokładności 0,001 mm lub o zwiększonym zakresie np. 0–30 mm czy 0–50 mm należy stosować wartości z karty katalogowej producenta lub odpowiedniej tabeli normy ISO 463).</p>
+<h4>6. Postępowanie po pomiarze</h4>
+<ul>
+<li>Wynik pozytywny: Wypełnij protokół wzorcowania, zaktualizuj rejestr wyposażenia pomiarowego, naklej na obudowę czujnika (lub etui) etykietę z datą ważności kolejnego wzorcowania, a na czas przechowywania zabezpiecz trzpień</li>
+<li>Wynik negatywny: Oznacz czujnik czerwoną etykietą „NIEZDATNY / WYCOFANY Z UŻYCIA”, odizoluj od sprawnych przyrządów i przekaż do serwisu/naprawy lub kasacji.</li>
+</ul></div></field>
+    </record>
+    <record id="instruction_is_mw_04_point_01" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="10"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Stan techniczny: szybka, trzpień, tarcza, wskazówka, końcówka kulista</field>
+    </record>
+    <record id="instruction_is_mw_04_point_02" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="20"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="0.1"/>
+    </record>
+    <record id="instruction_is_mw_04_point_03" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="30"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="0.5"/>
+    </record>
+    <record id="instruction_is_mw_04_point_04" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="40"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="1.0"/>
+    </record>
+    <record id="instruction_is_mw_04_point_05" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="50"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="3.0"/>
+    </record>
+    <record id="instruction_is_mw_04_point_06" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="60"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="6.0"/>
+    </record>
+    <record id="instruction_is_mw_04_point_07" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="70"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="10.0"/>
+    </record>
+    <record id="instruction_is_mw_04_point_08" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="80"/>
+        <field name="line_type">repeatability</field>
+        <field name="section">general</field>
+        <field name="label">Powtarzalność (5 przyłożeń)</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="5.0"/>
+        <field name="readings" eval="5"/>
+    </record>
+    <record id="instruction_is_mw_04_limit_01" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="10"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="resolution_from" eval="0.005"/>
+        <field name="resolution_to" eval="0.01"/>
+        <field name="fixed_um" eval="15"/>
+    </record>
+    <record id="instruction_is_mw_04_limit_02" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="20"/>
+        <field name="kind">span</field>
+        <field name="basis">nominal</field>
+        <field name="resolution_from" eval="0.005"/>
+        <field name="resolution_to" eval="0.01"/>
+        <field name="fixed_um" eval="15"/>
+    </record>
+    <record id="instruction_is_mw_04_limit_03" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="30"/>
+        <field name="kind">local</field>
+        <field name="basis">nominal</field>
+        <field name="resolution_from" eval="0.005"/>
+        <field name="resolution_to" eval="0.01"/>
+        <field name="fixed_um" eval="5"/>
+    </record>
+    <record id="instruction_is_mw_04_limit_04" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="40"/>
+        <field name="kind">hysteresis</field>
+        <field name="basis">nominal</field>
+        <field name="resolution_from" eval="0.005"/>
+        <field name="resolution_to" eval="0.01"/>
+        <field name="fixed_um" eval="3"/>
+    </record>
+    <record id="instruction_is_mw_04_limit_05" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_04"/>
+        <field name="sequence" eval="50"/>
+        <field name="kind">repeatability</field>
+        <field name="basis">nominal</field>
+        <field name="resolution_from" eval="0.005"/>
+        <field name="resolution_to" eval="0.01"/>
+        <field name="fixed_um" eval="3"/>
+    </record>
+    <record id="instruction_is_mw_05" model="maintenance.calibration.instruction">
+        <field name="code">IS-MW-05</field>
+        <field name="name">Wzorcowanie wewnętrzne wysokościomierza Trimos V7-700</field>
+        <field name="revision">1</field>
+        <field name="scheme">deviation</field>
+        <field name="reading_unit">mm</field>
+        <field name="readings_per_point" eval="3"/>
+        <field name="temp_tolerance" eval="2.0"/>
+        <field name="stabilization_hours" eval="4"/>
+        <field name="humidity_required" eval="True"/>
+        <field name="decision_rule_u" eval="True"/>
+        <field name="method_text">Przy użyciu płytek wzorcowych klasy 0 na płycie granitowej</field>
+        <field name="content_html" type="html"><div><ul>
+<li>Obiekt wzorcowania: Wysokościomierz elektroniczny Trimos V7-700 (zakres 0–711 mm, rozdzielczość 0,0001 mm)</li>
+<li>Dokumenty odniesienia: Norma PN-EN ISO 13225, Instrukcja obsługi Trimos V7, Wymagania ISO 9001 / IATF 16949</li>
+</ul>
+<h4>1. Cel i zakres stosowania</h4>
+<p>Instrukcja określa metodykę, wyposażenie pomiarowe, warunki środowiskowe oraz kryteria akceptacji przy wykonywaniu okresowego wzorcowania wewnętrznego wysokościomierza cyfrowego Trimos V7-700.</p>
+<h4>2. Wyposażenie kontrolno-pomiarowe (wzorce)</h4>
+<p>Do przeprowadzenia wzorcowania wymagane jest użycie wzorców posiadających aktualne świadectwa wzorcowania (spójność pomiarowa):</p>
+<ul>
+<li>Płyta pomiarowa granitowa: klasa dokładności min. 00 lub 0 (wg DIN 876).</li>
+<li>Zestaw płytek wzorcowych stalowych lub ceramicznych: klasa dokładności min. 0 lub 1 (wg ISO 3650) oraz uchwyt do płytek wzorcowych (do 700 mm) LUB wzorzec schodkowy (np. Koba-step / Mitutoyo Cera Step Master).</li>
+<li>Trzpień wzorcowy (wałek): o znanej, wywzorcowanej średnicy (do sprawdzania powtarzalności dwukierunkowej Ø).</li>
+<li>Czujnik zegarowy / diodowy: o działce elementarnej 0,001 mm (opcjonalnie do kontroli odchyłki prostopadłości).</li>
+<li>Termometr i higrometr: rozdzielczość min. 0,1 °C.</li>
+<li>Środki czystości: benzyna ekstrakcyjna lub alkohol izopropylowy (IPA), ściereczki bezpyłowe.</li>
+</ul>
+<h4>3. Warunki środowiskowe i przygotowanie do pracy</h4>
+<ul>
+<li>Temperatura otoczenia: 20 °C ± 1 °C (zalecana) lub 20 °C ± 2 °C (dopuszczalna dla warunków warsztatowych – należy uwzględnić poprawkę w budżecie niepewności).</li>
+<li>Stabilizacja termiczna: Wzorce oraz wysokościomierz muszą przebywać w pomieszczeniu pomiarowym przez minimum 4 godziny przed rozpoczęciem czynności.</li>
+<li>Przygotowanie stanowiska:</li>
+<li>Dokładnie oczyścić płytę granitową, stopę wysokościomierza (w tym dysze poduszki powietrznej, jeśli jest używana), końcówkę pomiarową (standardowa kulka Ø 4 mm) oraz powierzchnie pomiarowe płytek wzorcowych.</li>
+<li>Sprawdzić płynność przesuwu karetki w całym zakresie (0–700 mm) oraz działanie poduszki powietrznej.</li>
+<li>Ustawić rozdzielczość wyświetlacza na 0,0001 mm.</li>
+</ul>
+<h4>4. Przebieg wzorcowania</h4>
+<h5>Krok 1: Wyzerowanie przyrządu (Punkt odniesienia)</h5>
+<ul>
+<li>Opuścić końcówkę pomiarową (kulkę) do bezpośredniego styku z płytą granitową.</li>
+<li>Użyć wbudowanej funkcji wykrywania punktu styku (stała siła nacisku pomiarowego).</li>
+<li>Wyzerować wskazanie na wyświetlaczu (0.0000 mm).</li>
+<li>Powtórzyć czynność trzykrotnie, aby upewnić się, że punkt zerowy jest stabilny (odchyłka ≤ 0,001 mm).</li>
+</ul>
+<h5>Krok 2: Wyznaczenie błędu wskazania (BMPE)</h5>
+<ul>
+<li>Dobrać punkty pomiarowe pokrywające cały zakres roboczy przyrządu (min. 6–8 punktów), np.: 10 mm, 50 mm, 100 mm, 200 mm, 350 mm, 500 mm, 600 mm, 700 mm.</li>
+<li>Ustawić pierwszy wzorzec (płytkę wzorcową lub stopień wzorca schodkowego) na płycie granitowej w bezpośrednim sąsiedztwie kolumny wysokościomierza (aby zminimalizować błąd Abbego).</li>
+<li>Najechać końcówką pomiarową od góry na powierzchnię pomiarową wzorca i odczytać wynik po ustabilizowaniu wskazania.</li>
+<li>Wykonać po 3 pomiary dla każdej nominalnej wysokości L, cofając karetkę o kilka milimetrów przed każdym kolejnym najazdem.</li>
+<li>Zanotować wyniki w Karcie Wzorcowania.</li>
+</ul>
+<h5>Krok 3: Wyznaczenie błędu powtarzalności (RMPE)</h5>
+<ul>
+<li>Powtarzalność jednokierunkowa: Wykonać serię 10 kolejnych pomiarów jednej wybranej wysokości (np. płytki 100 mm lub 350 mm) w tym samym kierunku, z tym samym naciskiem.</li>
+<li>Powtarzalność dwukierunkowa (Ø): Wykorzystując funkcję pomiaru średnicy w Trimos V7, wykonać 5 pomiarów wywzorcowanego trzpienia (wałka) zamocowanego na płycie pomiarowej.</li>
+</ul>
+<h5>Krok 4: Sprawdzenie prostopadłości (SMPE – opcjonalnie, zalecane raz w roku)</h5>
+<ul>
+<li>Zamocować czujnik zegarowy (0,001 mm) w uchwycie karetki wysokościomierza.</li>
+<li>Oprzeć końcówkę czujnika o pionową krawędź wzorcowego kątownika granitowego lub stalowego (klasa 00) ustawionego na płycie.</li>
+<li>Przesunąć karetkę od 0 do 700 mm i odczytać maksymalną różnicę wskazań czujnika.</li>
+</ul>
+<h4>5. Opracowanie wyników i kryteria akceptacji (MPE)</h4>
+<p>Dla każdego punktu pomiarowego obliczyć błąd wskazania E:</p>
+<p>E = X<sub>śr</sub> − L<sub>rzecz</sub></p>
+<p>gdzie:</p>
+<ul>
+<li>X<sub>śr</sub> – średnia arytmetyczna z 3 pomiarów na wysokościomierzu,</li>
+<li>L<sub>rzecz</sub> – rzeczywista długość wzorca odczytana z jego świadectwa wzorcowania.</li>
+</ul>
+<h4>Tabela wartości granicznych (wg specyfikacji Trimos V7-700)</h4>
+<table class="table table-sm table-bordered"><tr><th>Parametr metrologiczny</th><th>Wzór / Wartość graniczna</th><th>Przykładowe wartości dopuszczalne</th></tr><tr><td>Maksymalny błąd wskazania (BMPE)</td><td>± (2 + L/400) µm</td><td>• L = 10 mm → ± 2,03 µm<br/>• L = 100 mm → ± 2,25 µm<br/>• L = 350 mm → ± 2,88 µm<br/>• L = 500 mm → ± 3,25 µm<br/>• L = 700 mm → ± 3,75 µm</td></tr><tr><td>Powtarzalność jednokierunkowa (RMPE, 2s)</td><td>≤ 1,0 µm</td><td>Rozstęp lub 2σ z 10 pomiarów ≤ 0,0010 mm</td></tr><tr><td>Powtarzalność średnicy Ø (RMPE)</td><td>≤ 2,0 µm</td><td>Rozstęp z 5 pomiarów średnicy ≤ 0,0020 mm</td></tr><tr><td>Błąd prostopadłości czołowej (SMPE)</td><td>≤ 8,0 µm</td><td>Odchyłka na długości 700 mm ≤ 0,008 mm</td></tr></table>
+<p>Uwaga: Zgodnie z zasadą podejmowania decyzji (np. wg ISO 14253-1 lub ILAC-G8), wartość bezwzględna błędu powiększona o rozszerzoną niepewność pomiaru (|E| + U) nie powinna przekraczać wartości MPE.</p>
+<h4>6. Postępowanie w przypadku niezgodności</h4>
+<ul>
+<li>Jeżeli wyniki przekraczają dopuszczalne wartości MPE, należy powtórzyć czyszczenie płyty, wzorców oraz końcówki pomiarowej, sprawdzić dokręcenie uchwytu sondy i ponowić pomiar.</li>
+<li>Jeżeli odchyłka nadal występuje, przyrząd należy oznaczyć statusem „WYCOFANY Z UŻYTKOWANIA / USZKODZONY”, zablokować możliwość jego użycia na produkcji i przekazać do autoryzowanego serwisu Trimos w celu regulacji (liniowości/geometrii) oraz ponownego wzorcowania.</li>
+</ul>
+<h4>7. Dokumentowanie</h4>
+<p>Wyniki wzorcowania zapisuje się w Świadectwie Wzorcowania Wewnętrznego, które musi zawierać:</p>
+<ul>
+<li>Identyfikację przyrządu (nr fabryczny, nr inwentarzowy),</li>
+<li>Wykaz użytych wzorców (numery świadectw),</li>
+<li>Temperaturę i wilgotność podczas pomiaru,</li>
+<li>Tabelę wyników (wartość wzorca, wskazanie średnie, błąd, niepewność, MPE),</li>
+<li>Orzeczenie o zgodności (ZGODNY / NIEZGODNY), datę oraz podpis osoby wykonującej wzorcowanie.</li>
+</ul></div></field>
+    </record>
+    <record id="instruction_is_mw_05_point_01" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="10"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Czystość płyty, stopy i końcówki pomiarowej; płynny przesuw karetki; poduszka powietrzna</field>
+    </record>
+    <record id="instruction_is_mw_05_point_02" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="20"/>
+        <field name="line_type">manual</field>
+        <field name="section">general</field>
+        <field name="label">Stabilność punktu zerowego (3 × zerowanie) [µm]</field>
+        <field name="limit_um" eval="1"/>
+    </record>
+    <record id="instruction_is_mw_05_point_03" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="30"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="10"/>
+    </record>
+    <record id="instruction_is_mw_05_point_04" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="40"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="50"/>
+    </record>
+    <record id="instruction_is_mw_05_point_05" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="50"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="100"/>
+    </record>
+    <record id="instruction_is_mw_05_point_06" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="60"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="200"/>
+    </record>
+    <record id="instruction_is_mw_05_point_07" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="70"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="350"/>
+    </record>
+    <record id="instruction_is_mw_05_point_08" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="80"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="500"/>
+    </record>
+    <record id="instruction_is_mw_05_point_09" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="90"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="600"/>
+    </record>
+    <record id="instruction_is_mw_05_point_10" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="100"/>
+        <field name="line_type">measure</field>
+        <field name="section">external</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="700"/>
+    </record>
+    <record id="instruction_is_mw_05_point_11" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="110"/>
+        <field name="line_type">repeatability</field>
+        <field name="section">general</field>
+        <field name="label">Powtarzalność jednokierunkowa (10 pomiarów)</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="nominal" eval="100"/>
+        <field name="readings" eval="10"/>
+    </record>
+    <record id="instruction_is_mw_05_point_12" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="120"/>
+        <field name="line_type">repeatability</field>
+        <field name="section">diameter</field>
+        <field name="label">Powtarzalność średnicy Ø (5 pomiarów trzpienia)</field>
+        <field name="nominal_mode">absolute</field>
+        <field name="readings" eval="5"/>
+    </record>
+    <record id="instruction_is_mw_05_point_13" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="130"/>
+        <field name="line_type">manual</field>
+        <field name="section">general</field>
+        <field name="label">Prostopadłość na długości 700 mm (raz w roku) [µm]</field>
+        <field name="limit_um" eval="8"/>
+        <field name="required" eval="False"/>
+    </record>
+    <record id="instruction_is_mw_05_limit_01" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="10"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="fixed_um" eval="2"/>
+        <field name="per_mm_um" eval="0.0025"/>
+    </record>
+    <record id="instruction_is_mw_05_limit_02" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="20"/>
+        <field name="kind">repeatability</field>
+        <field name="basis">nominal</field>
+        <field name="section">general</field>
+        <field name="fixed_um" eval="1"/>
+    </record>
+    <record id="instruction_is_mw_05_limit_03" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_05"/>
+        <field name="sequence" eval="30"/>
+        <field name="kind">repeatability</field>
+        <field name="basis">nominal</field>
+        <field name="section">diameter</field>
+        <field name="fixed_um" eval="2"/>
+    </record>
+    <record id="instruction_is_mw_06" model="maintenance.calibration.instruction">
+        <field name="code">IS-MW-06</field>
+        <field name="name">Wzorcowanie wewnętrzne średnicówek 3-punktowych</field>
+        <field name="revision">1</field>
+        <field name="scheme">deviation</field>
+        <field name="reading_unit">mm</field>
+        <field name="readings_per_point" eval="3"/>
+        <field name="temp_tolerance" eval="2.0"/>
+        <field name="stabilization_hours" eval="2"/>
+        <field name="method_text">Przy użyciu pierścieni wzorcowych</field>
+        <field name="content_html" type="html"><div><h4>1. Cel i zakres</h4>
+<p>Instrukcja określa sposób wykonywania okresowego wzorcowania wewnętrznego średnicówek mikrometrycznych 3-punktowych (analogowych oraz elektronicznych – cyfrowych) w celu potwierdzenia ich zdatności do stosowania w kontroli jakości.</p>
+<h4>2. Wyposażenie pomiarowe (wzorce)</h4>
+<ul>
+<li>Pierścienie wzorcowe z aktualnym świadectwem wzorcowania zewnętrznego (klasa dokładności odpowiednia do dokładności średnicówki, o wartościach nominalnych pokrywających zakres pomiarowy głowicy – minimum 2–3 pierścienie na głowicę: początek, środek i koniec zakresu).</li>
+<li>Ewentualnie przedłużka (jeśli jest stosowana razem ze średnicówką w produkcji).</li>
+<li>Rękawiczki bawełniane (konieczne ze względu na wysoką wrażliwość pierścieni i głowic na ciepło dłoni).</li>
+<li>Szmatka bezpyłowa oraz benzyna ekstrakcyjna lub alkohol izopropylowy (IPA) do czyszczenia.</li>
+</ul>
+<h4>3. Warunki wykonania pomiaru</h4>
+<ul>
+<li>Temperatura w pomieszczeniu: 20 °C ± 1 °C (lub maksymalnie ± 2 °C; obowiązkowa stabilizacja temperaturowa średnicówki oraz pierścieni wzorcowych na jednej płycie/stole przez min. 2–3 godziny przed pomiarem).</li>
+<li>Stanowisko czyste, wolne od drgań, przeciągów i bezpośredniego nasłonecznienia.</li>
+</ul>
+<h4>4. Przebieg wzorcowania</h4>
+<h5>A. Przygotowanie i ocena wizualna</h5>
+<ul>
+<li>Sprawdź stan techniczny średnicówki: brak wyszczerbień, wgnieceń i zużycia na trzech kowadełkach (szczękach pomiarowych), płynny wysuw i powrót kowadełek bez zacięć, sprawne sprzęgiełko zapadkowe (grzechotka), brak luzów na połączeniu głowicy z bębnem/przedłużką oraz czytelność podziałki lub wyświetlacza (w średnicówkach elektronicznych wymień baterię w razie potrzeby).</li>
+<li>Sprawdź pierścienie wzorcowe pod kątem braku rys, wgnieceń i korozji na powierzchni wewnętrznej.</li>
+<li>Dokładnie oczyść kowadełka średnicówki oraz powierzchnie wewnętrzne pierścieni wzorcowych szmatką zwilżoną środkiem czyszczącym i odczekaj kilka minut do wyrównania temperatury po odparowaniu rozpuszczalnika.</li>
+</ul>
+<h5>B. Nastawienie (zerowanie) na pierścieniu wzorcowym</h5>
+<ul>
+<li>Wprowadź cofniętą głowicę pomiarową do pierwszego (bazowego) pierścienia wzorcowego – najlepiej na głębokość równą połowie wysokości pierścienia, zachowując prostopadłość osi średnicówki do czoła pierścienia.</li>
+<li>Rozsuń kowadełka za pomocą sprzęgiełka zapadkowego (grzechotki), lekko poruszając średnicówką na boki (centrowanie samoczynne), i wykonaj 2–3 przeskoki sprzęgiełka.</li>
+<li>Ustaw wartość nominalną pierścienia (z uwzględnieniem ewentualnej odchyłki ze świadectwa wzorcowania pierścienia):</li>
+<li>w średnicówce elektronicznej</li>
+</ul>
+<p>: wprowadź wartość nominalną pierścienia jako punkt odniesienia (PRESET / SET),</p>
+<ul>
+<li>w średnicówce analogowej: sprawdź zgodność odczytu na bębnie i tulei z wartością pierścienia; w razie przekroczenia dopuszczalnej odchyłki wyreguluj tuleję kluczykiem nastawczym producenta.</li>
+</ul>
+<h5>C. Pomiar błędów wskazania i powtarzalności</h5>
+<ul>
+<li>Wykonaj pomiary w minimum 2–3 pierścieniach wzorcowych w zakresie pracy głowicy (np. dla głowicy 20–25 mm: pierścienie 20 mm oraz 25 mm; dla głowicy 50–63 mm: pierścienie 50 mm, 56 mm, 63 mm).</li>
+<li>W każdym pierścieniu wykonaj 3 pomiary w różnych położeniach kątowych (obracając głowicę o ok. 45°–60° między pomiarami, aby wykryć nierównomierne zużycie kowadełek lub błędy kształtu).</li>
+<li>Dokręcaj kowadełka wyłącznie za pomocą sprzęgiełka zapadkowego (zawsze z tą samą liczbą przeskoków – np. 2–3 kliki).</li>
+<li>Zapisz wszystkie odczyty w protokole i oblicz odchyłkę od wartości rzeczywistej pierścienia wzorcowego.</li>
+<li>(Jeśli w produkcji używana jest przedłużka do głębokich otworów): zamontuj przedłużkę i powtórz pomiar kontrolny w przynajmniej jednym pierścieniu, aby potwierdzić brak wpływu przedłużki na wynik.</li>
+</ul>
+<h4>5. Kryteria oceny (dopuszczalne błędy graniczne MPE)</h4>
+<p>Średnicówkę 3-punktową uznaje się za zdatną do użytku, jeśli odchyłka w każdym badanym punkcie mieści się w granicach określonych przez specyfikację producenta lub normę DIN 863-4 (przykładowe wartości dla standardowych średnicówek 3-punktowych):</p>
+<ul>
+<li>Zakres 6–12 mm: błąd dopuszczalny ± 0,004 mm (4 µm).</li>
+<li>Zakres 12–50 mm: błąd dopuszczalny ± 0,004 mm (4 µm) (w modelach analogowych często ± 0,005 mm).</li>
+<li>Zakres 50–100 mm: błąd dopuszczalny ± 0,005 mm (5 µm).</li>
+<li>Zakres 100–200 mm: błąd dopuszczalny ± 0,006 mm (6 µm).</li>
+</ul>
+<p>(Uwaga: Zawsze zweryfikuj kartę katalogową posiadanego modelu – średnicówki o podwyższonej dokładności lub z przedłużkami mogą mieć inne wartości graniczne).</p>
+<h4>6. Postępowanie po pomiarze</h4>
+<ul>
+<li>Wynik pozytywny: Wypełnij protokół wzorcowania, zaktualizuj rejestr wyposażenia pomiarowego, naklej na obudowę/bęben etykietę z datą ważności kolejnego wzorcowania, a przed schowaniem do kasety cofnij kowadełka i zakonserwuj metalowe powierzchnie cienką warstwą oleju konserwującego.</li>
+<li>Wynik negatywny: Oznacz średnicówkę czerwoną etykietą „NIEZDATNY / WYCOFANY Z UŻYCIA”, odizoluj od sprawnych narzędzi i przekaż do serwisu/kalibracji zewnętrznej lub kasacji.</li>
+</ul></div></field>
+    </record>
+    <record id="instruction_is_mw_06_point_01" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_06"/>
+        <field name="sequence" eval="10"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Stan techniczny: kowadełka, sprzęgiełko, połączenie głowicy, czytelny odczyt; pierścienie bez rys</field>
+    </record>
+    <record id="instruction_is_mw_06_point_02" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_06"/>
+        <field name="sequence" eval="20"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="label">Początek zakresu</field>
+        <field name="nominal_mode">fraction</field>
+    </record>
+    <record id="instruction_is_mw_06_point_03" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_06"/>
+        <field name="sequence" eval="30"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="label">Środek zakresu</field>
+        <field name="nominal_mode">fraction</field>
+        <field name="nominal" eval="0.5"/>
+    </record>
+    <record id="instruction_is_mw_06_point_04" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_06"/>
+        <field name="sequence" eval="40"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="label">Koniec zakresu</field>
+        <field name="nominal_mode">fraction</field>
+        <field name="nominal" eval="1"/>
+    </record>
+    <record id="instruction_is_mw_06_limit_01" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_06"/>
+        <field name="sequence" eval="10"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="value_from" eval="6"/>
+        <field name="value_to" eval="50"/>
+        <field name="fixed_um" eval="4"/>
+    </record>
+    <record id="instruction_is_mw_06_limit_02" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_06"/>
+        <field name="sequence" eval="20"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="value_from" eval="50"/>
+        <field name="value_to" eval="100"/>
+        <field name="fixed_um" eval="5"/>
+    </record>
+    <record id="instruction_is_mw_06_limit_03" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_06"/>
+        <field name="sequence" eval="30"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="value_from" eval="100"/>
+        <field name="value_to" eval="200"/>
+        <field name="fixed_um" eval="6"/>
+    </record>
+    <record id="instruction_is_mw_07" model="maintenance.calibration.instruction">
+        <field name="code">IS-MW-07</field>
+        <field name="name">Wzorcowanie wewnętrzne średnicówek 2-punktowych (czujnikowych)</field>
+        <field name="revision">1</field>
+        <field name="scheme">comparison</field>
+        <field name="reading_unit">mm</field>
+        <field name="readings_per_point" eval="1"/>
+        <field name="temp_tolerance" eval="2.0"/>
+        <field name="stabilization_hours" eval="2"/>
+        <field name="method_text">Przy użyciu pierścieni wzorcowych (odchyłka na czujniku)</field>
+        <field name="content_html" type="html"><div><h4>1. Cel i zakres</h4>
+<p>Instrukcja określa sposób wykonywania okresowego wzorcowania wewnętrznego średnicówek 2-punktowych (czujnikowych z mostkiem centrującym, wyposażonych w czujnik zegarowy analogowy lub elektroniczny) w celu potwierdzenia ich zdatności do stosowania w kontroli jakości.</p>
+<h4>2. Wyposażenie pomiarowe (wzorce)</h4>
+<ul>
+<li>Pierścienie wzorcowe z aktualnym świadectwem wzorcowania zewnętrznego (minimum 2–3 pierścienie pokrywające zakres pracy wybranej końcówki pomiarowej, np. początek, środek i koniec skoku roboczego) LUB zestaw płytek wzorcowych w uchwycie z końcówkami szczękowymi do pomiarów wewnętrznych.</li>
+<li>Komplet wymiennych końcówek pomiarowych i podkładek dystansowych należących do zestawu średnicówki.</li>
+<li>Rękawiczki bawełniane (niezbędne, aby nie nagrzewać ręką rurki prowadzącej i pierścieni wzorcowych).</li>
+<li>Szmatka bezpyłowa oraz benzyna ekstrakcyjna lub alkohol izopropylowy (IPA) do czyszczenia.</li>
+</ul>
+<h4>3. Warunki wykonania pomiaru</h4>
+<ul>
+<li>Temperatura w pomieszczeniu: 20 °C ± 1 °C (lub maksymalnie ± 2 °C; obowiązkowa stabilizacja temperaturowa średnicówki, czujnika oraz wzorców w tym samym pomieszczeniu przez min. 2–3 godziny przed pomiarem).</li>
+<li>Stanowisko czyste, stabilne, wolne od drgań i bezpośredniego nawiewu powietrza.</li>
+</ul>
+<h4>4. Przebieg wzorcowania</h4>
+<h5>A. Przygotowanie i ocena wizualna</h5>
+<ul>
+<li>Sprawdź stan techniczny średnicówki: brak wgnieceń i rys na końcówkach pomiarowych (ruchomej i stałej) oraz na rolkach/płozach mostka centrującego, płynny ruch trzpienia pomiarowego i mostka centrującego bez zacięć, brak luzów na gwintach wymiennych końcówek oraz stabilne mocowanie czujnika zegarowego w tulei zaciskowej.</li>
+<li>Oczyść końcówki pomiarowe, mostek centrujący oraz powierzchnie robocze pierścieni wzorcowych (lub płytek wzorcowych) szmatką zwilżoną środkiem czyszczącym i osusz.</li>
+<li>Zamontuj czujnik zegarowy w uchwycie średnicówki z odpowiednim napięciem wstępnym (zwykle ok. 0,2–0,5 mm, aby czujnik pracował w swoim zakresie pomiarowym) i dokręć tuleję zaciskową z wyczuciem (nie zbyt mocno, aby nie zablokować trzpienia czujnika).</li>
+</ul>
+<h5>B. Nastawienie (zerowanie) na wzorcu bazowym</h5>
+<ul>
+<li>Wybierz odpowiednią końcówkę wymienną i zamontuj ją w głowicy średnicówki.</li>
+<li>Wprowadź głowicę pod lekkim kątem do pierwszego (bazowego) pierścienia wzorcowego (lub między szczęki uchwytu z płytkami wzorcowymi).</li>
+<li>Wykonuj delikatne ruchy wahadłowe rękojeścią w płaszczyźnie osi otworu (szukając punktu zwrotnego, czyli minimalnego wskazania odpowiadającego rzeczywistej średnicy prostopadłej do osi otworu).</li>
+<li>W punkcie zwrotnym wyzeruj czujnik (obracając tarczę czujnika analogowego na „0” lub wciskając ZERO na czujniku elektronicznym).</li>
+<li>Wyjmij i wprowadź średnicówkę ponownie 2–3 razy, aby upewnić się, że w punkcie zwrotnym wskazówka powtarzalnie osiąga „0”.</li>
+</ul>
+<h5>C. Pomiar błędów wskazania i powtarzalności</h5>
+<ul>
+<li>Sprawdź średnicówkę w minimum 2–3 punktach w zakresie skoku roboczego głowicy (np. dla głowicy 35–50 mm: pierścienie 35 mm, 42 mm, 50 mm lub odpowiednie zestawy płytek wzorcowych w uchwycie).</li>
+<li>W każdym punkcie pomiarowym wprowadź głowicę do wzorca, wykonaj ruch wahadłowy w celu znalezienia punktu zwrotnego i odczytaj wartość odchylenia na czujniku (w odniesieniu do nominalnego wymiaru wzorca).</li>
+<li>Sprawdzenie powtarzalności: W wybranym punkcie (np. w środku zakresu) wykonaj 5 kolejnych pomiarów (każdorazowo wyjmując i ponownie wprowadzając głowicę oraz znajdując punkt zwrotny) – rozrzut wyników nie może przekraczać wartości dopuszczalnej.</li>
+<li>(Jeśli w zestawie używanych jest kilka końcówek wymiennych do różnych zakresów średnic): powtórz kontrolę dla najczęściej używanych zakresów w zakładzie (dla pozostałych końcówek, jeśli nie są używane, oznacz je jako „Niewzorcowane – nie używać bez sprawdzenia”).</li>
+</ul>
+<h4>5. Kryteria oceny (dopuszczalne błędy graniczne MPE)</h4>
+<p>Średnicówkę 2-punktową uznaje się za zdatną do użytku, jeśli uzyskane odchyłki mieszczą się w granicach określonych przez specyfikację producenta lub normę DIN 863 / ISO 13385 (wartości zależą od zakresu pomiarowego oraz dokładności zamontowanego czujnika – 0,01 mm lub 0,001 mm):</p>
+<ul>
+<li>Dla standardowych średnicówek z czujnikiem o działce 0,01 mm (zakres 18–160 mm):</li>
+<li>błąd wskazania w całym zakresie skoku: ≤ 0,015 mm (15 µm),</li>
+<li>powtarzalność wskazań: ≤ 0,003 mm (3 µm).</li>
+<li>Dla średnicówek precyzyjnych z czujnikiem o działce 0,001 mm (zakres 18–160 mm):</li>
+<li>błąd wskazania w zakresie skoku roboczego: ≤ 0,005 mm (5 µm) (lub wg karty katalogowej producenta, zwykle 2–5 µm),</li>
+<li>powtarzalność wskazań: ≤ 0,002 mm (2 µm).</li>
+</ul>
+<p>(Uwaga: Zawsze zweryfikuj kartę katalogową konkretnego modelu, ponieważ dopuszczalny błąd rośnie wraz ze wzrostem zakresu pomiarowego powyżej 160 mm).</p>
+<h4>6. Postępowanie po pomiarze</h4>
+<ul>
+<li>Wynik pozytywny: Wypełnij protokół wzorcowania (zaznaczając, jakie zakresy/końcówki zostały zweryfikowane), zaktualizuj rejestr wyposażenia pomiarowego i naklej na rękojeść/etui etykietę z datą ważności kolejnego wzorcowania. Przed schowaniem do pudełka zdemontuj czujnik lub poluzuj zacisk i zakonserwuj stalowe elementy cienką warstwą oleju.</li>
+<li>Wynik negatywny: Oznacz średnicówkę czerwoną etykietą „NIEZDATNY / WYCOFANY Z UŻYCIA” (sprawdź osobno sam czujnik zegarowy, aby ustalić, czy uszkodzeniu uległ czujnik, czy mechanizm głowicy) i przekaż do serwisu lub kasacji.</li>
+</ul></div></field>
+    </record>
+    <record id="instruction_is_mw_07_point_01" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_07"/>
+        <field name="sequence" eval="10"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Stan techniczny: końcówki, mostek centrujący, płynny ruch trzpienia, mocowanie czujnika</field>
+    </record>
+    <record id="instruction_is_mw_07_point_02" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_07"/>
+        <field name="sequence" eval="20"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="label">Początek skoku</field>
+        <field name="nominal_mode">fraction</field>
+    </record>
+    <record id="instruction_is_mw_07_point_03" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_07"/>
+        <field name="sequence" eval="30"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="label">Środek skoku</field>
+        <field name="nominal_mode">fraction</field>
+        <field name="nominal" eval="0.5"/>
+    </record>
+    <record id="instruction_is_mw_07_point_04" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_07"/>
+        <field name="sequence" eval="40"/>
+        <field name="line_type">measure</field>
+        <field name="section">internal</field>
+        <field name="label">Koniec skoku</field>
+        <field name="nominal_mode">fraction</field>
+        <field name="nominal" eval="1"/>
+    </record>
+    <record id="instruction_is_mw_07_point_05" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_07"/>
+        <field name="sequence" eval="50"/>
+        <field name="line_type">repeatability</field>
+        <field name="section">general</field>
+        <field name="label">Powtarzalność (5 pomiarów)</field>
+        <field name="nominal_mode">fraction</field>
+        <field name="nominal" eval="0.5"/>
+        <field name="readings" eval="5"/>
+    </record>
+    <record id="instruction_is_mw_07_limit_01" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_07"/>
+        <field name="sequence" eval="10"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="resolution_from" eval="0.005"/>
+        <field name="resolution_to" eval="0.01"/>
+        <field name="fixed_um" eval="15"/>
+    </record>
+    <record id="instruction_is_mw_07_limit_02" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_07"/>
+        <field name="sequence" eval="20"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="resolution_from" eval="0.0005"/>
+        <field name="resolution_to" eval="0.002"/>
+        <field name="fixed_um" eval="5"/>
+    </record>
+    <record id="instruction_is_mw_07_limit_03" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_07"/>
+        <field name="sequence" eval="30"/>
+        <field name="kind">repeatability</field>
+        <field name="basis">nominal</field>
+        <field name="resolution_from" eval="0.005"/>
+        <field name="resolution_to" eval="0.01"/>
+        <field name="fixed_um" eval="3"/>
+    </record>
+    <record id="instruction_is_mw_07_limit_04" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_07"/>
+        <field name="sequence" eval="40"/>
+        <field name="kind">repeatability</field>
+        <field name="basis">nominal</field>
+        <field name="resolution_from" eval="0.0005"/>
+        <field name="resolution_to" eval="0.002"/>
+        <field name="fixed_um" eval="2"/>
+    </record>
+    <record id="instruction_is_mw_08" model="maintenance.calibration.instruction">
+        <field name="code">IS-MW-08</field>
+        <field name="name">Wzorcowanie wewnętrzne płytek wzorcowych (zestawów roboczych)</field>
+        <field name="revision">1</field>
+        <field name="scheme">comparison</field>
+        <field name="reading_unit">um</field>
+        <field name="readings_per_point" eval="1"/>
+        <field name="temp_tolerance" eval="1.0"/>
+        <field name="stabilization_hours" eval="4"/>
+        <field name="method_text">Metoda porównawcza względem kompletu wzorcowego (komparator)</field>
+        <field name="content_html" type="html"><div><h4>1. Cel i zakres</h4>
+<p>Instrukcja określa sposób wykonywania okresowego wzorcowania wewnętrznego roboczych płytek wzorcowych (stalowych oraz ceramicznych) metodą porównawczą względem wzorcowego kompletu płytek posiadającego aktualne świadectwo akredytowanego laboratorium wzorcującego.</p>
+<h4>2. Wyposażenie pomiarowe (wzorce i sprzęt)</h4>
+<ul>
+<li>Komplet wzorcowy płytek wzorcowych (klasa dokładności min. K lub 0) z aktualnym świadectwem wzorcowania z laboratorium akredytowanego (np. PCA).</li>
+<li>Komparator pionowy (długościomierz / czujnik indukcyjny lub precyzyjny czujnik mikrometryczny o rozdzielczości 0,0001 mm / 0,1 µm) zamocowany na sztywnym statywie z żebrowanym stolikiem pomiarowym (ograniczającym zjawisko przywierania i poduszki powietrznej).</li>
+<li>Płaska płytka interferencyjna (szklana lub kwarcowa) do oceny płaskości i stanu powierzchni pomiarowych.</li>
+<li>Pęseta z końcówkami z tworzywa sztucznego / drewna oraz rękawiczki bawełniane (bezwzględny zakaz dotykania płytek gołymi rękami).</li>
+<li>Szmatka bezpyłowa (ircha / mikrofibra) oraz benzyna ekstrakcyjna lub alkohol izopropylowy (IPA) do odtłuszczania, a także olej bezkwasowy (wazelinowy) do konserwacji płytek stalowych.</li>
+</ul>
+<h4>3. Warunki wykonania pomiaru</h4>
+<ul>
+<li>Temperatura w pomieszczeniu: 20 °C ± 0,5 °C (maksymalnie ± 1 °C; obowiązkowa stabilizacja temperaturowa obu zestawów płytek oraz komparatora na płycie wyrównawczej przez min. 4–6 godzin przed pomiarem).</li>
+<li>Stanowisko odizolowane od drgań, przeciągów, promieniowania słonecznego oraz źródeł ciepła (również ciepło ciała operatora należy ograniczyć).</li>
+</ul>
+<h4>4. Przebieg wzorcowania</h4>
+<h5>A. Przygotowanie, czyszczenie i ocena wizualna</h5>
+<ul>
+<li>Wyjmij badane płytki oraz odpowiadające im nominały z kompletu wzorcowego za pomocą pęsety lub w rękawiczkach.</li>
+<li>Oczyść powierzchnie pomiarowe płytek szmatką zwilżoną benzyną ekstrakcyjną lub IPA w celu usunięcia warstwy konserwującej, a następnie przetrzyj do sucha czystą, suchą szmatką bezpyłową.</li>
+<li>Ocena wizualna: Sprawdź każdą płytkę pod dobrym oświetleniem – niedopuszczalne są głębokie rysy, zadziory na krawędziach, wgniecenia ani ogniska korozji (w przypadku płytek stalowych). Drobne zadziory na krawędziach bocznych można usunąć specjalnym kamieniem do docierania (arkansasem), jeśli dotyczy to tylko fazki.</li>
+<li>Sprawdzenie przywieralności i płaskości: Przyłóż płaską płytkę interferencyjną do powierzchni pomiarowej płytki wzorcowej – przy oświetleniu monochromatycznym prążki interferencyjne powinny być proste i równoległe (brak wygięcia świadczy o zachowaniu płaskości i zdolności do przywierania).</li>
+</ul>
+<h5>B. Pomiar odchyłki długości środkowej (metoda porównawcza)</h5>
+<ul>
+<li>Ustaw na stoliku komparatora płytkę odniesienia (z kompletu wzorcowego) o tym samym wymiarze nominalnym co płytka badana.</li>
+<li>Opuść delikatnie końcówkę pomiarową komparatora na środek geometryczny płytki odniesienia.</li>
+<li>Ustaw wskazanie komparatora na 0,0000 mm (lub wprowadź rzeczywistą odchyłkę płytki odniesienia odczytaną z jej świadectwa wzorcowania).</li>
+<li>Zdejmij płytkę odniesienia (używając pęsety) i ustaw na tym samym miejscu stolika płytkę badaną (po odczekaniu ok. 15–30 sekund na ustabilizowanie wskazania).</li>
+<li>Odczytaj różnicę wskazań na komparatorze i zapisz w protokole.</li>
+<li>(Opcjonalnie – sprawdzenie równoległości): wykonaj dodatkowo pomiar w 4 narożnikach płytki badanej (ok. 1–2 mm od krawędzi), aby określić odchyłkę od równoległości (różnica między wartością maksymalną a minimalną).</li>
+</ul>
+<h4>5. Kryteria oceny (dopuszczalne odchyłki graniczne wg ISO 3650)</h4>
+<p>Płytkę wzorcową uznaje się za zdatną do użytku w danej klasie dokładności, jeśli jej odchyłka długości środkowej oraz zmienność długości mieszczą się w granicach normy PN-EN ISO 3650:</p>
+<table class="table table-sm table-bordered"><tr><th>Zakres wymiarów nominalnych</th><th>Klasa 0 (wzorcowa)</th><th>Klasa 1 (kontrolna)</th><th>Klasa 2 (warsztatowa)</th></tr><tr><td>0,5 mm do 10 mm</td><td>± 0,12 µm</td><td>± 0,20 µm</td><td>± 0,45 µm</td></tr><tr><td>powyżej 10 mm do 25 mm</td><td>± 0,14 µm</td><td>± 0,30 µm</td><td>± 0,60 µm</td></tr><tr><td>powyżej 25 mm do 50 mm</td><td>± 0,20 µm</td><td>± 0,40 µm</td><td>± 0,80 µm</td></tr><tr><td>powyżej 50 mm do 75 mm</td><td>± 0,25 µm</td><td>± 0,50 µm</td><td>± 1,00 µm</td></tr><tr><td>powyżej 75 mm do 100 mm</td><td>± 0,30 µm</td><td>± 0,60 µm</td><td>± 1,20 µm</td></tr></table>
+<p>(Uwaga: Jeśli pojedyncza płytka z zestawu klasy 1 przekroczy tolerancję ±0,20 µm, ale mieści się w ±0,45 µm, można cały zestaw przeklasyfikować do klasy 2 lub wyłączyć pojedynczą płytkę z użycia, zastępując ją nową).</p>
+<h4>6. Postępowanie po pomiarze</h4>
+<ul>
+<li>Wynik pozytywny: Zabezpiecz powierzchnie pomiarowe płytek stalowych cienką warstwą oleju bezkwasowego (płytki ceramiczne nie wymagają oliwienia – wystarczy ich oczyszczenie), ułóż w kasecie, wypełnij protokół wzorcowania (wypisując wyniki dla każdej płytki w zestawie) i naklej na kasetę etykietę z datą ważności kolejnego wzorcowania.</li>
+<li>Wynik negatywny: Zużytą lub porysowaną płytkę wycofaj z kasety (oznaczenie „NIEZDATNA” / kasacja) i uzupełnij zestaw nową płytką o odpowiedniej klasie dokładności, lub przeklasyfikuj zestaw do niższej klasy dokładności.</li>
+</ul></div></field>
+    </record>
+    <record id="instruction_is_mw_08_point_01" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="10"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Stan powierzchni pomiarowych: brak rys, zadziorów i korozji; przywieralność</field>
+    </record>
+    <record id="instruction_is_mw_08_limit_01" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="10"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">0</field>
+        <field name="value_from" eval="0.5"/>
+        <field name="value_to" eval="10"/>
+        <field name="fixed_um" eval="0.12"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_02" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="20"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">0</field>
+        <field name="value_from" eval="10"/>
+        <field name="value_to" eval="25"/>
+        <field name="fixed_um" eval="0.14"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_03" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="30"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">0</field>
+        <field name="value_from" eval="25"/>
+        <field name="value_to" eval="50"/>
+        <field name="fixed_um" eval="0.2"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_04" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="40"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">0</field>
+        <field name="value_from" eval="50"/>
+        <field name="value_to" eval="75"/>
+        <field name="fixed_um" eval="0.25"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_05" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="50"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">0</field>
+        <field name="value_from" eval="75"/>
+        <field name="value_to" eval="100"/>
+        <field name="fixed_um" eval="0.3"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_06" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="60"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">1</field>
+        <field name="value_from" eval="0.5"/>
+        <field name="value_to" eval="10"/>
+        <field name="fixed_um" eval="0.2"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_07" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="70"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">1</field>
+        <field name="value_from" eval="10"/>
+        <field name="value_to" eval="25"/>
+        <field name="fixed_um" eval="0.3"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_08" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="80"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">1</field>
+        <field name="value_from" eval="25"/>
+        <field name="value_to" eval="50"/>
+        <field name="fixed_um" eval="0.4"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_09" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="90"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">1</field>
+        <field name="value_from" eval="50"/>
+        <field name="value_to" eval="75"/>
+        <field name="fixed_um" eval="0.5"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_10" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="100"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">1</field>
+        <field name="value_from" eval="75"/>
+        <field name="value_to" eval="100"/>
+        <field name="fixed_um" eval="0.6"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_11" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="110"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">2</field>
+        <field name="value_from" eval="0.5"/>
+        <field name="value_to" eval="10"/>
+        <field name="fixed_um" eval="0.45"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_12" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="120"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">2</field>
+        <field name="value_from" eval="10"/>
+        <field name="value_to" eval="25"/>
+        <field name="fixed_um" eval="0.6"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_13" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="130"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">2</field>
+        <field name="value_from" eval="25"/>
+        <field name="value_to" eval="50"/>
+        <field name="fixed_um" eval="0.8"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_14" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="140"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">2</field>
+        <field name="value_from" eval="50"/>
+        <field name="value_to" eval="75"/>
+        <field name="fixed_um" eval="1.0"/>
+    </record>
+    <record id="instruction_is_mw_08_limit_15" model="maintenance.calibration.instruction.limit">
+        <field name="instruction_id" ref="instruction_is_mw_08"/>
+        <field name="sequence" eval="150"/>
+        <field name="kind">error</field>
+        <field name="basis">nominal</field>
+        <field name="class_code">2</field>
+        <field name="value_from" eval="75"/>
+        <field name="value_to" eval="100"/>
+        <field name="fixed_um" eval="1.2"/>
+    </record>
+    <record id="instruction_is_mw_09" model="maintenance.calibration.instruction">
+        <field name="code">IS-MW-09</field>
+        <field name="name">Wzorcowanie wewnętrzne sprawdzianów tłoczkowych gładkich</field>
+        <field name="revision">1</field>
+        <field name="scheme">limits</field>
+        <field name="reading_unit">mm</field>
+        <field name="readings_per_point" eval="4"/>
+        <field name="temp_tolerance" eval="2.0"/>
+        <field name="stabilization_hours" eval="2"/>
+        <field name="method_text">Pomiar mikrometrem 0,001 mm / komparatorem (2 przekroje × 2 płaszczyzny)</field>
+        <field name="content_html" type="html"><div><h4>1. Cel i zakres</h4>
+<p>Instrukcja określa sposób wykonywania okresowego wzorcowania (kontroli zużycia i wymiaru) wewnętrznego sprawdzianów tłoczkowych gładkich dwustronnych i jednostronnych (strona przechodnia P oraz strona nieprzechodnia NP) dla tolerancji otworów H7 (oraz pokrewnych tolerancji wg układu ISO 286 / ISO 1938-1).</p>
+<h4>2. Wyposażenie pomiarowe (wzorce i przyrządy)</h4>
+<ul>
+<li>Mikrometr zewnętrzny o rozdzielczości 0,001 mm (1 µm) lub długościomierz / czujnik indukcyjny (komparator) w statywie – z aktualnym świadectwem wzorcowania.</li>
+<li>Zestaw płytek wzorcowych (klasa min. 1 lub 2) z aktualnym świadectwem wzorcowania – do ustawienia „zera” komparatora lub weryfikacji wskazania mikrometru w punkcie pomiarowym sprawdzianu.</li>
+<li>Pryzma pomiarowa (opcjonalnie – przy pomiarze pod czujnikiem/komparatorem).</li>
+<li>Rękawiczki bawełniane oraz szmatka bezpyłowa z benzyną ekstrakcyjną lub alkoholem izopropylowym (IPA).</li>
+</ul>
+<h4>3. Warunki wykonania pomiaru</h4>
+<ul>
+<li>Temperatura w pomieszczeniu: 20 °C ± 1 °C (maksymalnie ± 2 °C; obowiązkowa stabilizacja temperaturowa sprawdzianów, przyrządów pomiarowych i płytek wzorcowych w tym samym pomieszczeniu przez min. 2–3 godziny przed pomiarem).</li>
+<li>Stanowisko czyste, stabilne, wolne od drgań i bezpośredniego nawiewu powietrza.</li>
+</ul>
+<h4>4. Przebieg wzorcowania</h4>
+<h5>A. Przygotowanie i ocena wizualna</h5>
+<ul>
+<li>Sprawdź stan techniczny sprawdzianu: brak głębokich rys, wgnieceń, wyszczerbień na fazkach wejściowych oraz brak ognisk korozji na powierzchniach pomiarowych walców (szczególnie na stronie przechodniej P, która ulega najszybszemu zużyciu ścierającemu).</li>
+<li>Sprawdź czytelność cechowania na uchwycie sprawdzianu (wymiar nominalny i pole tolerancji, np. Ø 20 H7, wyraźne oznaczenie strony P oraz czerwone oznaczenie strony NP).</li>
+<li>Dokładnie oczyść powierzchnie pomiarowe sprawdzianu, końcówki przyrządu pomiarowego oraz płytki wzorcowe szmatką zwilżoną środkiem czyszczącym i odczekaj kilka minut do wyrównania temperatury.</li>
+</ul>
+<h5>B. Wyznaczenie wymiarów granicznych sprawdzianu (przed pomiarem)</h5>
+<p>Przed przystąpieniem do pomiaru odczytaj z normy PN-EN ISO 1938-1 (lub dokumentacji konstrukcyjnej/tabeli tolerancji sprawdzianów) wartości graniczne dla konkretnej średnicy nominalnej w klasie H7:</p>
+<ul>
+<li>Strona przechodnia (P): posiada wymiar wykonania nowego sprawdzianu oraz granicę zużycia (najczęściej poniżej dolnej odchyłki otworu, czyli poniżej wymiaru nominalnego dla klasy H7 – zużycie powoduje zmniejszanie się średnicy wałeczka P).</li>
+<li>Strona nieprzechodnia (NP): odpowiada górnej odchyłce otworu (np. dla Ø 20 H7 górna odchyłka otworu wynosi +0,021 mm, więc wymiar nominalny strony NP to 20,021 mm ± tolerancja wykonania sprawdzianu).</li>
+</ul>
+<h5>C. Pomiar średnicy strony przechodniej (P) oraz nieprzechodniej (NP)</h5>
+<ul>
+<li>Skontroluj „punkt zerowy” mikrometru (0,001 mm) lub ustaw komparator na płytkach wzorcowych o wymiarze zbliżonym do mierzonego sprawdzianu.</li>
+<li>Pomiar strony przechodniej (P):</li>
+<li>Wykonaj pomiary w minimum 2 przekrojach wzdłuż długości walca (blisko czoła/krawędzi natarcia – gdzie zużycie jest największe – oraz w połowie długości walca).</li>
+<li>W każdym przekroju wykonaj 2 pomiary w płaszczyznach prostopadłych do siebie (co 90°), aby wykryć owalizację.</li>
+<li>Zapisz wszystkie 4 wyniki w protokole.</li>
+<li>Pomiar strony nieprzechodniej (NP):</li>
+<li>Wykonaj pomiary w minimum 2 przekrojach w dwóch płaszczyznach prostopadłych (co 90°) – łącznie 4 pomiary.</li>
+<li>Zapisz wyniki w protokole.</li>
+</ul>
+<h4>5. Kryteria oceny (przykładowe wymiary graniczne dla klasy H7 wg ISO 1938-1)</h4>
+<p>Sprawdzian uznaje się za zdatny do użytku, jeśli żaden ze zmierzonych wymiarów strony P nie spadł poniżej granicy zużycia, a żaden z wymiarów strony NP nie wykracza poza dopuszczalną tolerancję wykonania/zużycia (przykładowe wartości dla popularnych średnic H7):</p>
+<table class="table table-sm table-bordered"><tr><th>Średnica nominalna</th><th>Tolerancja otworu H7</th><th>Strona P (nowy)</th><th>Strona P – granica zużycia (min.)</th><th>Strona NP (wymiar dopuszczalny)</th></tr><tr><td>Ø 6 mm</td><td>0 / +0,012 mm</td><td>6,0005 – 6,0025 mm</td><td>5,9990 mm</td><td>6,0110 – 6,0130 mm</td></tr><tr><td>Ø 10 mm</td><td>0 / +0,015 mm</td><td>10,0010 – 10,0030 mm</td><td>9,9990 mm</td><td>10,0140 – 10,0160 mm</td></tr><tr><td>Ø 16 mm</td><td>0 / +0,018 mm</td><td>16,0010 – 16,0030 mm</td><td>15,9990 mm</td><td>16,0170 – 16,0190 mm</td></tr><tr><td>Ø 20 mm</td><td>0 / +0,021 mm</td><td>20,0015 – 20,0045 mm</td><td>19,9985 mm</td><td>20,0195 – 20,0225 mm</td></tr><tr><td>Ø 25 mm</td><td>0 / +0,021 mm</td><td>25,0015 – 25,0045 mm</td><td>24,9985 mm</td><td>25,0195 – 25,0225 mm</td></tr><tr><td>Ø 30 mm</td><td>0 / +0,021 mm</td><td>30,0015 – 30,0045 mm</td><td>29,9985 mm</td><td>30,0195 – 30,0225 mm</td></tr><tr><td>Ø 40 mm</td><td>0 / +0,025 mm</td><td>40,0020 – 40,0050 mm</td><td>39,9980 mm</td><td>40,0235 – 40,0265 mm</td></tr><tr><td>Ø 50 mm</td><td>0 / +0,025 mm</td><td>50,0020 – 50,0050 mm</td><td>49,9980 mm</td><td>50,0235 – 50,0265 mm</td></tr></table>
+<h4>6. Postępowanie po pomiarze</h4>
+<ul>
+<li>Wynik pozytywny: Zabezpiecz powierzchnie pomiarowe cienką warstwą oleju bezkwasowego, wypełnij protokół wzorcowania (wpisując odczytane wartości dla strony P i NP oraz porównując z granicą zużycia) i naklej na uchwyt sprawdzianu etykietę z datą ważności kolejnego wzorcowania.</li>
+<li>Wynik negatywny (przekroczenie granicy zużycia P lub uszkodzenie): Oznacz sprawdzian czerwoną etykietą „NIEZDATNY / ZUŻYTY”, niezwłocznie wycofaj z produkcji (w przypadku sprawdzianów z wymiennymi końcówkami można wymienić sam zużyty trzpień P na nowy) i przeanalizuj, czy detale sprawdzone tym sprawdzianem w ostatnim okresie nie wymagają powtórnej kontroli.</li>
+</ul></div></field>
+    </record>
+    <record id="instruction_is_mw_09_point_01" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_09"/>
+        <field name="sequence" eval="10"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Stan techniczny: brak rys i korozji, czytelne cechowanie (P / NP)</field>
+    </record>
+    <record id="instruction_is_mw_09_point_02" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_09"/>
+        <field name="sequence" eval="20"/>
+        <field name="line_type">measure</field>
+        <field name="section">go</field>
+        <field name="label">Strona przechodnia P</field>
+        <field name="nominal_mode">instrument</field>
+    </record>
+    <record id="instruction_is_mw_09_point_03" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_mw_09"/>
+        <field name="sequence" eval="30"/>
+        <field name="line_type">measure</field>
+        <field name="section">nogo</field>
+        <field name="label">Strona nieprzechodnia NP</field>
+        <field name="nominal_mode">instrument</field>
+    </record>
+    <record id="instruction_is_ws_01" model="maintenance.calibration.instruction">
+        <field name="code">IS-WS-01</field>
+        <field name="name">Przegląd okresowy narzędzi wskaźnikowych</field>
+        <field name="revision">1</field>
+        <field name="scheme">check</field>
+        <field name="reading_unit">mm</field>
+        <field name="readings_per_point" eval="1"/>
+        <field name="temp_tolerance" eval="0.0"/>
+        <field name="stabilization_hours" eval="0"/>
+        <field name="method_text">Ocena wizualna i sprawdzenie zera</field>
+        <field name="content_html" type="html"><div><h4>1. Cel i zakres</h4><p>Okresowy przegląd stanu technicznego narzędzi wskaźnikowych / pomocniczych, wyłączonych z wzorcowania (P-07-01 §3): miar, kątowników, poziomic, szczelinomierzy, mierników elektrycznych używanych pomocniczo.</p><h4>2. Przebieg</h4><ul><li>Ocena wizualna: brak uszkodzeń mechanicznych, korozji, czytelna podziałka lub wyświetlacz.</li><li>Sprawdzenie zera lub wskazania początkowego (dla przyrządów z odczytem).</li><li>Kontrola trwałego oznaczenia „Tylko do celów wskaźnikowych”.</li></ul><h4>3. Postępowanie</h4><p>Wyniki z narzędzi wskaźnikowych nie mogą być wpisywane do zapisów kontroli jakości. Narzędzie uszkodzone wycofuje się z użycia.</p></div></field>
+    </record>
+    <record id="instruction_is_ws_01_point_01" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_ws_01"/>
+        <field name="sequence" eval="10"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Stan techniczny: brak uszkodzeń, czytelna podziałka / wyświetlacz</field>
+    </record>
+    <record id="instruction_is_ws_01_point_02" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_ws_01"/>
+        <field name="sequence" eval="20"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Wskazanie zerowe / początkowe</field>
+    </record>
+    <record id="instruction_is_ws_01_point_03" model="maintenance.calibration.instruction.point">
+        <field name="instruction_id" ref="instruction_is_ws_01"/>
+        <field name="sequence" eval="30"/>
+        <field name="line_type">visual</field>
+        <field name="section">general</field>
+        <field name="label">Etykieta „TYLKO DO CELÓW WSKAŹNIKOWYCH” obecna i czytelna</field>
+    </record>
+</odoo>

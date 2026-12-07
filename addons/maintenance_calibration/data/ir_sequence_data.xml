@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Registration numbers: the prefix tells how the item is calibrated. -->
+    <record id="seq_registration_external" model="ir.sequence">
+        <field name="name">Measuring equipment: external calibration</field>
+        <field name="code">maintenance.calibration.registration.external</field>
+        <field name="prefix">WZ-</field>
+        <field name="padding">2</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_registration_internal" model="ir.sequence">
+        <field name="name">Measuring equipment: internal calibration</field>
+        <field name="code">maintenance.calibration.registration.internal</field>
+        <field name="prefix">WW-</field>
+        <field name="padding">2</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_registration_indicator" model="ir.sequence">
+        <field name="name">Measuring equipment: indicator tools</field>
+        <field name="code">maintenance.calibration.registration.indicator</field>
+        <field name="prefix">WS-</field>
+        <field name="padding">2</field>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Protocol numbers restart every year: WW 01/26 for internal calibrations
+         (F-07-03), WS 01/26 for periodic checks of indicator tools. -->
+    <record id="seq_protocol_internal" model="ir.sequence">
+        <field name="name">Internal calibration protocols</field>
+        <field name="code">maintenance.calibration.protocol.internal</field>
+        <field name="prefix">WW </field>
+        <field name="suffix">/%(range_y)s</field>
+        <field name="padding">2</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_protocol_check" model="ir.sequence">
+        <field name="name">Indicator tool checks</field>
+        <field name="code">maintenance.calibration.protocol.check</field>
+        <field name="prefix">WS </field>
+        <field name="suffix">/%(range_y)s</field>
+        <field name="padding">2</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- F-07-02 document numbers, restarting every year: UP/2026/001. -->
+    <record id="seq_authorization" model="ir.sequence">
+        <field name="name">Calibration authorizations</field>
+        <field name="code">maintenance.calibration.authorization</field>
+        <field name="prefix">UP/%(range_year)s/</field>
+        <field name="padding">3</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Impact assessments of nonconforming measuring equipment: NZ/2026/001. -->
+    <record id="seq_impact" model="ir.sequence">
+        <field name="name">Measuring equipment impact assessments</field>
+        <field name="code">maintenance.calibration.impact</field>
+        <field name="prefix">NZ/%(range_year)s/</field>
+        <field name="padding">3</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

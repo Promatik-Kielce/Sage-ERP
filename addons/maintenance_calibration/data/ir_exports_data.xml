@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "F-07-01" in the Export dialog: the register columns, for Excel. Add the ID
+         column to re-import corrections. -->
+    <record id="ir_exports_metrology_register" model="ir.exports">
+        <field name="name">F-07-01 Register</field>
+        <field name="resource">maintenance.equipment</field>
+    </record>
+    <record id="ir_exports_metrology_register_registration_number" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">registration_number</field>
+    </record>
+    <record id="ir_exports_metrology_register_name" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">name</field>
+    </record>
+    <record id="ir_exports_metrology_register_manufacturer" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">manufacturer</field>
+    </record>
+    <record id="ir_exports_metrology_register_model" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">model</field>
+    </record>
+    <record id="ir_exports_metrology_register_serial_no" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">serial_no</field>
+    </record>
+    <record id="ir_exports_metrology_register_range_min" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">range_min</field>
+    </record>
+    <record id="ir_exports_metrology_register_range_max" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">range_max</field>
+    </record>
+    <record id="ir_exports_metrology_register_resolution" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">resolution</field>
+    </record>
+    <record id="ir_exports_metrology_register_range_note" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">range_note</field>
+    </record>
+    <record id="ir_exports_metrology_register_category_id" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">category_id</field>
+    </record>
+    <record id="ir_exports_metrology_register_supervision_category" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">supervision_category</field>
+    </record>
+    <record id="ir_exports_metrology_register_calibration_method" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">calibration_method</field>
+    </record>
+    <record id="ir_exports_metrology_register_calibration_instruction_id" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">calibration_instruction_id</field>
+    </record>
+    <record id="ir_exports_metrology_register_calibration_interval" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">calibration_interval</field>
+    </record>
+    <record id="ir_exports_metrology_register_last_calibration_date" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">last_calibration_date</field>
+    </record>
+    <record id="ir_exports_metrology_register_next_calibration_date" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">next_calibration_date</field>
+    </record>
+    <record id="ir_exports_metrology_register_last_certificate_ref" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">last_certificate_ref</field>
+    </record>
+    <record id="ir_exports_metrology_register_department_id" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">department_id</field>
+    </record>
+    <record id="ir_exports_metrology_register_employee_id" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">employee_id</field>
+    </record>
+    <record id="ir_exports_metrology_register_fitness_state" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">fitness_state</field>
+    </record>
+    <record id="ir_exports_metrology_register_restriction_note" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">restriction_note</field>
+    </record>
+    <record id="ir_exports_metrology_register_metrology_status" model="ir.exports.line">
+        <field name="export_id" ref="ir_exports_metrology_register"/>
+        <field name="name">metrology_status</field>
+    </record>
+</odoo>

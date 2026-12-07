@@ -1,0 +1,3565 @@
+# Translation of Sage ERP Server.
+# This file contains the translation of the following modules:
+# 	* maintenance_calibration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 13:40+0000\n"
+"PO-Revision-Date: 2026-12-07 13:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid ""
+"%(employee)s has no valid authorization (F-07-02) for %(instruction)s on "
+"%(date)s"
+msgstr ""
+"%(employee)s nie ma ważnego upoważnienia (F-07-02) dla %(instruction)s w "
+"dniu %(date)s"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid ""
+"%(equipment)s is a reference standard: it must be calibrated externally, by "
+"an accredited laboratory (P-07-01 §3)."
+msgstr ""
+"%(equipment)s jest wzorcem odniesienia: musi być wzorcowany zewnętrznie, w "
+"laboratorium akredytowanym (P-07-01 §3)."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "%(name)s cannot be cancelled anymore."
+msgstr "Nie można już anulować %(name)s."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid ""
+"%(name)s cannot be confirmed:\n"
+"%(problems)s"
+msgstr ""
+"Nie można potwierdzić %(name)s:\n"
+"%(problems)s"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid ""
+"%(name)s has a number and must be kept: cancel it instead of deleting it."
+msgstr ""
+"%(name)s ma nadany numer i musi zostać zachowany: anuluj go zamiast usuwać."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid ""
+"%(name)s is no longer editable (%(state)s). Ask a manager to reject or "
+"revoke it."
+msgstr ""
+"%(name)s nie może być już edytowany (%(state)s). Poproś kierownika o zwrot "
+"do poprawy lub unieważnienie."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "%(name)s is not waiting for approval."
+msgstr "%(name)s nie oczekuje na zatwierdzenie."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration_impact.py:0
+msgid "%(name)s must be assessed before it is closed."
+msgstr "%(name)s musi zostać oceniona przed zamknięciem."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "%(name)s was performed by you: another manager must approve it."
+msgstr ""
+"%(name)s został wykonany przez Ciebie: zatwierdzić go musi inny kierownik."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration_impact.py:0
+msgid "%(name)s: describe the re-inspection or the corrective action taken."
+msgstr "%(name)s: opisz wykonaną ponowną kontrolę lub działanie korygujące."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid ""
+"%(name)s: review the certificate and tick “Certificate Reviewed” first."
+msgstr ""
+"%(name)s: najpierw sprawdź świadectwo i zaznacz „Świadectwo sprawdzone”."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration_authorization.py:0
+msgid "%(name)s: select the instrument groups covered."
+msgstr "%(name)s: wybierz objęte grupy przyrządów."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration_impact.py:0
+msgid "%(name)s: state the risk and the decision first."
+msgstr "%(name)s: najpierw określ ryzyko i decyzję."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration_authorization.py:0
+msgid "%(name)s: the practical exam must be positive."
+msgstr "%(name)s: wynik sprawdzenia umiejętności musi być pozytywny."
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,print_report_name:maintenance_calibration.action_report_calibration_impact
+msgid "'%s' % object.name.replace('/', '-')"
+msgstr "'%s' % object.name.replace('/', '-')"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,print_report_name:maintenance_calibration.action_report_calibration_collection
+msgid "'Collection list'"
+msgstr "'Lista odbioru przyrządów'"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,print_report_name:maintenance_calibration.action_report_metrology_register
+msgid "'F-07-01 Register'"
+msgstr "'F-07-01 Rejestr'"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,print_report_name:maintenance_calibration.action_report_calibration_authorization
+msgid "'F-07-02 %s' % object.name.replace('/', '-')"
+msgstr "'F-07-02 %s' % object.name.replace('/', '-')"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,print_report_name:maintenance_calibration.action_report_calibration_protocol
+msgid "'F-07-03 %s' % object.name.replace('/', '-')"
+msgstr "'F-07-03 %s' % object.name.replace('/', '-')"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,print_report_name:maintenance_calibration.action_report_calibration_labels
+#: model:ir.actions.report,print_report_name:maintenance_calibration.action_report_calibration_labels_sheet
+msgid "'Labels'"
+msgstr "'Etykiety'"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,print_report_name:maintenance_calibration.action_report_calibration_worksheet
+msgid "'Worksheet %s' % object.registration_number"
+msgstr "'Arkusz pomiarowy %s' % object.registration_number"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "(required 20 ±"
+msgstr "(wymagane 20 ±"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__per_mm_um
+msgid "+ µm per mm"
+msgstr "+ µm na mm"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid ", issue"
+msgstr ", wyd."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid ""
+"..................................................<br/>Date and signature of"
+" the trainee"
+msgstr ""
+"..................................................<br/>Data i podpis osoby "
+"szkolonej"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid ""
+"..................................................<br/>Date and signature of"
+" the trainer"
+msgstr ""
+"..................................................<br/>Data i podpis "
+"prowadzącego szkolenie"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid ""
+"..................................................<br/>Date, stamp and "
+"signature of the Quality Manager"
+msgstr ""
+"..................................................<br/>Data, pieczątka i "
+"podpis Kierownika Jakości / Pełnomocnika ds. SZJ"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction_limit__value_to
+msgid "0 means no upper bound."
+msgstr "0 oznacza brak górnej granicy."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "1. Trainee"
+msgstr "1. Dane pracownika (osoby szkolonej)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__r10
+msgid "10"
+msgstr "10"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_bore_gauges_2p
+msgid "2-Point Bore Gauges"
+msgstr "Średnicówki 2-punktowe"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "2. Trainer"
+msgstr "2. Dane osoby prowadzącej szkolenie (instruktora)"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_bore_gauges_3p
+msgid "3-Point Bore Gauges"
+msgstr "Średnicówki 3-punktowe"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "3. Scope of the training"
+msgstr "3. Zakres przeprowadzonego szkolenia"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "4. Instrument groups and work instructions covered"
+msgstr ""
+"4. Wykaz objętych szkoleniem grup przyrządów i instrukcji stanowiskowych"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "5. Practical exam"
+msgstr "5. Weryfikacja umiejętności praktycznych (egzamin stanowiskowy)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "6. AUTHORIZATION TO PERFORM INTERNAL CALIBRATIONS"
+msgstr "6. UPOWAŻNIENIE DO WYKONYWANIA WZORCOWAŃ WEWNĘTRZNYCH"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "<span>Impact Assessment</span>"
+msgstr "<span>Ocena wpływu</span>"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_plan_wizard_view_form
+msgid ""
+"A draft protocol is prepared for every selected item, with the measuring points of its work\n"
+"                    instruction. Items that already have an open protocol keep it."
+msgstr ""
+"Dla każdej wybranej pozycji zostanie przygotowany projekt protokołu z "
+"punktami pomiarowymi jej instrukcji stanowiskowej. Pozycje z otwartym "
+"protokołem zachowują go."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "APPROVED FOR USE"
+msgstr "DOPUSZCZONY DO UŻYTKOWANIA"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_label_content
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "APPROVED WITH RESTRICTION"
+msgstr "DOPUSZCZONY Z OGRANICZENIEM"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_label_content
+msgid "AWAITING CALIBRATION"
+msgstr "OCZEKUJE NA WZORCOWANIE"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction__scheme__limits
+msgid "Acceptance Limits (Gauges)"
+msgstr "Wymiary graniczne (sprawdziany)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__class_code
+msgid "Accuracy Class / Type"
+msgstr "Klasa dokładności / typ"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_equipment__class_code
+msgid "Accuracy class (0, 1, 2) or type (2P, 3P) used to pick the limits."
+msgstr ""
+"Klasa dokładności (0, 1, 2) lub typ (2P, 3P), według których dobierane są "
+"granice błędów."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_reason_wizard__action
+msgid "Action"
+msgstr "Akcja"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__message_needaction
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__message_needaction
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__message_needaction
+msgid "Action Needed"
+msgstr "Wymagane działanie"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__corrective_action
+msgid "Actions Taken"
+msgstr "Podjęte działania"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Actions taken"
+msgstr "Podjęte działania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__active
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_authorization__state__active
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_search
+msgid "Active"
+msgstr "Aktywne"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_ids
+msgid "Activities"
+msgstr "Czynności"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_exception_decoration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekoracja wyjątku aktywności"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_state
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_state
+msgid "Activity State"
+msgstr "Stan aktywności"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_type_icon
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikona typu aktywności"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_equipment__certified_value
+msgid ""
+"Actual size from the last certificate, used as the reference value when this"
+" item serves as a standard (e.g. 24.997 mm for a 25 mm ring)."
+msgstr ""
+"Rzeczywisty wymiar z ostatniego świadectwa, używany jako wartość wzorca, gdy"
+" ta pozycja służy jako wzorzec (np. 24,997 mm dla pierścienia 25 mm)."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__certified_value
+msgid ""
+"Actual size stated by the certificate; replaces the certified value of the "
+"standard on approval."
+msgstr ""
+"Rzeczywisty wymiar podany w świadectwie; po zatwierdzeniu zastępuje wartość "
+"wzorca."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__decision_rule_u
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__decision_rule_u
+msgid "Add Uncertainty to Errors"
+msgstr "Uwzględnij niepewność"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_company__calibration_allow_self_approval
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_config_settings__calibration_allow_self_approval
+msgid "Allow Self-Approval"
+msgstr "Zezwalaj na samodzielne zatwierdzanie"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Approval"
+msgstr "Zatwierdzenie"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__approval_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__approval_date
+msgid "Approval Date"
+msgstr "Data zatwierdzenia"
+
+#. module: maintenance_calibration
+#: model:ir.actions.server,name:maintenance_calibration.action_server_calibration_approve
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Approve"
+msgstr "Zatwierdź"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__state__approved
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "Approved"
+msgstr "Zatwierdzony"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__approver_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__approved_by_id
+msgid "Approved By"
+msgstr "Zatwierdził"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Approved by"
+msgstr "Zatwierdził"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "Approved by the person who performed the calibration."
+msgstr "Zatwierdzony przez osobę, która wykonała wzorcowanie."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__result__fit
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__suggested_result__fit
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__fitness_state__fit
+msgid "Approved for Use"
+msgstr "Dopuszczony do użytkowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__result__restricted
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__fitness_state__restricted
+msgid "Approved with Restriction"
+msgstr "Dopuszczony z ograniczeniem"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_instruction_view_form
+msgid "Archived"
+msgstr "Zarchiwizowane"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__protocol_attachment_id
+msgid "Archived Protocol"
+msgstr "Zarchiwizowany protokół"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/ir_attachment.py:0
+msgid "Archived calibration protocols cannot be deleted (P-07-01 §5)."
+msgstr ""
+"Zarchiwizowanych protokołów wzorcowania nie można usuwać (P-07-01 §5)."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction__temp_tolerance
+msgid "Around 20 °C. 0 when the temperature is not recorded."
+msgstr "Wokół 20 °C. 0, gdy temperatura nie jest rejestrowana."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__state__assessed
+msgid "Assessed"
+msgstr "Oceniona"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__assessor_ids
+msgid "Assessed By"
+msgstr "Ocenili"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Assessed by"
+msgstr "Ocenili"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_form
+msgid "Assessment"
+msgstr "Ocena"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__metrology_status__at_lab
+msgid "At External Lab"
+msgstr "W laboratorium zewnętrznym"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__state__at_lab
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "At Laboratory"
+msgstr "W laboratorium"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_ir_attachment
+msgid "Attachment"
+msgstr "Załącznik"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__message_attachment_count
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__message_attachment_count
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__message_attachment_count
+msgid "Attachment Count"
+msgstr "Liczba załączników"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__authorization_id
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Authorization"
+msgstr "Upoważnienie"
+
+#. module: maintenance_calibration
+#: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_authorizations
+msgid "Authorizations"
+msgstr "Upoważnienia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__metrology_status__pending
+msgid "Awaiting First Calibration"
+msgstr "Oczekuje na pierwsze wzorcowanie"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__basis
+msgid "Basis"
+msgstr "Podstawa"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,name:maintenance_calibration.action_report_calibration_worksheet
+msgid "Blank Worksheet"
+msgstr "Pusty arkusz pomiarowy"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+msgid "Calibrate"
+msgstr "Wzorcuj"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "Calibrate %(number)s (%(holder)s)"
+msgstr "Wzorcuj %(number)s (%(holder)s)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_label_content
+msgid "Calibrated"
+msgstr "Wzorcowano"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "Calibrated: %s"
+msgstr "Wywzorcowano: %s"
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__calibration_id
+#: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_root
+#: model:res.groups.privilege,name:maintenance_calibration.res_groups_privilege_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.res_config_settings_view_form_inherit_calibration
+msgid "Calibration"
+msgstr "Wzorcowanie"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_calibration_authorization
+msgid "Calibration Authorization"
+msgstr "Upoważnienie do wzorcowań"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_form
+msgid "Calibration Authorization (F-07-02)"
+msgstr "Upoważnienie do wzorcowań (F-07-02)"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_calibration_authorizations
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_list
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_search
+msgid "Calibration Authorizations"
+msgstr "Upoważnienia do wzorcowań"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__calibration_count
+msgid "Calibration Count"
+msgstr "Liczba wzorcowań"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Calibration Date"
+msgstr "Data wzorcowania"
+
+#. module: maintenance_calibration
+#: model:mail.activity.type,name:maintenance_calibration.mail_act_calibration_due
+msgid "Calibration Due"
+msgstr "Termin wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_calibration_instruction_limit
+msgid "Calibration Instruction Limit"
+msgstr "Granica błędu instrukcji wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_calibration_instruction_point
+msgid "Calibration Instruction Point"
+msgstr "Punkt pomiarowy instrukcji wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__calibration_interval
+msgid "Calibration Interval (months)"
+msgstr "Okres ważności (mies.)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__external_lab_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__external_lab_id
+msgid "Calibration Laboratory"
+msgstr "Laboratorium wzorcujące"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__method_text
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__calibration_method
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__calibration_method
+msgid "Calibration Method"
+msgstr "Metoda wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_metrology_planning
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_equipment_view_calendar_metrology
+msgid "Calibration Planning"
+msgstr "Planowanie wzorcowań"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Calibration Protocol"
+msgstr "Protokół wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,name:maintenance_calibration.action_report_calibration_protocol
+msgid "Calibration Protocol (F-07-03)"
+msgstr "Protokół wzorcowania (F-07-03)"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_calibration_line
+msgid "Calibration Protocol Line"
+msgstr "Pozycja protokołu wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_calibration_protocols
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_list
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "Calibration Protocols"
+msgstr "Protokoły wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_company__calibration_responsible_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_config_settings__calibration_responsible_id
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.res_config_settings_view_form_inherit_calibration
+msgid "Calibration Responsible"
+msgstr "Odpowiedzialny za wzorcowania"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_search_inherit_calibration
+msgid "Calibration Status"
+msgstr "Status wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_calibration_instruction
+msgid "Calibration Work Instruction"
+msgstr "Instrukcja stanowiskowa wzorcowania"
+
+#. module: maintenance_calibration
+#: model:mail.activity.type,summary:maintenance_calibration.mail_act_calibration_due
+msgid "Calibration due"
+msgstr "Termin wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.actions.server,name:maintenance_calibration.ir_cron_calibration_protocol_pdf_ir_actions_server
+msgid "Calibration: Archive Approved Protocols"
+msgstr "Wzorcowanie: archiwizacja zatwierdzonych protokołów"
+
+#. module: maintenance_calibration
+#: model:ir.actions.server,name:maintenance_calibration.ir_cron_calibration_reminders_ir_actions_server
+msgid "Calibration: Status and Reminders"
+msgstr "Wzorcowanie: status i przypomnienia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__calibration_ids
+msgid "Calibrations"
+msgstr "Wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__affected_calibration_ids
+msgid ""
+"Calibrations made with this equipment as a standard during the period: the "
+"equipment they calibrated must be reviewed as well."
+msgstr ""
+"Wzorcowania wykonane w tym okresie z użyciem tego wyposażenia jako wzorca: "
+"wzorcowane nimi przyrządy również wymagają przeglądu."
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_calipers
+msgid "Calipers"
+msgstr "Suwmiarki"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_reason_wizard__action__cancel
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_plan_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_reason_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_equipment_withdraw_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_metrology_register_wizard_view_form
+msgid "Cancel"
+msgstr "Anuluj"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__state__cancelled
+msgid "Cancelled"
+msgstr "Anulowano"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "Cancelled: %(reason)s"
+msgstr "Anulowano: %(reason)s"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__category_ids
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_instruction_view_form
+msgid "Categories"
+msgstr "Kategorie"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "Category"
+msgstr "Kategoria"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__certificate_file
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Certificate"
+msgstr "Świadectwo"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__last_certificate_ref
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Certificate / Protocol No."
+msgstr "Nr świadectwa / protokołu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__certificate_filename
+msgid "Certificate Filename"
+msgstr "Nazwa pliku świadectwa"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Certificate No."
+msgstr "Nr świadectwa"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__certificate_number
+msgid "Certificate Number"
+msgstr "Numer świadectwa"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__certificate_accepted
+msgid "Certificate Reviewed"
+msgstr "Świadectwo sprawdzone"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__certified_value
+msgid "Certified Value (mm)"
+msgstr "Wartość ze świadectwa (mm)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+msgid "Change Supervision"
+msgstr "Zmień nadzór"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__visual_ok
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__line_type__visual
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__line_type__visual
+msgid "Check"
+msgstr "Kontrola"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__class_code
+msgid "Class / Type"
+msgstr "Klasa / typ"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_form
+msgid "Close"
+msgstr "Zamknij"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__state__closed
+msgid "Closed"
+msgstr "Zamknięte"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__code
+msgid "Code"
+msgstr "Kod"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_collection
+msgid "Collected"
+msgstr "Odebrano"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,name:maintenance_calibration.action_report_calibration_collection
+msgid "Collection List"
+msgstr "Lista odbioru przyrządów"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_res_company
+msgid "Companies"
+msgstr "Firmy"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__company_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__company_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction__scheme__comparison
+msgid "Comparison (Readings Are Differences)"
+msgstr "Porównawcza (odczyty to odchyłki)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Conditions"
+msgstr "Warunki środowiskowe"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ustawienia konfiguracji"
+
+#. module: maintenance_calibration
+#: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_configuration
+msgid "Configuration"
+msgstr "Konfiguracja"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_reason_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Confirm"
+msgstr "Potwierdź"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid ""
+"Confirmed and approved electronically in the ERP system; no handwritten "
+"signature is required."
+msgstr ""
+"Potwierdzono i zatwierdzono elektronicznie w systemie ERP; podpis odręczny "
+"nie jest wymagany."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__document
+msgid "Controlled Document"
+msgstr "Dokument nadzorowany"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__decision__corrective_action
+msgid "Corrective Action"
+msgstr "Działanie korygujące"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__create_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__create_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__create_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__create_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__create_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__create_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__create_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_plan_wizard__create_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_reason_wizard__create_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_withdraw_wizard__create_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__create_uid
+msgid "Created by"
+msgstr "Utworzył(a)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__create_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__create_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__create_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__create_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__create_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__create_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__create_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_plan_wizard__create_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_reason_wizard__create_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_withdraw_wizard__create_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__create_date
+msgid "Created on"
+msgstr "Data utworzenia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__reason__damaged
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment_withdraw_wizard__reason__damaged
+msgid "Damaged"
+msgstr "Uszkodzony"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_plan_wizard__date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_withdraw_wizard__date
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "Date"
+msgstr "Data"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__period_start
+msgid ""
+"Date of the last calibration that found the equipment fit: products measured"
+" since then may be affected."
+msgstr ""
+"Data ostatniego wzorcowania z wynikiem pozytywnym: wyroby mierzone od tego "
+"czasu mogą być objęte wpływem."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_equipment__withdrawal_date
+msgid "Date the equipment was withdrawn from use outside of a calibration."
+msgstr "Data wycofania wyposażenia z użycia poza wzorcowaniem."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.res_config_settings_view_form_inherit_calibration
+msgid "Days before the due date when the responsible person is reminded."
+msgstr "Ile dni przed terminem przypomnieć osobie odpowiedzialnej."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__deadline
+msgid "Deadline"
+msgstr "Termin"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__decision
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Decision"
+msgstr "Decyzja"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__decision_rule_u
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction__decision_rule_u
+msgid "Decision rule |E| + U ≤ MPE (ISO 14253-1)."
+msgstr "Zasada podejmowania decyzji |E| + U ≤ MPE (ISO 14253-1)."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Decision rule |E| + U ≤ limit, with U ="
+msgstr "Zasada decyzyjna |E| + U ≤ granica, przy U ="
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_category__default_calibration_method
+msgid "Default Calibration Method"
+msgstr "Domyślna metoda wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_company__calibration_default_place
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_config_settings__calibration_default_place
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.res_config_settings_view_form_inherit_calibration
+msgid "Default Calibration Place"
+msgstr "Domyślne miejsce wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_category__default_calibration_interval
+msgid "Default Interval (months)"
+msgstr "Domyślny okres ważności (mies.)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__standard_ids
+msgid "Default Standards"
+msgstr "Domyślne wzorce"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_category__default_supervision_category
+msgid "Default Supervision"
+msgstr "Domyślna kategoria nadzoru"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__department_id
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "Department"
+msgstr "Dział"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Department / Location (Holder)"
+msgstr "Dział / lokalizacja (użytkownik)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__holder_snapshot
+msgid "Department and person holding the equipment at calibration time."
+msgstr "Dział i osoba użytkująca wyposażenie w chwili wzorcowania."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__section__depth
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__section__depth
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__section__depth
+msgid "Depth"
+msgstr "Głębokość"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__detected_date
+msgid "Detected On"
+msgstr "Data wykrycia"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Detected on"
+msgstr "Data wykrycia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction__scheme__deviation
+msgid "Deviation from Reference"
+msgstr "Odchyłka od wzorca"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction__scheme__dial
+msgid "Dial Indicator (In / Out)"
+msgstr "Czujnik zegarowy (wznoszący / opadający)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Dial Indicator Summary"
+msgstr "Podsumowanie czujnika zegarowego"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_dial_indicators
+msgid "Dial Indicators"
+msgstr "Czujniki zegarowe"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__section__diameter
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__section__diameter
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__section__diameter
+msgid "Diameter"
+msgstr "Średnica"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_plan_wizard__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_reason_wizard__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_category__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_withdraw_wizard__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_company__display_name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nazwa wyświetlana"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__document_name
+msgid "Document Name"
+msgstr "Nazwa dokumentu"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "Document No."
+msgstr "Nr dokumentu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction__code
+msgid "Document number, e.g. IS-MW-01."
+msgstr "Numer dokumentu, np. IS-MW-01."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__state__draft
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_authorization__state__draft
+msgid "Draft"
+msgstr "Projekt"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__reason__dropped
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment_withdraw_wizard__reason__dropped
+msgid "Dropped"
+msgstr "Upadek"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__metrology_status__due_soon
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_search_inherit_calibration
+msgid "Due Soon"
+msgstr "Wkrótce termin"
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "Due for calibration"
+msgstr "Zbliżający się termin wzorcowania"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_collection
+msgid "EQUIPMENT TO COLLECT FOR CALIBRATION"
+msgstr "WYKAZ PRZYRZĄDÓW DO ODEBRANIA DO WZORCOWANIA"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "EXTERNAL CALIBRATION RECORD"
+msgstr "ZAPIS WZORCOWANIA ZEWNĘTRZNEGO"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_electrical
+msgid "Electrical Measuring Instruments"
+msgstr "Przyrządy pomiarowe elektryczne"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__employee_id
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_search
+msgid "Employee"
+msgstr "Pracownik"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__equipment_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__equipment_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_plan_wizard__equipment_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_withdraw_wizard__equipment_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__equipment_ids
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Equipment"
+msgstr "Wyposażenie"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__category_id
+msgid "Equipment Category"
+msgstr "Kategoria wyposażenia"
+
+#. module: maintenance_calibration
+#: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_register
+msgid "Equipment Register"
+msgstr "Rejestr wyposażenia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_equipment__metrology_managed
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_equipment_category__metrology_managed
+msgid ""
+"Equipment of this category and its subcategories is supervised under the "
+"measuring equipment procedure (ISO 9001 §7.1.5). Subcategories follow their "
+"parent."
+msgstr ""
+"Wyposażenie tej kategorii i jej podkategorii podlega nadzorowi zgodnie z "
+"procedurą wyposażenia pomiarowego (ISO 9001 §7.1.5). Podkategorie dziedziczą"
+" ustawienie."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid ""
+"Equipment with calibration records cannot be deleted: the records must be "
+"kept (P-07-01 §5). Archive the equipment instead."
+msgstr ""
+"Wyposażenia z zapisami wzorcowań nie można usunąć: zapisy muszą być "
+"przechowywane (P-07-01 §5). Zarchiwizuj wyposażenie."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__error_um
+msgid "Error (µm)"
+msgstr "Błąd (µm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__span_um
+msgid "Error Span (µm)"
+msgstr "Całkowity błąd wskazania (µm)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Error [µm]"
+msgstr "Odchyłka [µm]"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__kind__error
+msgid "Error of Indication"
+msgstr "Błąd wskazania"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__section__external
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__section__external
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__section__external
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__calibration_method__external
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment_category__default_calibration_method__external
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_metrology_register_wizard__calibration_method__external
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.res_config_settings_view_form_inherit_calibration
+msgid "External"
+msgstr "Zewnętrzne"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "External (%s)"
+msgstr "Zewnętrzne (%s)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__calibration_type__external
+msgid "External Calibration"
+msgstr "Wzorcowanie zewnętrzne"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_micrometers_external
+msgid "External Micrometers"
+msgstr "Mikrometry zewnętrzne"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_res_company__calibration_lead_days_external
+#: model:ir.model.fields,help:maintenance_calibration.field_res_config_settings__calibration_lead_days_external
+msgid ""
+"External calibrations need the round trip to the laboratory, so they are "
+"announced earlier."
+msgstr ""
+"Wzorcowania zewnętrzne wymagają wysyłki do laboratorium, dlatego "
+"przypomnienie przychodzi wcześniej."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "FINAL VERDICT"
+msgstr "ORZECZENIE KOŃCOWE"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_label_content
+msgid "FOR INDICATION ONLY"
+msgstr "TYLKO DO CELÓW WSKAŹNIKOWYCH"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__hysteresis_result__fail
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__local_result__fail
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__span_result__fail
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__result__fail
+msgid "Fail"
+msgstr "Niezgodny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__reason__failed
+msgid "Failed Calibration"
+msgstr "Negatywny wynik wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__fitness_state
+msgid "Fitness"
+msgstr "Zdatność"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction_point__limit_um
+msgid "Fixed limit for this point; replaces the limit table."
+msgstr "Stała granica dla tego punktu; zastępuje tabelę granic."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__message_follower_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__message_follower_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__message_follower_ids
+msgid "Followers"
+msgstr "Obserwatorzy"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__message_partner_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__message_partner_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Obserwatorzy (partnerzy)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__activity_type_icon
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikona Font awesome np. fa-tasks"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_qms_form_reference
+msgid "Form"
+msgstr "Formularz"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__nominal_mode__fraction
+msgid "Fraction of the Range"
+msgstr "Część zakresu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__value_from
+msgid "From (mm)"
+msgstr "Od (mm)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "Full Name"
+msgstr "Imię i nazwisko"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_gauge_blocks
+msgid "Gauge Blocks"
+msgstr "Płytki wzorcowe"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__section__general
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__section__general
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__section__general
+msgid "General"
+msgstr "Ogólne"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/wizard/calibration_reason_wizard.py:0
+msgid "Give the reason: it is kept in the history of the protocol."
+msgstr "Podaj przyczynę: zostanie zapisana w historii protokołu."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__section__go
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__section__go
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__section__go
+msgid "Go Side"
+msgstr "Strona przechodnia (P)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_form
+msgid "Grant Authorization"
+msgstr "Udziel upoważnienia"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "Granted in the ERP system by"
+msgstr "Udzielone w systemie ERP przez"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__has_message
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__has_message
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__has_message
+msgid "Has Message"
+msgstr "Ma wiadomość"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_height_gauges
+msgid "Height Gauges"
+msgstr "Wysokościomierze"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__risk__high
+msgid "High"
+msgstr "Wysoki"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__holder_snapshot
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__holder_snapshot
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Holder"
+msgstr "Użytkownik"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__humidity
+msgid "Humidity (%)"
+msgstr "Wilgotność (%)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__kind__hysteresis
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Hysteresis"
+msgstr "Histereza (błąd nawrotu)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__hysteresis_um
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__hysteresis_um
+msgid "Hysteresis (µm)"
+msgstr "Histereza (µm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__hysteresis_limit_um
+msgid "Hysteresis Limit Um"
+msgstr "Granica histerezy (µm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__hysteresis_result
+msgid "Hysteresis Result"
+msgstr "Wynik histerezy"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_ir_attachment__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_plan_wizard__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_reason_wizard__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_category__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_withdraw_wizard__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_company__id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "IMPACT ASSESSMENT OF NONCONFORMING MEASURING EQUIPMENT"
+msgstr "OCENA WPŁYWU NIEZDATNEGO WYPOSAŻENIA POMIAROWEGO"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "INTERNAL CALIBRATION PROTOCOL"
+msgstr "PROTOKÓŁ WEWNĘTRZNEGO WZORCOWANIA NARZĘDZI"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid ""
+"INTERNAL TRAINING CARD AND AUTHORIZATION TO PERFORM INTERNAL CALIBRATIONS"
+msgstr ""
+"KARTA SZKOLENIA WEWNĘTRZNEGO I UPOWAŻNIENIE DO WYKONYWANIA WZORCOWAŃ "
+"WEWNĘTRZNYCH"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_instruction_view_form
+msgid "IS-MW-01"
+msgstr "IS-MW-01"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_exception_icon
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_exception_icon
+msgid "Icon"
+msgstr "Ikona"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__activity_exception_icon
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikona wskazująca na wyjątek aktywności."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__message_needaction
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_authorization__message_needaction
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jeśli zaznaczone, nowe wiadomości wymagają twojej uwagi."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__message_has_error
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__message_has_sms_error
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_authorization__message_has_error
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_authorization__message_has_sms_error
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__message_has_error
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+"Jeśli zaznaczone, niektóre wiadomości napotkały błędy podczas doręczenia."
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,name:maintenance_calibration.action_report_calibration_impact
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__impact_id
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_form
+msgid "Impact Assessment"
+msgstr "Ocena wpływu"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_calibration_impacts
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__impact_ids
+#: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_impacts
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_list
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_search
+msgid "Impact Assessments"
+msgstr "Oceny wpływu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__impact_count
+msgid "Impact Count"
+msgstr "Liczba ocen wpływu"
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "Impact assessments"
+msgstr "Oceny wpływu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__hysteresis_result__incomplete
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__local_result__incomplete
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__span_result__incomplete
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__suggested_result__incomplete
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__result__incomplete
+msgid "Incomplete"
+msgstr "Niekompletny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__supervision_category__indicator
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment_category__default_supervision_category__indicator
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_metrology_register_wizard__supervision_category__indicator
+msgid "Indicator Only"
+msgstr "Tylko do celów wskaźnikowych"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__registration_number
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__registration_number
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_equipment__registration_number
+msgid ""
+"Individual number from the register (F-07-01). The prefix shows how the item"
+" is calibrated: WZ external, WW internal, WS indicator only."
+msgstr ""
+"Indywidualny numer z rejestru (F-07-01). Prefiks wskazuje sposób "
+"wzorcowania: WZ zewnętrzne, WW wewnętrzne, WS tylko wskaźnikowe."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__instruction_content
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__content_html
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__instruction_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__instruction_id
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_instruction_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Instruction"
+msgstr "Instrukcja"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Instruction / Laboratory"
+msgstr "Nr instrukcji / laboratorium"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__instruction_code
+msgid "Instruction Code"
+msgstr "Numer instrukcji"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__instruction_revision
+msgid "Instruction Revision"
+msgstr "Wydanie instrukcji"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_collection
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Instrument"
+msgstr "Przyrząd"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__instruction_ids
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_form
+msgid "Instrument Groups"
+msgstr "Grupy przyrządów"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__basis__range_max
+msgid "Instrument Range"
+msgstr "Zakres przyrządu"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__section__internal
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__section__internal
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__section__internal
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__calibration_method__internal
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment_category__default_calibration_method__internal
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_metrology_register_wizard__calibration_method__internal
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.res_config_settings_view_form_inherit_calibration
+msgid "Internal"
+msgstr "Wewnętrzne"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "Internal (%s)"
+msgstr "Wewnętrzne (%s)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__calibration_type__internal
+msgid "Internal Calibration"
+msgstr "Wzorcowanie wewnętrzne"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_micrometers_internal
+msgid "Internal Micrometers"
+msgstr "Mikrometry wewnętrzne"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__calibration_interval
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Interval (months)"
+msgstr "Okres ważności (mies.)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__message_is_follower
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__message_is_follower
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__message_is_follower
+msgid "Is Follower"
+msgstr "Jest obserwatorem"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction__revision
+msgid "Issue of the controlled document; printed on the protocols."
+msgstr "Wydanie dokumentu nadzorowanego; drukowane na protokołach."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_reason_wizard_view_form
+msgid "Kept in the history of the protocol"
+msgstr "Zostanie zapisane w historii protokołu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__kind
+msgid "Kind"
+msgstr "Rodzaj"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__label
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__label
+msgid "Label"
+msgstr "Etykieta"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_company__calibration_label_height
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_config_settings__calibration_label_height
+msgid "Label Height (mm)"
+msgstr "Wysokość etykiety (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_company__calibration_label_width
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_config_settings__calibration_label_width
+msgid "Label Width (mm)"
+msgstr "Szerokość etykiety (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__lab_partner_id
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Laboratory"
+msgstr "Laboratorium"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Last Calibration"
+msgstr "Data ostatniego wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__last_calibration_date
+msgid "Last Calibration Date"
+msgstr "Data ostatniego wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__write_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__write_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__write_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__write_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__write_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__write_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__write_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_plan_wizard__write_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_reason_wizard__write_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_withdraw_wizard__write_uid
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Ostatnio aktualizowane przez"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__write_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__write_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__write_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__write_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__write_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__write_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__write_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_plan_wizard__write_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_reason_wizard__write_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_withdraw_wizard__write_date
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__write_date
+msgid "Last Updated on"
+msgstr "Data ostatniej aktualizacji"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_metrology_register_wizard__calibration_interval
+msgid "Leave at 0 to use the category default."
+msgstr "Pozostaw 0, aby użyć wartości domyślnej kategorii."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_metrology_register_wizard__calibration_method
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_metrology_register_wizard__supervision_category
+msgid "Leave empty to use the category default (or keep the current one)."
+msgstr ""
+"Pozostaw puste, aby użyć wartości domyślnej kategorii (lub zachować obecną)."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_res_company__calibration_allow_self_approval
+#: model:ir.model.fields,help:maintenance_calibration.field_res_config_settings__calibration_allow_self_approval
+msgid ""
+"Let a manager approve a protocol they performed themselves. Every such "
+"approval is logged."
+msgstr ""
+"Pozwól kierownikowi zatwierdzić protokół, który sam wykonał. Każde takie "
+"zatwierdzenie jest odnotowywane."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.res_config_settings_view_form_inherit_calibration
+msgid ""
+"Let a manager approve a protocol they performed. Every such approval is "
+"logged."
+msgstr ""
+"Pozwól kierownikowi zatwierdzić protokół, który sam wykonał. Każde takie "
+"zatwierdzenie jest odnotowywane."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__limit_um
+msgid "Limit (± µm)"
+msgstr "Granica (± µm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__fixed_um
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__limit_um
+msgid "Limit (µm)"
+msgstr "Granica (µm)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Limit [µm]"
+msgstr "Granica [µm]"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__limit_ids
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_instruction_view_form
+msgid "Limits"
+msgstr "Granice błędów"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__line_type
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__line_type
+msgid "Line Type"
+msgstr "Rodzaj pozycji"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__kind__local
+msgid "Local Error (0.1 mm)"
+msgstr "Błąd miejscowy (0,1 mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__local_um
+msgid "Local Error (µm)"
+msgstr "Błąd miejscowy (µm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__local_limit_um
+msgid "Local Limit Um"
+msgstr "Granica błędu miejscowego (µm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__local_result
+msgid "Local Result"
+msgstr "Wynik błędu miejscowego"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Local error (0.1 mm)"
+msgstr "Błąd miejscowy (0,1 mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__reason__lost
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment_withdraw_wizard__reason__lost
+msgid "Lost"
+msgstr "Zagubiony"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__risk__low
+msgid "Low"
+msgstr "Niski"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__limit_low
+msgid "Lower Limit (mm)"
+msgstr "Granica dolna (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "Sprzęt do konserwacji"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_equipment_category
+msgid "Maintenance Equipment Category"
+msgstr "Kategoria sprzętu do konserwacji"
+
+#. module: maintenance_calibration
+#: model:res.groups,name:maintenance_calibration.group_calibration_manager
+msgid "Manager"
+msgstr "Kierownik"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__manufacturer
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__manufacturer
+msgid "Manufacturer"
+msgstr "Producent"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Manufacturer / Type"
+msgstr "Producent / typ"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__limit_override_um
+msgid "Manufacturer Limit (µm)"
+msgstr "Błąd graniczny producenta (µm)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_form
+msgid "Mark as Assessed"
+msgstr "Oznacz jako ocenioną"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_master_rings
+msgid "Master Rings"
+msgstr "Pierścienie wzorcowe"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__max_readings
+msgid "Max Readings"
+msgstr "Maks. liczba odczytów"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_equipment__limit_override_um
+msgid ""
+"Maximum permissible error from the manufacturer's data sheet. Replaces the "
+"limits of the work instruction for every measuring point."
+msgstr ""
+"Błąd graniczny dopuszczalny z karty katalogowej producenta. Zastępuje "
+"granice instrukcji stanowiskowej we wszystkich punktach pomiarowych."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__mean
+msgid "Mean"
+msgstr "Średnia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__basis__nominal
+msgid "Measured Length"
+msgstr "Mierzona długość"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+msgid "Measuring Characteristics"
+msgstr "Charakterystyka pomiarowa"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__metrology_managed
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_category__metrology_managed
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_search_inherit_calibration
+msgid "Measuring Equipment"
+msgstr "Wyposażenie pomiarowe"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_calibration_impact
+msgid "Measuring Equipment Impact Assessment"
+msgstr "Ocena wpływu wyposażenia pomiarowego"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__line_type__measure
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__line_type__measure
+msgid "Measuring Point"
+msgstr "Punkt pomiarowy"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__point_ids
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_instruction_view_form
+msgid "Measuring Points"
+msgstr "Punkty pomiarowe"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_equipment__range_note
+msgid "Measuring range when it is not a length, e.g. 600 V AC/DC."
+msgstr "Zakres pomiarowy, gdy nie jest długością, np. 600 V AC/DC."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__message_has_error
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__message_has_error
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__message_has_error
+msgid "Message Delivery error"
+msgstr "Błąd doręczenia wiadomości"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__message_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__message_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__message_ids
+msgid "Messages"
+msgstr "Wiadomości"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Method"
+msgstr "Metoda wzorcowania"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Method and Place of Calibration"
+msgstr "Metoda i miejsce wzorcowania"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+msgid "Metrology"
+msgstr "Metrologia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__metrology_status
+msgid "Metrology Status"
+msgstr "Status metrologiczny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__model
+msgid "Model"
+msgstr "Model"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__my_activity_date_deadline
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Ostateczny terminin moich aktywności"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__visual_ok__na
+msgid "N/A"
+msgstr "Nie dotyczy"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__name
+msgid "Name"
+msgstr "Nazwa"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_authorization__exam_result__negative
+msgid "Negative"
+msgstr "Negatywny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__certified_value
+msgid "New Certified Value (mm)"
+msgstr "Nowa wartość ze świadectwa (mm)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_metrology_register_wizard_view_form
+msgid ""
+"New items get a registration number from the series of their calibration method\n"
+"                    (WZ external, WW internal, WS indicator only). Empty fields take the defaults of the\n"
+"                    category; registered items keep their current settings unless you change them here."
+msgstr ""
+"Nowe pozycje otrzymują numer ewidencyjny z serii swojej metody wzorcowania "
+"(WZ zewnętrzne, WW wewnętrzne, WS tylko wskaźnikowe). Puste pola przyjmują "
+"wartości domyślne kategorii; pozycje zarejestrowane zachowują ustawienia, "
+"chyba że je tu zmienisz."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_date_deadline
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Termin kolejnej czynności"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_summary
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_summary
+msgid "Next Activity Summary"
+msgstr "Podsumowanie kolejnej czynności"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_type_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_type_id
+msgid "Next Activity Type"
+msgstr "Typ następnej czynności"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__next_date
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_collection
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Next Calibration"
+msgstr "Data następnego wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__next_calibration_date
+msgid "Next Calibration Date"
+msgstr "Data następnego wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__decision__no_impact
+msgid "No Impact"
+msgstr "Brak wpływu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__risk__none
+msgid "No Risk"
+msgstr "Brak ryzyka"
+
+#. module: maintenance_calibration
+#: model_terms:ir.actions.act_window,help:maintenance_calibration.action_calibration_authorizations
+msgid "No authorization yet"
+msgstr "Brak upoważnień"
+
+#. module: maintenance_calibration
+#: model_terms:ir.actions.act_window,help:maintenance_calibration.action_calibration_protocols
+msgid "No calibration protocol yet"
+msgstr "Brak protokołów wzorcowania"
+
+#. module: maintenance_calibration
+#: model_terms:ir.actions.act_window,help:maintenance_calibration.action_calibration_impacts
+msgid "No impact assessment"
+msgstr "Brak ocen wpływu"
+
+#. module: maintenance_calibration
+#: model_terms:ir.actions.act_window,help:maintenance_calibration.action_metrology_register
+msgid "No measuring equipment yet"
+msgstr "Brak wyposażenia pomiarowego"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__section__nogo
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__section__nogo
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__section__nogo
+msgid "No-Go Side"
+msgstr "Strona nieprzechodnia (NP)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "No."
+msgstr "Nr"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__nominal_mode
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__nominal
+msgid "Nominal"
+msgstr "Wymiar nominalny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__nominal_size
+msgid "Nominal Size (mm)"
+msgstr "Wymiar nominalny (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__nominal_mode__instrument
+msgid "Nominal Size of the Instrument"
+msgstr "Wymiar nominalny przyrządu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__result__na
+msgid "Not Applicable"
+msgstr "Nie dotyczy"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__visual_ok__nok
+msgid "Not OK"
+msgstr "Niezgodne"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__metrology_status__unregistered
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_search_inherit_calibration
+msgid "Not Registered"
+msgstr "Niezarejestrowany"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "Not assigned"
+msgstr "Nieprzypisane"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "Not calibrated (indicator only)"
+msgstr "Nie podlega wzorcowaniu (wskaźnikowe)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_label_content
+msgid "Not subject to calibration"
+msgstr "Nie podlega wzorcowaniu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__note
+msgid "Note"
+msgstr "Notatka"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Notes"
+msgstr "Uwagi"
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "Nothing is due soon."
+msgstr "Brak przyrządów z bliskim terminem wzorcowania."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__name
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__name
+msgid "Number"
+msgstr "Numer"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__message_needaction_counter
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__message_needaction_counter
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Liczba akcji"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__message_has_error_counter
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__message_has_error_counter
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__message_has_error_counter
+msgid "Number of errors"
+msgstr "Liczba błędów"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__message_needaction_counter
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_authorization__message_needaction_counter
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Liczba wiadomości wymagających akcji"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__message_has_error_counter
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_authorization__message_has_error_counter
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Liczba wiadomości z błędami przy doręczeniu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction_point__readings
+msgid "Number of readings; 0 uses the default of the instruction."
+msgstr "Liczba odczytów; 0 oznacza wartość domyślną instrukcji."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__visual_ok__ok
+msgid "OK"
+msgstr "OK"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "On the basis of the positive result of the training,"
+msgstr ""
+"Na podstawie pozytywnego wyniku szkolenia stanowiskowego oraz potwierdzenia "
+"wymaganych kompetencji upoważniam Pana/Panią"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration_authorization.py:0
+msgid "Only a calibration manager can approve an authorization."
+msgstr "Tylko kierownik wzorcowań może zatwierdzić upoważnienie."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "Only a calibration manager can do this."
+msgstr "Tylko kierownik wzorcowań może to zrobić."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration_authorization.py:0
+msgid "Only a calibration manager can revoke an authorization."
+msgstr "Tylko kierownik wzorcowań może cofnąć upoważnienie."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "Only approved protocols can be revoked."
+msgstr "Unieważnić można tylko zatwierdzone protokoły."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "Only draft external calibrations can be sent to a laboratory."
+msgstr "Do laboratorium można wysłać tylko projekt wzorcowania zewnętrznego."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction_limit__class_code
+msgid "Only for equipment of this accuracy class or type."
+msgstr "Tylko dla wyposażenia tej klasy dokładności lub typu."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction_limit__section
+msgid "Only for lines of this section; empty for all."
+msgstr "Tylko dla pozycji tego rodzaju pomiaru; puste dla wszystkich."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__state__open
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_search
+msgid "Open"
+msgstr "Otwarta"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction_point__required
+msgid "Optional points may be left empty."
+msgstr "Punkty opcjonalne mogą pozostać puste."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__reason__other
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment_withdraw_wizard__reason__other
+msgid "Other"
+msgstr "Inne"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__metrology_status__overdue
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_search_inherit_calibration
+msgid "Overdue"
+msgstr "Przeterminowane"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__protocol_attachment_id
+msgid "PDF of the protocol as approved, kept unchanged (P-07-01 §5)."
+msgstr ""
+"PDF protokołu w zatwierdzonej wersji, przechowywany bez zmian (P-07-01 §5)."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "PERIODIC CHECK OF AN INDICATOR TOOL"
+msgstr "PRZEGLĄD OKRESOWY NARZĘDZIA WSKAŹNIKOWEGO"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction_limit__per_mm_um
+msgid "Part of the limit proportional to the measured length."
+msgstr "Część granicy proporcjonalna do mierzonej długości."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__hysteresis_result__pass
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__local_result__pass
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__span_result__pass
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__result__pass
+msgid "Pass"
+msgstr "Zgodny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__performer_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_plan_wizard__performer_id
+msgid "Performed By"
+msgstr "Wykonał"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Performed by"
+msgstr "Wzorcowanie wykonał"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_form
+msgid "Period Concerned"
+msgstr "Okres objęty oceną"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Period concerned"
+msgstr "Okres objęty oceną"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__calibration_type__check
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction__scheme__check
+msgid "Periodic Check"
+msgstr "Przegląd okresowy"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__place
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Place"
+msgstr "Miejsce wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_calibration_plan_wizard
+msgid "Plan Calibration Session"
+msgstr "Zaplanuj sesję wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_calibration_plan_wizard
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_plan_wizard_view_form
+msgid "Plan a Calibration Session"
+msgstr "Zaplanuj sesję wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_planning
+msgid "Planning"
+msgstr "Planowanie wzorcowań"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_plug_gauges
+msgid "Plug Gauges"
+msgstr "Sprawdziany tłoczkowe"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Point"
+msgstr "Punkt pomiarowy"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Pos."
+msgstr "Lp."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__job_title
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "Position"
+msgstr "Stanowisko"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "Position / Qualifications"
+msgstr "Stanowisko / kwalifikacje"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_authorization__exam_result__positive
+msgid "Positive"
+msgstr "Pozytywny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__exam_result
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_form
+msgid "Practical Exam"
+msgstr "Sprawdzenie umiejętności"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_plan_wizard_view_form
+msgid "Prepare Protocols"
+msgstr "Przygotuj protokoły"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction__method_text
+msgid "Printed on the protocol, e.g. comparison with gauge blocks."
+msgstr ""
+"Drukowana na protokole, np. metoda porównawcza z użyciem płytek wzorcowych."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__affected_products
+msgid "Products / Batches Concerned"
+msgstr "Wyroby / partie objęte oceną"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Products / batches concerned"
+msgstr "Wyroby / partie objęte oceną"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_calibration_reason_wizard
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__calibration_id
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_reason_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Protocol"
+msgstr "Protokół"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_reason_wizard__calibration_ids
+#: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_protocols
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+msgid "Protocols"
+msgstr "Protokoły"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__affected_calibration_ids
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_form
+msgid "Protocols Using It as Standard"
+msgstr "Protokoły z jego użyciem jako wzorca"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Protocols that used it as a standard"
+msgstr "Protokoły, w których użyto go jako wzorca"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_calibration_to_approve
+msgid "Protocols to Approve"
+msgstr "Protokoły do zatwierdzenia"
+
+#. module: maintenance_calibration
+#: model_terms:ir.actions.act_window,help:maintenance_calibration.action_metrology_register
+msgid ""
+"Put equipment in a category of the Measuring Instruments branch, then use\n"
+"                Register to give it its registration number (WZ, WW or WS)."
+msgstr ""
+"Umieść wyposażenie w kategorii z gałęzi Przyrządy pomiarowe, a następnie "
+"użyj przycisku Zarejestruj, aby nadać mu numer ewidencyjny (WZ, WW lub WS)."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "REGISTER OF MONITORING AND MEASURING EQUIPMENT"
+msgstr "REJESTR WYPOSAŻENIA DO MONITOROWANIA I POMIARÓW"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "REVOKED"
+msgstr "UNIEWAŻNIONY"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+msgid "Range (mm)"
+msgstr "Zakres (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__range_note
+msgid "Range (other units)"
+msgstr "Zakres (inne jednostki)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__range_display
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__range_display
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Range / Resolution"
+msgstr "Zakres / rozdzielczość"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__range_min
+msgid "Range From (mm)"
+msgstr "Zakres od (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__nominal_mode__offset
+msgid "Range Start + Value"
+msgstr "Początek zakresu + wartość"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__range_max
+msgid "Range To (mm)"
+msgstr "Zakres do (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__decision__reinspection
+msgid "Re-inspection of Products"
+msgstr "Ponowna kontrola wyrobów"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Reading"
+msgstr "Odczyt"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__reading_unit
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__reading_unit
+msgid "Reading Unit"
+msgstr "Jednostka odczytu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__readings
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__readings_required
+msgid "Readings"
+msgstr "Odczyty"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__readings_per_point
+msgid "Readings Per Point"
+msgstr "Odczyty na punkt"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__reason
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_reason_wizard__reason
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_withdraw_wizard__reason
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_search
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Reason"
+msgstr "Przyczyna"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_res_company__calibration_responsible_id
+#: model:ir.model.fields,help:maintenance_calibration.field_res_config_settings__calibration_responsible_id
+msgid "Receives the calibration reminders of equipment without a technician."
+msgstr ""
+"Otrzymuje przypomnienia o wzorcowaniu wyposażenia bez przypisanego technika."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.res_config_settings_view_form_inherit_calibration
+msgid "Receives the reminders of equipment without a technician."
+msgstr "Otrzymuje przypomnienia o wyposażeniu bez przypisanego technika."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__humidity_required
+msgid "Record Humidity"
+msgstr "Rejestruj wilgotność"
+
+#. module: maintenance_calibration
+#: model_terms:ir.actions.act_window,help:maintenance_calibration.action_calibration_authorizations
+msgid ""
+"Record the training of each calibrator (F-07-02): only authorized employees "
+"can confirm internal calibrations."
+msgstr ""
+"Zapisz szkolenie każdej osoby wzorcującej (F-07-02): tylko upoważnieni "
+"pracownicy mogą potwierdzać wzorcowania wewnętrzne."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__reference_value
+msgid "Reference (mm)"
+msgstr "Wartość wzorca (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__supervision_category__reference
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment_category__default_supervision_category__reference
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_metrology_register_wizard__supervision_category__reference
+msgid "Reference Standard"
+msgstr "Wzorzec odniesienia"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Reference [mm]"
+msgstr "Wymiar wzorca [mm]"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_collection
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Reg. No."
+msgstr "Nr ewid."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_metrology_register_wizard_view_form
+msgid "Register"
+msgstr "Zarejestruj"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,name:maintenance_calibration.action_report_metrology_register
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+msgid "Register (F-07-01)"
+msgstr "Rejestr (F-07-01)"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_metrology_register_wizard
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_metrology_register_wizard_view_form
+msgid "Register Measuring Equipment"
+msgstr "Rejestracja wyposażenia pomiarowego"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_metrology_register_wizard
+msgid "Register in F-07-01"
+msgstr "Zarejestruj w F-07-01"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_metrology_register
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_equipment_view_list_register
+msgid "Register of Measuring Equipment"
+msgstr "Rejestr wyposażenia do monitorowania i pomiarów"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/wizard/calibration_plan_wizard.py:0
+msgid "Register these items first: %(items)s"
+msgstr "Najpierw zarejestruj: %(items)s"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Registration No."
+msgstr "Nr ewidencyjny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__registration_number
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__registration_number
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__registration_number
+msgid "Registration Number"
+msgstr "Numer ewidencyjny"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_calibration_reason_wizard
+msgid "Reject, Revoke or Cancel Calibration Protocols"
+msgstr "Zwrot, unieważnienie lub anulowanie protokołów wzorcowania"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Reload Points"
+msgstr "Wczytaj punkty ponownie"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_company__calibration_lead_days_external
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_config_settings__calibration_lead_days_external
+msgid "Reminder Before External Calibration (days)"
+msgstr "Przypomnienie przed wzorcowaniem zewnętrznym (dni)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_company__calibration_lead_days_internal
+#: model:ir.model.fields,field_description:maintenance_calibration.field_res_config_settings__calibration_lead_days_internal
+msgid "Reminder Before Internal Calibration (days)"
+msgstr "Przypomnienie przed wzorcowaniem wewnętrznym (dni)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.res_config_settings_view_form_inherit_calibration
+msgid "Reminders"
+msgstr "Przypomnienia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__kind__repeatability
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__line_type__repeatability
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__line_type__repeatability
+msgid "Repeatability"
+msgstr "Powtarzalność"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__required
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__required
+msgid "Required"
+msgstr "Wymagane"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__resolution
+msgid "Resolution (mm)"
+msgstr "Rozdzielczość (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__resolution_from
+msgid "Resolution From (mm)"
+msgstr "Rozdzielczość od (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__resolution_to
+msgid "Resolution To (mm)"
+msgstr "Rozdzielczość do (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_user_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_user_id
+msgid "Responsible User"
+msgstr "Użytkownik odpowiedzialny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__restriction_note
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__restriction_note
+msgid "Restriction"
+msgstr "Ograniczenie"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__result
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Result"
+msgstr "Wynik"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "Result:"
+msgstr "Wynik sprawdzenia umiejętności:"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__line_ids
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Results"
+msgstr "Wyniki wzorcowania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_reason_wizard__action__reject
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Return for Correction"
+msgstr "Zwróć do poprawy"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_collection
+msgid "Returned"
+msgstr "Zwrócono"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "Returned for correction: %(reason)s"
+msgstr "Zwrócono do poprawy: %(reason)s"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__revision
+msgid "Revision"
+msgstr "Wydanie"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__revocation_reason
+msgid "Revocation Reason"
+msgstr "Przyczyna cofnięcia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_reason_wizard__action__revoke
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Revoke"
+msgstr "Unieważnij"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_form
+msgid "Revoke this authorization from the revocation date (today if empty)?"
+msgstr "Cofnąć to upoważnienie z dniem cofnięcia (dziś, jeśli puste)?"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__state__revoked
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_authorization__state__revoked
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_search
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Revoked"
+msgstr "Unieważniony"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__revoked_date
+msgid "Revoked On"
+msgstr "Cofnięto z dniem"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "Revoked on:"
+msgstr "Cofnięto z dniem:"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "Revoked: %(reason)s"
+msgstr "Unieważniono: %(reason)s"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "Risk"
+msgstr "Ryzyko"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__risk
+msgid "Risk of Released Nonconforming Product"
+msgstr "Ryzyko zwolnienia wyrobu niezgodnego"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__message_has_sms_error
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__message_has_sms_error
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Błąd dostarczenia wiadomości SMS"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__scheme
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__scheme
+msgid "Scheme"
+msgstr "Schemat"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__section
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__section
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__section
+msgid "Section"
+msgstr "Rodzaj pomiaru"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__self_approved
+msgid "Self Approved"
+msgstr "Zatwierdzony samodzielnie"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Send to Laboratory"
+msgstr "Wyślij do laboratorium"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__sent_date
+msgid "Sent to Lab"
+msgstr "Wysłano do laboratorium"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__sequence
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__sequence
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__sequence
+msgid "Sequence"
+msgstr "Sekwencja"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Serial No."
+msgstr "Nr fabryczny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__serial_no
+msgid "Serial Number"
+msgstr "Numer Seryjny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__batch_ref
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_plan_wizard__batch_ref
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "Session"
+msgstr "Sesja"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/wizard/calibration_plan_wizard.py:0
+msgid "Session %s"
+msgstr "Sesja %s"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__signed_document
+msgid "Signed Card"
+msgstr "Podpisana karta"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__signed_document_name
+msgid "Signed Document Name"
+msgstr "Nazwa podpisanego dokumentu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__period_start
+msgid "Since"
+msgstr "Od"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_res_company__calibration_label_width
+#: model:ir.model.fields,help:maintenance_calibration.field_res_config_settings__calibration_label_width
+msgid "Size of one label on the A4 sticker sheet."
+msgstr "Rozmiar jednej etykiety na arkuszu A4."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__span_limit_um
+msgid "Span Limit Um"
+msgstr "Granica błędu całkowitego (µm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__span_result
+msgid "Span Result"
+msgstr "Wynik błędu całkowitego"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__stabilization_hours
+msgid "Stabilization (hours)"
+msgstr "Stabilizacja (godz.)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__standard_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__standard_id
+msgid "Standard"
+msgstr "Wzorzec"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_instruction_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Standards"
+msgstr "Wzorce"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__standards_snapshot
+msgid "Standards (as used)"
+msgstr "Wzorce (stan w chwili użycia)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__standard_ids
+msgid "Standards Used"
+msgstr "Użyte wzorce"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+msgid "Standards and Limits"
+msgstr "Wzorce i granice błędów"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction__standard_ids
+msgid ""
+"Standards proposed on new protocols. Ring standards whose nominal size "
+"matches a measuring point are assigned to that point."
+msgstr ""
+"Wzorce proponowane w nowych protokołach. Pierścienie wzorcowe o wymiarze "
+"nominalnym zgodnym z punktem pomiarowym są przypisywane do tego punktu."
+
+#. module: maintenance_calibration
+#: model_terms:ir.actions.act_window,help:maintenance_calibration.action_calibration_protocols
+msgid ""
+"Start a calibration from a measuring instrument with the Calibrate button, "
+"or plan a whole session from the register."
+msgstr ""
+"Rozpocznij wzorcowanie przyciskiem Wzorcuj na przyrządzie albo zaplanuj całą"
+" sesję z rejestru."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__state
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__state
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__state
+msgid "State"
+msgstr "Stan"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_search
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_equipment_view_search_register
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_collection
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Status"
+msgstr "Status"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,name:maintenance_calibration.action_report_calibration_labels_sheet
+msgid "Status Labels (A4 sheet)"
+msgstr "Etykiety statusu (arkusz A4)"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,name:maintenance_calibration.action_report_calibration_labels
+msgid "Status Labels (label printer)"
+msgstr "Etykiety statusu (drukarka etykiet)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__activity_state
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status na podstawie czynności\n"
+"Zaległe: Termin już minął\n"
+"Dzisiaj: Data czynności przypada na dzisiaj\n"
+"Zaplanowane: Przyszłe czynności."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__supervision_category__controlled
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment_category__default_supervision_category__controlled
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_metrology_register_wizard__supervision_category__controlled
+msgid "Subject to Calibration"
+msgstr "Podlegające wzorcowaniu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__suggested_result
+msgid "Suggested Result"
+msgstr "Proponowane orzeczenie"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_equipment_view_search_register
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Supervision"
+msgstr "Kategoria nadzoru"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__supervision_category
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__supervision_category
+msgid "Supervision Category"
+msgstr "Kategoria nadzoru"
+
+#. module: maintenance_calibration
+#: model:res.groups,name:maintenance_calibration.group_calibration_technician
+msgid "Technician"
+msgstr "Technik"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__temperature
+msgid "Temperature (°C)"
+msgstr "Temperatura (°C)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__stabilized
+msgid "Temperature Stabilized"
+msgstr "Stabilizacja temperaturowa"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__temp_tolerance
+msgid "Temperature Tolerance (± °C)"
+msgstr "Tolerancja temperatury (± °C)"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Temperature:"
+msgstr "Temperatura:"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__instruction_content
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction__content_html
+msgid "Text of the work instruction, shown while calibrating."
+msgstr "Treść instrukcji stanowiskowej, wyświetlana podczas wzorcowania."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid ""
+"The calibration expired on %(date)s. The equipment must not be used until it"
+" is calibrated again (P-07-01 §6)."
+msgstr ""
+"Ważność wzorcowania upłynęła %(date)s. Wyposażenia nie wolno używać do czasu"
+" ponownego wzorcowania (P-07-01 §6)."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid ""
+"The employee performed a calibration of each group marked above under the supervision of the trainer,\n"
+"                    obtained correct and repeatable results and filled in the protocol correctly."
+msgstr ""
+"Pracownik wykonał samodzielnie próbne wzorcowanie pod nadzorem instruktora "
+"dla każdej z zaznaczonych grup narzędzi, uzyskał prawidłowe i powtarzalne "
+"wyniki pomiarów oraz poprawnie wypełnił protokół wzorcowania."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_equipment_withdraw_wizard_view_form
+msgid ""
+"The equipment gets the status Withdrawn and must carry the red label\n"
+"                    “NIEZDATNY / WYCOFANY Z UŻYCIA”. An impact assessment is opened for the products\n"
+"                    measured since its last good calibration (P-07-01 §6)."
+msgstr ""
+"Wyposażenie otrzyma status Wycofany i musi zostać oznaczone czerwoną "
+"etykietą „NIEZDATNY / WYCOFANY Z UŻYCIA”. Zostanie otwarta ocena wpływu na "
+"wyroby mierzone od ostatniego pozytywnego wzorcowania (P-07-01 §6)."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "The performer"
+msgstr "Wykonujący"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid ""
+"The points are recreated from the work instruction and the readings are "
+"cleared. Continue?"
+msgstr ""
+"Punkty zostaną utworzone ponownie z instrukcji stanowiskowej, a odczyty "
+"usunięte. Kontynuować?"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_reason_wizard_view_form
+msgid ""
+"The protocol is kept with its number and marked Revoked. The register falls back on the previous\n"
+"                    approved protocol and a new draft is opened."
+msgstr ""
+"Protokół zostanie zachowany ze swoim numerem i oznaczony jako unieważniony. "
+"Rejestr wróci do poprzedniego zatwierdzonego protokołu i zostanie otwarty "
+"nowy projekt."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration_line.py:0
+msgid "The results of %(name)s can no longer be changed."
+msgstr "Wyników %(name)s nie można już zmieniać."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__certificate_accepted
+msgid ""
+"The results of the certificate meet the requirements for this equipment (ISO"
+" 9001 §7.1.5.2)."
+msgstr ""
+"Wyniki świadectwa spełniają wymagania dla tego wyposażenia (ISO 9001 "
+"§7.1.5.2)."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "The theoretical and practical (on-the-job) training covered:"
+msgstr "Szkolenie teoretyczne oraz praktyczne (stanowiskowe) obejmowało:"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/wizard/metrology_register_wizard.py:0
+msgid "These items are not in a measuring equipment category: %(items)s"
+msgstr "Te pozycje nie należą do kategorii wyposażenia pomiarowego: %(items)s"
+
+#. module: maintenance_calibration
+#: model:ir.model.constraint,message:maintenance_calibration.constraint_maintenance_equipment_registration_number_uniq
+msgid "This registration number is already used."
+msgstr "Ten numer ewidencyjny jest już używany."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_limit__value_to
+msgid "To (mm)"
+msgstr "Do (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__state__confirmed
+#: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_to_approve
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "To Approve"
+msgstr "Do zatwierdzenia"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "To Do"
+msgstr "Do zrobienia"
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "To approve"
+msgstr "Do zatwierdzenia"
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "To do"
+msgstr "Do wykonania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__kind__span
+msgid "Total Error Span"
+msgstr "Całkowity błąd wskazania"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "Total error span"
+msgstr "Całkowity błąd wskazania"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_form
+msgid "Trainee"
+msgstr "Osoba szkolona"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__trainer_id
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_authorization_view_form
+msgid "Trainer"
+msgstr "Prowadzący szkolenie"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__trainer_qualification
+msgid "Trainer Position / Qualifications"
+msgstr "Stanowisko / kwalifikacje prowadzącego"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__trainer_remarks
+msgid "Trainer Remarks"
+msgstr "Uwagi instruktora"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "Trainer remarks:"
+msgstr "Uwagi instruktora:"
+
+#. module: maintenance_calibration
+#: model:ir.actions.report,name:maintenance_calibration.action_report_calibration_authorization
+msgid "Training Card and Authorization (F-07-02)"
+msgstr "Karta szkolenia i upoważnienie (F-07-02)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__training_date
+msgid "Training Date"
+msgstr "Data szkolenia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__calibration_type
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "Type"
+msgstr "Typ"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
+msgid "Type / Manufacturer / Serial No."
+msgstr "Typ / Producent / Nr fabryczny"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__activity_exception_decoration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Typ wyjątku działania na rekordzie."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_label_content
+msgid "UNFIT / WITHDRAWN FROM USE"
+msgstr "NIEZDATNY / WYCOFANY Z UŻYCIA"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__uncertainty_um
+msgid "Uncertainty U (µm)"
+msgstr "Niepewność U (µm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__reading_unit
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction__reading_unit
+msgid "Unit of the readings when they are differences (comparison scheme)."
+msgstr "Jednostka odczytów, gdy są odchyłkami (metoda porównawcza)."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__period_end
+msgid "Until"
+msgstr "Do"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__limit_high
+msgid "Upper Limit (mm)"
+msgstr "Granica górna (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__reason__overdue
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment_withdraw_wizard__reason__overdue
+msgid "Used After Due Date"
+msgstr "Użyty po terminie"
+
+#. module: maintenance_calibration
+#: model:res.groups,name:maintenance_calibration.group_calibration_user
+msgid "User"
+msgstr "Użytkownik"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__metrology_status__valid
+msgid "Valid"
+msgstr "Ważne"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__valid_from
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__valid_from
+msgid "Valid From"
+msgstr "Obowiązuje od"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "Valid from:"
+msgstr "Upoważnienie obowiązuje od dnia:"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_label_content
+msgid "Valid until"
+msgstr "Ważne do"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction_point__nominal
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__line_type__manual
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_point__nominal_mode__absolute
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__line_type__manual
+msgid "Value"
+msgstr "Wartość"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_line__reference_value
+msgid ""
+"Value of the standard: its certified value when known, otherwise the nominal"
+" length."
+msgstr ""
+"Wartość wzorca: wartość ze świadectwa, jeśli jest znana, w przeciwnym razie "
+"wymiar nominalny."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction_point__nominal_mode
+msgid ""
+"Value: a fixed length. Range start + value: for micrometers 25-50 mm, 2.5 "
+"gives 27.5 mm. Fraction: 0 is the start, 0.5 the middle and 1 the end of the"
+" range. Nominal size: plug gauges."
+msgstr ""
+"Wartość: stała długość. Początek zakresu + wartość: dla mikrometru 25–50 mm "
+"wartość 2,5 daje 27,5 mm. Część zakresu: 0 to początek, 0,5 środek, a 1 "
+"koniec zakresu. Wymiar nominalny: sprawdziany."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__result
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+msgid "Verdict"
+msgstr "Orzeczenie końcowe"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "WITHDRAWN FROM USE"
+msgstr "WYCOFANY Z UŻYTKU"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__website_message_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__website_message_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__website_message_ids
+msgid "Website Messages"
+msgstr "Wiadomości"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__website_message_ids
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_authorization__website_message_ids
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_impact__website_message_ids
+msgid "Website communication history"
+msgstr "Historia komunikacji"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_withdraw_wizard__description
+msgid "What Happened"
+msgstr "Opis zdarzenia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__description
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_impact_view_form
+msgid "What Was Found"
+msgstr "Stwierdzone niezgodności"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_impact_document
+msgid "What was found"
+msgstr "Stwierdzone niezgodności"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_equipment_withdraw_wizard_view_form
+msgid "Withdraw"
+msgstr "Wycofaj"
+
+#. module: maintenance_calibration
+#: model:ir.model,name:maintenance_calibration.model_maintenance_equipment_withdraw_wizard
+msgid "Withdraw Measuring Equipment from Use"
+msgstr "Wycofanie wyposażenia pomiarowego z użycia"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_equipment_withdraw_wizard
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_form_inherit_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_equipment_withdraw_wizard_view_form
+msgid "Withdraw from Use"
+msgstr "Wycofaj z użycia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__withdrawal_date
+msgid "Withdrawal Date"
+msgstr "Data wycofania"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__metrology_status__withdrawn
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.hr_equipment_view_search_inherit_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "Withdrawn"
+msgstr "Wycofany"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__result__unfit
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__suggested_result__unfit
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_equipment__fitness_state__unfit
+msgid "Withdrawn from Use"
+msgstr "Wycofany z użytku"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/wizard/equipment_withdraw_wizard.py:0
+msgid "Withdrawn from use: %(reason)s. %(description)s"
+msgstr "Wycofano z użycia: %(reason)s. %(description)s"
+
+#. module: maintenance_calibration
+#: model_terms:ir.actions.act_window,help:maintenance_calibration.action_calibration_impacts
+msgid ""
+"Withdrawn or failed measuring equipment opens an assessment of the products "
+"measured since its last good calibration."
+msgstr ""
+"Wycofanie lub negatywny wynik wzorcowania otwiera ocenę wpływu na wyroby "
+"mierzone od ostatniego pozytywnego wzorcowania."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__instruction_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__calibration_instruction_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment_category__calibration_instruction_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_metrology_register_wizard__calibration_instruction_id
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_instruction_view_form
+msgid "Work Instruction"
+msgstr "Instrukcja stanowiskowa"
+
+#. module: maintenance_calibration
+#: model:ir.actions.act_window,name:maintenance_calibration.action_calibration_instructions
+#: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_instructions
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_instruction_view_list
+msgid "Work Instructions"
+msgstr "Instrukcje stanowiskowe"
+
+#. module: maintenance_calibration
+#: model:maintenance.equipment.category,name:maintenance_calibration.equipment_category_workshop
+msgid "Workshop Measuring Tools"
+msgstr "Przyrządy warsztatowe (wskaźnikowe)"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "at the calibration laboratory"
+msgstr "jest w laboratorium wzorcującym"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "calibration expired on %(date)s"
+msgstr "ważność wzorcowania upłynęła %(date)s"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "certificate %s"
+msgstr "świadectwo %s"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "choose the final result"
+msgstr "wybierz orzeczenie końcowe"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "complete the readings and checks: %(lines)s"
+msgstr "uzupełnij odczyty i kontrole: %(lines)s"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "describe the restriction"
+msgstr "opisz ograniczenie"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "dial indicator summary"
+msgstr "podsumowanie czujnika zegarowego"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "enter the certificate number and attach the certificate"
+msgstr "wpisz numer świadectwa i załącz świadectwo"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid ""
+"evaluating the results against the maximum permissible errors and wear "
+"limits, recording the protocol (F-07-03), updating the register (F-07-01) "
+"and labelling the instruments."
+msgstr ""
+"interpretację wyników, ocenę zgodności z dopuszczalnymi błędami granicznymi "
+"(MPE) oraz granicami zużycia, sporządzanie protokołów (F-07-03), "
+"aktualizację rejestru (F-07-01) oraz oznaczanie statusu przyrządów."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid ""
+"is\n"
+"                    authorized to perform internal calibrations on their own, to fill in calibration protocols (F-07-03),\n"
+"                    to update the register of measuring equipment (F-07-01) and to label the status of the equipment,\n"
+"                    for the instrument groups marked in section 4."
+msgstr ""
+"do samodzielnego wykonywania wzorcowań wewnętrznych, sporządzania protokołów"
+" pomiarowych (F-07-03), aktualizacji Rejestru Wyposażenia Pomiarowego "
+"(F-07-01) oraz oznaczania statusu zdatności wyposażenia w zakresie grup "
+"przyrządów zaznaczonych znakiem „X” w punkcie 4 niniejszego dokumentu."
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction__reading_unit__mm
+msgid "mm"
+msgstr "mm"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "never calibrated"
+msgstr "nigdy nie wzorcowany"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "not assigned"
+msgstr "nieprzypisane"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "not registered"
+msgstr "niezarejestrowany"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid ""
+"performing the measurements and reading the indications according to the "
+"work instructions;"
+msgstr ""
+"praktyczne wykonanie pomiarów, odczyt wskazań i eliminację błędów "
+"pomiarowych zgodnie z obowiązującymi instrukcjami stanowiskowymi;"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "preparing, cleaning and inspecting the instruments before calibration;"
+msgstr ""
+"przygotowanie przyrządów, czyszczenie, konserwację oraz ocenę stanu "
+"technicznego przed wzorcowaniem;"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "record the humidity"
+msgstr "wpisz wilgotność"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "record the temperature"
+msgstr "wpisz temperaturę"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "select the standards used"
+msgstr "wybierz użyte wzorce"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid ""
+"some points exceed their limits: the result can be restricted or withdrawn, "
+"not fit"
+msgstr ""
+"niektóre punkty przekraczają granice: orzeczenie może brzmieć „dopuszczony z"
+" ograniczeniem” lub „wycofany”, nie „dopuszczony”"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "standard %(standard)s: %(problem)s"
+msgstr "wzorzec %(standard)s: %(problem)s"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid ""
+"the environmental conditions of calibration (20 °C ± 2 °C, clean workplace, "
+"handling standards with gloves);"
+msgstr ""
+"warunki środowiskowe wykonywania wzorcowań (stabilizacja temperaturowa 20 °C"
+" ± 2 °C, czystość stanowiska, obchodzenie się ze wzorcami odniesienia w "
+"rękawiczkach);"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "the protocol is not a draft"
+msgstr "protokół nie jest projektem"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid ""
+"the requirements of procedure P-07-01 and of PN-EN ISO 9001 (7.1.5 and 7.2) "
+"for measuring equipment and measurement traceability;"
+msgstr ""
+"wymagania procedury P-07-01 oraz normy PN-EN ISO 9001 (pkt 7.1.5 i 7.2) w "
+"zakresie nadzoru nad wyposażeniem pomiarowym i zachowania spójności "
+"pomiarowej;"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid ""
+"the temperature %(temperature)s °C is outside 20 ± %(tolerance)s °C required"
+" by %(instruction)s"
+msgstr ""
+"temperatura %(temperature)s °C jest poza zakresem 20 ± %(tolerance)s °C "
+"wymaganym przez %(instruction)s"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "valid until %s"
+msgstr "ważne do %s"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
+msgid "withdrawn from use"
+msgstr "wycofany z użycia"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction__reading_unit__um
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "µm"
+msgstr "µm"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "µm."
+msgstr "µm."
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
+msgid "· Date:"
+msgstr "· Data:"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "· Humidity:"
+msgstr "· Wilgotność:"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_qms_form_reference
+msgid "· Issue"
+msgstr "· Wydanie"
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration_line.py:0
+msgid ""
+"“%(value)s” is not a number (line %(line)s). Type readings like 10,02 or "
+"10.02."
+msgstr ""
+"„%(value)s” nie jest liczbą (wiersz %(line)s). Wpisuj odczyty jak 10,02 lub "
+"10.02."

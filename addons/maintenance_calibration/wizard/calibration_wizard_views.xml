@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_metrology_register_wizard_view_form" model="ir.ui.view">
+        <field name="name">maintenance.metrology.register.wizard.form</field>
+        <field name="model">maintenance.metrology.register.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Register Measuring Equipment">
+                <p class="text-muted">
+                    New items get a registration number from the series of their calibration method
+                    (WZ external, WW internal, WS indicator only). Empty fields take the defaults of the
+                    category; registered items keep their current settings unless you change them here.
+                </p>
+                <field name="equipment_ids" widget="many2many_tags" readonly="1"/>
+                <group>
+                    <group>
+                        <field name="supervision_category"/>
+                        <field name="calibration_method" invisible="supervision_category == 'indicator'"/>
+                    </group>
+                    <group>
+                        <field name="calibration_instruction_id" options="{'no_create': True}"/>
+                        <field name="calibration_interval"/>
+                        <field name="external_lab_id"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_register" type="object" string="Register" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_metrology_register_wizard" model="ir.actions.act_window">
+        <field name="name">Register in F-07-01</field>
+        <field name="res_model">maintenance.metrology.register.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="group_ids" eval="[Command.link(ref('group_calibration_manager'))]"/>
+    </record>
+
+    <record id="maintenance_calibration_plan_wizard_view_form" model="ir.ui.view">
+        <field name="name">maintenance.calibration.plan.wizard.form</field>
+        <field name="model">maintenance.calibration.plan.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Plan a Calibration Session">
+                <p class="text-muted">
+                    A draft protocol is prepared for every selected item, with the measuring points of its work
+                    instruction. Items that already have an open protocol keep it.
+                </p>
+                <field name="equipment_ids" widget="many2many_tags" readonly="1"/>
+                <group>
+                    <field name="date"/>
+                    <field name="performer_id"/>
+                    <field name="batch_ref"/>
+                </group>
+                <footer>
+                    <button name="action_plan" type="object" string="Prepare Protocols" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_calibration_plan_wizard" model="ir.actions.act_window">
+        <field name="name">Plan Calibration Session</field>
+        <field name="res_model">maintenance.calibration.plan.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="group_ids" eval="[Command.link(ref('group_calibration_technician'))]"/>
+    </record>
+
+    <record id="maintenance_equipment_withdraw_wizard_view_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.withdraw.wizard.form</field>
+        <field name="model">maintenance.equipment.withdraw.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Withdraw from Use">
+                <p class="text-muted">
+                    The equipment gets the status Withdrawn and must carry the red label
+                    “NIEZDATNY / WYCOFANY Z UŻYCIA”. An impact assessment is opened for the products
+                    measured since its last good calibration (P-07-01 §6).
+                </p>
+                <field name="equipment_ids" widget="many2many_tags" readonly="1"/>
+                <group>
+                    <field name="reason"/>
+                    <field name="date"/>
+                    <field name="description"/>
+                </group>
+                <footer>
+                    <button name="action_withdraw" type="object" string="Withdraw" class="btn-danger"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipment_withdraw_wizard" model="ir.actions.act_window">
+        <field name="name">Withdraw from Use</field>
+        <field name="res_model">maintenance.equipment.withdraw.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[Command.link(ref('group_calibration_technician'))]"/>
+    </record>
+
+    <record id="maintenance_calibration_reason_wizard_view_form" model="ir.ui.view">
+        <field name="name">maintenance.calibration.reason.wizard.form</field>
+        <field name="model">maintenance.calibration.reason.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Protocol">
+                <field name="calibration_ids" invisible="1"/>
+                <group>
+                    <field name="action" widget="radio"/>
+                    <field name="reason" required="action != 'cancel'" placeholder="Kept in the history of the protocol"/>
+                </group>
+                <p class="text-muted" invisible="action != 'revoke'">
+                    The protocol is kept with its number and marked Revoked. The register falls back on the previous
+                    approved protocol and a new draft is opened.
+                </p>
+                <footer>
+                    <button name="action_apply" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_calibration_reason_wizard" model="ir.actions.act_window">
+        <field name="name">Protocol</field>
+        <field name="res_model">maintenance.calibration.reason.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

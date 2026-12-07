@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_equipment_category_view_form_inherit_catalog" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.form.inherit.catalog</field>
+        <field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_category_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@icon='fa-cubes']/field[@name='equipment_count']" position="replace">
+                <field string="Equipment" name="equipment_count_total" widget="statinfo"/>
+            </xpath>
+            <field name="technician_user_id" position="before">
+                <field name="parent_id" class="oe_inline" options="{'no_create': True}"/>
+                <field name="icon" class="oe_inline" placeholder="e.g. fa-wrench"/>
+                <field name="sequence" class="oe_inline"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Ordered by path so that every subtree stays together. -->
+    <record id="hr_equipment_category_view_tree_inherit_catalog" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.list.inherit.catalog</field>
+        <field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_category_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">parent_path</attribute>
+            </xpath>
+            <field name="name" position="replace">
+                <field name="complete_name" string="Category"/>
+                <field name="equipment_count_total" string="Equipment"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_equipment_category_view_search_inherit_catalog" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.search.inherit.catalog</field>
+        <field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_category_view_search"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes">
+                <attribute name="filter_domain">[('display_name', 'ilike', self)]</attribute>
+            </field>
+            <field name="name" position="after">
+                <field name="parent_id"/>
+            </field>
+            <xpath expr="//group" position="before">
+                <filter string="Main Categories" name="main_categories" domain="[('parent_id', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

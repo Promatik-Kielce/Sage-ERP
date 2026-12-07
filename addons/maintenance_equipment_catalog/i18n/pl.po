@@ -1,0 +1,549 @@
+# Translation of Sage ERP Server.
+# This file contains the translation of the following modules:
+# 	* maintenance_equipment_catalog
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 13:40+0000\n"
+"PO-Revision-Date: 2026-12-07 13:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#. module: maintenance_equipment_catalog
+#. odoo-python
+#: code:addons/maintenance_equipment_catalog/wizard/maintenance_equipment_categorize_wizard.py:0
+msgid "%(count)s items were moved to their new category."
+msgstr "Przeniesiono do nowej kategorii: %(count)s szt."
+
+#. module: maintenance_equipment_catalog
+#. odoo-python
+#: code:addons/maintenance_equipment_catalog/models/maintenance_equipment_category.py:0
+msgid "A category cannot be placed inside one of its own subcategories."
+msgstr "Kategorii nie można umieścić w jej własnej podkategorii."
+
+#. module: maintenance_equipment_catalog
+#. odoo-python
+#: code:addons/maintenance_equipment_catalog/models/maintenance_equipment_category_rule.py:0
+msgid "A rule needs keywords, source categories, or both."
+msgstr "Reguła wymaga słów kluczowych, kategorii źródłowych lub obu."
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__active
+msgid "Active"
+msgstr "Aktywne"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.actions.act_window,help:maintenance_equipment_catalog.maintenance_equipment_category_rule_action
+msgid "Add a categorization rule"
+msgstr "Dodaj regułę kategoryzacji"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__apply
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_categorize_wizard_view_form
+msgid "Apply"
+msgstr "Zastosuj"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,help:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__source_category_ids
+msgid ""
+"Apply the rule only to equipment in these categories or their subcategories."
+" Leave empty to apply it everywhere."
+msgstr ""
+"Stosuj regułę tylko do wyposażenia z tych kategorii lub ich podkategorii. "
+"Pozostaw puste, aby stosować ją wszędzie."
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_category_rule_view_search
+msgid "Archived"
+msgstr "Zarchiwizowane"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.actions.act_window,name:maintenance_equipment_catalog.maintenance_equipment_categorize_wizard_action
+msgid "Auto-categorize"
+msgstr "Kategoryzuj automatycznie"
+
+#. module: maintenance_equipment_catalog
+#. odoo-python
+#: code:addons/maintenance_equipment_catalog/wizard/maintenance_equipment_categorize_wizard.py:0
+#: model:ir.model,name:maintenance_equipment_catalog.model_maintenance_equipment_categorize_wizard
+#: model:ir.ui.menu,name:maintenance_equipment_catalog.menu_maintenance_categorize_wizard
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_categorize_wizard_view_form
+msgid "Auto-categorize Equipment"
+msgstr "Automatyczna kategoryzacja wyposażenia"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model,name:maintenance_equipment_catalog.model_maintenance_equipment_categorize_wizard_line
+msgid "Auto-categorize Equipment Line"
+msgstr "Pozycja automatycznej kategoryzacji wyposażenia"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_categorize_wizard_view_form
+msgid "Back"
+msgstr "Wstecz"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_categorize_wizard_view_form
+msgid "Cancel"
+msgstr "Anuluj"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.hr_equipment_view_search_inherit_catalog
+msgid "Categories"
+msgstr "Kategorie"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.actions.act_window,name:maintenance_equipment_catalog.maintenance_equipment_category_rule_action
+#: model:ir.ui.menu,name:maintenance_equipment_catalog.menu_maintenance_category_rules
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_category_rule_view_list
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_category_rule_view_search
+msgid "Categorization Rules"
+msgstr "Reguły kategoryzacji"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.hr_equipment_category_view_tree_inherit_catalog
+msgid "Category"
+msgstr "Kategoria"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,help:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__keywords
+msgid ""
+"Comma-separated word beginnings, matched against the equipment name and "
+"model regardless of case and Polish accents: 'klucz' matches 'Klucze', but "
+"'miar' does not match 'Suwmiarka'. Leave empty to move everything from the "
+"source categories."
+msgstr ""
+"Początki słów oddzielone przecinkami, porównywane z nazwą i modelem "
+"wyposażenia bez względu na wielkość liter i polskie znaki: 'klucz' pasuje do"
+" 'Klucze', ale 'miar' nie pasuje do 'Suwmiarka'. Pozostaw puste, aby "
+"przenieść wszystko z kategorii źródłowych."
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__create_uid
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__create_uid
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__create_uid
+msgid "Created by"
+msgstr "Utworzył(a)"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__create_date
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__create_date
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__create_date
+msgid "Created on"
+msgstr "Data utworzenia"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__current_category_id
+msgid "Current Category"
+msgstr "Obecna kategoria"
+
+#. module: maintenance_equipment_catalog
+#: model:maintenance.equipment.category,name:maintenance_equipment_catalog.equipment_category_tools_cutting
+msgid "Cutting and Threading Tools"
+msgstr "Narzędzia skrawające i do gwintowania"
+
+#. module: maintenance_equipment_catalog
+#. odoo-javascript
+#: code:addons/maintenance_equipment_catalog/static/src/overview/equipment_overview.xml:0
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.hr_equipment_view_search_inherit_catalog
+msgid "Departments"
+msgstr "Działy"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__display_name
+msgid "Display Name"
+msgstr "Nazwa wyświetlana"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_categorize_wizard_view_form
+msgid ""
+"Each item is checked against the categorization rules, from top to bottom.\n"
+"                        Nothing changes until you confirm the preview."
+msgstr ""
+"Każda pozycja jest sprawdzana według reguł kategoryzacji, od góry do dołu. "
+"Nic się nie zmieni, dopóki nie zatwierdzisz podglądu."
+
+#. module: maintenance_equipment_catalog
+#: model:maintenance.equipment.category,name:maintenance_equipment_catalog.equipment_category_tools_electrical
+msgid "Electrical Assembly Tools"
+msgstr "Narzędzia elektromonterskie"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__equipment_id
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.hr_equipment_category_view_form_inherit_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.hr_equipment_category_view_tree_inherit_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_view_graph
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_view_pivot
+msgid "Equipment"
+msgstr "Wyposażenie"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category__equipment_count_total
+msgid "Equipment (incl. subcategories)"
+msgstr "Wyposażenie (z podkategoriami)"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model,name:maintenance_equipment_catalog.model_maintenance_equipment_category_rule
+msgid "Equipment Categorization Rule"
+msgstr "Reguła kategoryzacji wyposażenia"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__equipment_count
+msgid "Equipment Count"
+msgstr "Liczba pozycji"
+
+#. module: maintenance_equipment_catalog
+#. odoo-javascript
+#: code:addons/maintenance_equipment_catalog/static/src/overview/equipment_overview.xml:0
+#: model:ir.actions.client,name:maintenance_equipment_catalog.action_equipment_overview
+msgid "Equipment Overview"
+msgstr "Przegląd wyposażenia"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,help:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__source_category_ids
+msgid ""
+"Equipment in these categories and their subcategories is checked against the"
+" rules."
+msgstr ""
+"Wyposażenie z tych kategorii i ich podkategorii zostanie sprawdzone według "
+"reguł."
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,help:maintenance_equipment_catalog.field_maintenance_equipment_category__icon
+msgid "Font Awesome icon class shown on the overview, e.g. fa-wrench."
+msgstr "Klasa ikony Font Awesome wyświetlana w przeglądzie, np. fa-wrench."
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__source_category_ids
+msgid "From Categories"
+msgstr "Z kategorii"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category__complete_name
+msgid "Full Name"
+msgstr "Pełna nazwa"
+
+#. module: maintenance_equipment_catalog
+#: model:maintenance.equipment.category,name:maintenance_equipment_catalog.equipment_category_tools_hand
+msgid "Hand Tools"
+msgstr "Narzędzia ręczne"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__has_properties
+msgid "Has Properties"
+msgstr "Ma właściwości"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_categorize_wizard_view_form
+msgid ""
+"Highlighted items have property values. Values that their new category does "
+"not define will be lost."
+msgstr ""
+"Wyróżnione pozycje mają wypełnione właściwości. Wartości, których nowa "
+"kategoria nie definiuje, zostaną utracone."
+
+#. module: maintenance_equipment_catalog
+#. odoo-javascript
+#: code:addons/maintenance_equipment_catalog/static/src/overview/equipment_overview.xml:0
+msgid "Holders"
+msgstr "Użytkownicy wyposażenia"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__id
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__id
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category__id
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__id
+msgid "ID"
+msgstr "ID"
+
+#. module: maintenance_equipment_catalog
+#: model:maintenance.equipment.category,name:maintenance_equipment_catalog.equipment_category_it
+msgid "IT Hardware"
+msgstr "Sprzęt IT"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category__icon
+msgid "Icon"
+msgstr "Ikona"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__include_uncategorized
+msgid "Include Equipment Without Category"
+msgstr "Uwzględnij wyposażenie bez kategorii"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__keywords
+msgid "Keywords"
+msgstr "Słowa kluczowe"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__write_uid
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__write_uid
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__write_uid
+msgid "Last Updated by"
+msgstr "Ostatnio aktualizowane przez"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__write_date
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__write_date
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__write_date
+msgid "Last Updated on"
+msgstr "Data ostatniej aktualizacji"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.hr_equipment_category_view_search_inherit_catalog
+msgid "Main Categories"
+msgstr "Kategorie główne"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment__root_category_id
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category__root_id
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.hr_equipment_view_search_inherit_catalog
+msgid "Main Category"
+msgstr "Kategoria główna"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model,name:maintenance_equipment_catalog.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "Sprzęt do konserwacji"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model,name:maintenance_equipment_catalog.model_maintenance_equipment_category
+msgid "Maintenance Equipment Category"
+msgstr "Kategoria sprzętu do konserwacji"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__rule_id
+msgid "Matched Rule"
+msgstr "Dopasowana reguła"
+
+#. module: maintenance_equipment_catalog
+#: model:maintenance.equipment.category,name:maintenance_equipment_catalog.equipment_category_measuring
+msgid "Measuring Instruments"
+msgstr "Przyrządy pomiarowe"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__target_category_id
+msgid "Move To"
+msgstr "Przenieś do"
+
+#. module: maintenance_equipment_catalog
+#. odoo-python
+#: code:addons/maintenance_equipment_catalog/models/maintenance_equipment_category.py:0
+msgid "Move or delete the subcategories first."
+msgstr "Najpierw przenieś lub usuń podkategorie."
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__proposed_category_id
+msgid "New Category"
+msgstr "Nowa kategoria"
+
+#. module: maintenance_equipment_catalog
+#. odoo-javascript
+#: code:addons/maintenance_equipment_catalog/static/src/overview/equipment_overview.xml:0
+msgid "No equipment assigned to a department"
+msgstr "Brak wyposażenia przypisanego do działu"
+
+#. module: maintenance_equipment_catalog
+#. odoo-javascript
+#: code:addons/maintenance_equipment_catalog/static/src/overview/equipment_overview.xml:0
+msgid "No equipment assigned to a person"
+msgstr "Brak wyposażenia przypisanego do osoby"
+
+#. module: maintenance_equipment_catalog
+#. odoo-javascript
+#: code:addons/maintenance_equipment_catalog/static/src/overview/equipment_overview.xml:0
+msgid "No match"
+msgstr "Brak wyników"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__unmatched_equipment_ids
+msgid "Not Matched by Any Rule"
+msgstr "Niedopasowane do żadnej reguły"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_categorize_wizard_view_form
+msgid "Not matched by any rule"
+msgstr "Niedopasowane do żadnej reguły"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__source_category_ids
+msgid "Only From Categories"
+msgstr "Tylko z kategorii"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.ui.menu,name:maintenance_equipment_catalog.menu_equipment_overview
+msgid "Overview"
+msgstr "Przegląd"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category__parent_id
+msgid "Parent Category"
+msgstr "Kategoria nadrzędna"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category__parent_path
+msgid "Parent Path"
+msgstr "Ścieżka nadrzędna"
+
+#. module: maintenance_equipment_catalog
+#: model:maintenance.equipment.category,name:maintenance_equipment_catalog.equipment_category_tools_ppe
+msgid "Personal Protective Equipment"
+msgstr "Środki ochrony indywidualnej"
+
+#. module: maintenance_equipment_catalog
+#: model:maintenance.equipment.category,name:maintenance_equipment_catalog.equipment_category_tools_power
+msgid "Power Tools and Batteries"
+msgstr "Elektronarzędzia i akumulatory"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields.selection,name:maintenance_equipment_catalog.selection__maintenance_equipment_categorize_wizard__state__preview
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_categorize_wizard_view_form
+msgid "Preview"
+msgstr "Podgląd"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__properties_warning
+msgid "Properties Warning"
+msgstr "Ostrzeżenie o właściwościach"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__line_ids
+msgid "Proposed Changes"
+msgstr "Proponowane zmiany"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.actions.act_window,help:maintenance_equipment_catalog.maintenance_equipment_category_rule_action
+msgid ""
+"Rules are checked from top to bottom and the first one that matches\n"
+"                decides the category. Drag the rules to change their order."
+msgstr ""
+"Reguły są sprawdzane od góry do dołu, a kategorię wyznacza pierwsza "
+"pasująca. Przeciągnij reguły, aby zmienić ich kolejność."
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields.selection,name:maintenance_equipment_catalog.selection__maintenance_equipment_categorize_wizard__state__scope
+msgid "Scope"
+msgstr "Zakres"
+
+#. module: maintenance_equipment_catalog
+#. odoo-javascript
+#: code:addons/maintenance_equipment_catalog/static/src/overview/equipment_overview.js:0
+msgid "Search an item, serial or registration number, or a person"
+msgstr "Szukaj pozycji, numeru seryjnego lub ewidencyjnego albo osoby"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__equipment_ids
+msgid "Selected Equipment"
+msgstr "Wybrane wyposażenie"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category__sequence
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category_rule__sequence
+msgid "Sequence"
+msgstr "Sekwencja"
+
+#. module: maintenance_equipment_catalog
+#: model:maintenance.equipment.category,name:maintenance_equipment_catalog.equipment_category_software
+msgid "Software and Licenses"
+msgstr "Oprogramowanie i licencje"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard__state
+msgid "State"
+msgstr "Stan"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_category__child_ids
+msgid "Subcategories"
+msgstr "Podkategorie"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_category_rule_view_search
+msgid "Target Category"
+msgstr "Kategoria docelowa"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,help:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__has_properties
+msgid ""
+"The item has property values; those its new category does not define are "
+"lost when it moves."
+msgstr ""
+"Pozycja ma wypełnione właściwości; te, których nowa kategoria nie definiuje,"
+" zostaną utracone przy przeniesieniu."
+
+#. module: maintenance_equipment_catalog
+#. odoo-python
+#: code:addons/maintenance_equipment_catalog/wizard/maintenance_equipment_categorize_wizard.py:0
+msgid ""
+"There is no equipment to check: select equipment, source categories, or "
+"include the equipment without category."
+msgstr ""
+"Brak wyposażenia do sprawdzenia: wybierz wyposażenie lub kategorie źródłowe "
+"albo uwzględnij wyposażenie bez kategorii."
+
+#. module: maintenance_equipment_catalog
+#: model:maintenance.equipment.category,name:maintenance_equipment_catalog.equipment_category_tools
+msgid "Tools"
+msgstr "Narzędzia"
+
+#. module: maintenance_equipment_catalog
+#. odoo-python
+#: code:addons/maintenance_equipment_catalog/models/maintenance_equipment.py:0
+msgid "Uncategorized"
+msgstr "Bez kategorii"
+
+#. module: maintenance_equipment_catalog
+#. odoo-python
+#: code:addons/maintenance_equipment_catalog/models/maintenance_equipment.py:0
+msgid "Uncategorized Equipment"
+msgstr "Wyposażenie bez kategorii"
+
+#. module: maintenance_equipment_catalog
+#: model:ir.model.fields,field_description:maintenance_equipment_catalog.field_maintenance_equipment_categorize_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Kreator"
+
+#. module: maintenance_equipment_catalog
+#. odoo-javascript
+#: code:addons/maintenance_equipment_catalog/static/src/overview/equipment_overview.xml:0
+msgid "assigned ·"
+msgstr "przypisanych ·"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.hr_equipment_category_view_form_inherit_catalog
+msgid "e.g. fa-wrench"
+msgstr "np. fa-wrench"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_category_rule_view_list
+msgid "e.g. śrubokręt, wkrętak"
+msgstr "np. śrubokręt, wkrętak"
+
+#. module: maintenance_equipment_catalog
+#. odoo-javascript
+#: code:addons/maintenance_equipment_catalog/static/src/overview/equipment_overview.xml:0
+msgid "items ·"
+msgstr "pozycji ·"
+
+#. module: maintenance_equipment_catalog
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_catalog.maintenance_equipment_categorize_wizard_view_form
+msgid "selected items will be checked."
+msgstr "wybranych pozycji zostanie sprawdzonych."
+
+#. module: maintenance_equipment_catalog
+#. odoo-javascript
+#: code:addons/maintenance_equipment_catalog/static/src/overview/equipment_overview.xml:0
+msgid "unassigned"
+msgstr "nieprzypisanych"

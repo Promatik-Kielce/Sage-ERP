@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Equipment form: status, actions and the Metrology tab of measuring equipment. -->
+    <record id="hr_equipment_view_form_inherit_calibration" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.inherit.calibration</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header groups="maintenance_calibration.group_calibration_user" invisible="not metrology_managed">
+                    <button name="%(action_metrology_register_wizard)d" type="action" string="Register"
+                        class="btn-primary" invisible="registration_number"
+                        groups="maintenance_calibration.group_calibration_manager"/>
+                    <button name="action_calibrate" type="object" string="Calibrate" class="btn-primary"
+                        invisible="not registration_number"
+                        groups="maintenance_calibration.group_calibration_technician"/>
+                    <button name="%(action_equipment_withdraw_wizard)d" type="action" string="Withdraw from Use"
+                        invisible="not registration_number or fitness_state == 'unfit'"
+                        groups="maintenance_calibration.group_calibration_technician"/>
+                    <button name="%(action_metrology_register_wizard)d" type="action" string="Change Supervision"
+                        invisible="not registration_number"
+                        groups="maintenance_calibration.group_calibration_manager"/>
+                </header>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_open_calibrations" type="object" class="oe_stat_button" icon="fa-tachometer"
+                    invisible="not metrology_managed" groups="maintenance_calibration.group_calibration_user">
+                    <field string="Protocols" name="calibration_count" widget="statinfo"/>
+                </button>
+                <button name="action_open_impacts" type="object" class="oe_stat_button" icon="fa-exclamation-triangle"
+                    invisible="not impact_count" groups="maintenance_calibration.group_calibration_user">
+                    <field string="Impact Assessments" name="impact_count" widget="statinfo"/>
+                </button>
+            </div>
+            <xpath expr="//div[hasclass('oe_title')]" position="inside">
+                <div invisible="not metrology_managed" groups="maintenance_calibration.group_calibration_user">
+                    <span class="fs-5 fw-bold me-2" invisible="not registration_number"><field name="registration_number" readonly="1"/></span>
+                    <field name="metrology_status" widget="badge"
+                        decoration-success="metrology_status == 'valid'"
+                        decoration-warning="metrology_status == 'due_soon'"
+                        decoration-danger="metrology_status in ('overdue', 'withdrawn')"
+                        decoration-info="metrology_status == 'at_lab'"/>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Metrology" name="metrology" invisible="not metrology_managed"
+                    groups="maintenance_calibration.group_calibration_user">
+                    <group>
+                        <group string="Register (F-07-01)" name="metrology_register">
+                            <field name="registration_number" groups="maintenance_calibration.group_calibration_manager"/>
+                            <field name="supervision_category" readonly="1"/>
+                            <field name="calibration_method" readonly="1" invisible="supervision_category == 'indicator'"/>
+                            <field name="calibration_instruction_id" options="{'no_create': True}"/>
+                            <field name="calibration_interval"/>
+                            <field name="external_lab_id" invisible="calibration_method != 'external'"/>
+                        </group>
+                        <group string="Status" name="metrology_status_group">
+                            <field name="fitness_state" readonly="1"/>
+                            <field name="restriction_note" readonly="1" invisible="fitness_state != 'restricted'"/>
+                            <field name="last_calibration_date" readonly="1"/>
+                            <field name="next_calibration_date" readonly="1"/>
+                            <field name="last_certificate_ref" readonly="1"/>
+                            <field name="withdrawal_date" readonly="1" invisible="not withdrawal_date"/>
+                        </group>
+                        <group string="Measuring Characteristics" name="metrology_technical">
+                            <field name="manufacturer"/>
+                            <label for="range_min" string="Range (mm)"/>
+                            <div class="o_row">
+                                <field name="range_min" class="oe_inline"/> – <field name="range_max" class="oe_inline"/>
+                            </div>
+                            <field name="resolution"/>
+                            <field name="range_note"/>
+                            <field name="class_code"/>
+                        </group>
+                        <group string="Standards and Limits" name="metrology_standard">
+                            <field name="nominal_size"/>
+                            <field name="certified_value"/>
+                            <field name="limit_override_um"/>
+                        </group>
+                    </group>
+                    <field name="calibration_ids" readonly="1">
+                        <list decoration-muted="state in ('cancelled', 'revoked')">
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="calibration_type"/>
+                            <field name="performer_id"/>
+                            <field name="result" widget="badge" decoration-success="result == 'fit'"
+                                decoration-warning="result == 'restricted'" decoration-danger="result == 'unfit'"/>
+                            <field name="next_date"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_equipment_view_kanban_inherit_calibration" model="ir.ui.view">
+        <field name="name">maintenance.equipment.kanban.inherit.calibration</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']/div[1]" position="before">
+                <div t-if="record.registration_number.raw_value" class="d-flex align-items-center gap-1 mb-1">
+                    <field name="registration_number" class="badge text-bg-light border"/>
+                    <field name="metrology_status" widget="badge"
+                        decoration-success="metrology_status == 'valid'"
+                        decoration-warning="metrology_status == 'due_soon'"
+                        decoration-danger="metrology_status in ('overdue', 'withdrawn')"
+                        decoration-info="metrology_status == 'at_lab'"/>
+                    <field name="next_calibration_date" class="small text-muted ms-auto"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_equipment_view_tree_inherit_calibration" model="ir.ui.view">
+        <field name="name">maintenance.equipment.list.inherit.calibration</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="before">
+                <field name="registration_number" optional="show"/>
+            </field>
+            <field name="category_id" position="after">
+                <field name="metrology_status" widget="badge" optional="show"
+                    decoration-success="metrology_status == 'valid'"
+                    decoration-warning="metrology_status == 'due_soon'"
+                    decoration-danger="metrology_status in ('overdue', 'withdrawn')"
+                    decoration-info="metrology_status == 'at_lab'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_equipment_view_search_inherit_calibration" model="ir.ui.view">
+        <field name="name">maintenance.equipment.search.inherit.calibration</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_search"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes">
+                <attribute name="filter_domain">[
+                    '|', '|', '|', '|',
+                    ('name', 'ilike', self), ('model', 'ilike', self), ('serial_no', 'ilike', self),
+                    ('partner_ref', 'ilike', self), ('registration_number', 'ilike', self)]</attribute>
+            </field>
+            <filter name="under_maintenance" position="after">
+                <separator/>
+                <filter string="Measuring Equipment" name="metrology" domain="[('metrology_managed', '=', True)]"/>
+                <filter string="Due Soon" name="calibration_due" domain="[('metrology_status', '=', 'due_soon')]"/>
+                <filter string="Overdue" name="calibration_overdue" domain="[('metrology_status', '=', 'overdue')]"/>
+                <filter string="Withdrawn" name="calibration_withdrawn" domain="[('metrology_status', '=', 'withdrawn')]"/>
+                <filter string="Not Registered" name="calibration_unregistered" domain="[('metrology_status', '=', 'unregistered')]"/>
+            </filter>
+            <filter name="category" position="after">
+                <filter string="Calibration Status" name="group_metrology_status" context="{'group_by': 'metrology_status'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <!-- Register (F-07-01) -->
+    <record id="maintenance_equipment_view_search_register" model="ir.ui.view">
+        <field name="name">maintenance.equipment.search.register</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_search"/>
+        <field name="mode">primary</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <xpath expr="//searchpanel" position="inside">
+                <field name="metrology_status" string="Status" select="multi" icon="fa-tachometer" enable_counters="1"/>
+                <field name="supervision_category" string="Supervision" select="multi" icon="fa-shield" enable_counters="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_view_list_register" model="ir.ui.view">
+        <field name="name">maintenance.equipment.list.register</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list string="Register of Measuring Equipment" default_order="registration_number"
+                decoration-danger="metrology_status in ('overdue', 'withdrawn')"
+                decoration-warning="metrology_status == 'due_soon'"
+                decoration-muted="metrology_status in ('unregistered', 'pending')">
+                <field name="registration_number"/>
+                <field name="name"/>
+                <field name="manufacturer" optional="show"/>
+                <field name="model" optional="show"/>
+                <field name="serial_no" optional="show"/>
+                <field name="range_display" optional="show"/>
+                <field name="category_id" optional="hide"/>
+                <field name="supervision_category" optional="show"/>
+                <field name="calibration_method" optional="show"/>
+                <field name="calibration_instruction_id" optional="hide"/>
+                <field name="calibration_interval" optional="show"/>
+                <field name="last_calibration_date" optional="show"/>
+                <field name="next_calibration_date"/>
+                <field name="last_certificate_ref" optional="show"/>
+                <field name="department_id" optional="show"/>
+                <field name="employee_id" widget="many2one_avatar_employee" optional="show"/>
+                <field name="fitness_state" optional="hide"/>
+                <field name="metrology_status" widget="badge"
+                    decoration-success="metrology_status == 'valid'"
+                    decoration-warning="metrology_status == 'due_soon'"
+                    decoration-danger="metrology_status in ('overdue', 'withdrawn')"
+                    decoration-info="metrology_status == 'at_lab'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_view_calendar_metrology" model="ir.ui.view">
+        <field name="name">maintenance.equipment.calendar.metrology</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="arch" type="xml">
+            <calendar string="Calibration Planning" date_start="next_calibration_date" color="category_id"
+                mode="month" quick_create="0" event_open_popup="1">
+                <field name="registration_number"/>
+                <field name="employee_id"/>
+                <field name="metrology_status"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_metrology_register" model="ir.actions.act_window">
+        <field name="name">Register of Measuring Equipment</field>
+        <field name="res_model">maintenance.equipment</field>
+        <field name="path">measuring-equipment</field>
+        <field name="view_mode">list,kanban,calendar,form</field>
+        <field name="domain">[('metrology_managed', '=', True)]</field>
+        <field name="search_view_id" ref="maintenance_equipment_view_search_register"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('maintenance_equipment_view_list_register')}),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('maintenance.hr_equipment_view_kanban')}),
+            Command.create({'view_mode': 'calendar', 'view_id': ref('maintenance_equipment_view_calendar_metrology')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('maintenance.hr_equipment_view_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No measuring equipment yet</p>
+            <p>
+                Put equipment in a category of the Measuring Instruments branch, then use
+                Register to give it its registration number (WZ, WW or WS).
+            </p>
+        </field>
+    </record>
+
+    <record id="action_metrology_planning" model="ir.actions.act_window">
+        <field name="name">Calibration Planning</field>
+        <field name="res_model">maintenance.equipment</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="domain">[('metrology_managed', '=', True), ('registration_number', '!=', False)]</field>
+        <field name="search_view_id" ref="maintenance_equipment_view_search_register"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'calendar', 'view_id': ref('maintenance_equipment_view_calendar_metrology')}),
+            Command.create({'view_mode': 'list', 'view_id': ref('maintenance_equipment_view_list_register')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('maintenance.hr_equipment_view_form')})]"/>
+    </record>
+</odoo>

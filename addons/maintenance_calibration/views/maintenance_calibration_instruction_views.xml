@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_calibration_instruction_view_list" model="ir.ui.view">
+        <field name="name">maintenance.calibration.instruction.list</field>
+        <field name="model">maintenance.calibration.instruction</field>
+        <field name="arch" type="xml">
+            <list string="Work Instructions">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="revision"/>
+                <field name="valid_from" optional="show"/>
+                <field name="scheme" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="maintenance_calibration_instruction_view_form" model="ir.ui.view">
+        <field name="name">maintenance.calibration.instruction.form</field>
+        <field name="model">maintenance.calibration.instruction</field>
+        <field name="arch" type="xml">
+            <form string="Work Instruction">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="code" placeholder="IS-MW-01" class="oe_inline"/> <field name="name" class="oe_inline"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="revision"/>
+                            <field name="valid_from"/>
+                            <field name="method_text"/>
+                            <field name="document" filename="document_name"/>
+                            <field name="document_name" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="scheme"/>
+                            <field name="reading_unit" invisible="scheme != 'comparison'"/>
+                            <field name="readings_per_point"/>
+                            <field name="temp_tolerance"/>
+                            <field name="stabilization_hours"/>
+                            <field name="humidity_required"/>
+                            <field name="decision_rule_u"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Instruction" name="content">
+                            <field name="content_html"/>
+                        </page>
+                        <page string="Measuring Points" name="points">
+                            <field name="point_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_type"/>
+                                    <field name="section"/>
+                                    <field name="label"/>
+                                    <field name="nominal_mode"/>
+                                    <field name="nominal"/>
+                                    <field name="standard_id" optional="hide"/>
+                                    <field name="readings"/>
+                                    <field name="limit_um"/>
+                                    <field name="required"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Limits" name="limits">
+                            <field name="limit_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="kind"/>
+                                    <field name="section"/>
+                                    <field name="class_code"/>
+                                    <field name="resolution_from"/>
+                                    <field name="resolution_to"/>
+                                    <field name="basis"/>
+                                    <field name="value_from"/>
+                                    <field name="value_to"/>
+                                    <field name="fixed_um"/>
+                                    <field name="per_mm_um"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Standards" name="standards">
+                            <field name="standard_ids" options="{'no_create': True}">
+                                <list>
+                                    <field name="registration_number"/>
+                                    <field name="name"/>
+                                    <field name="nominal_size"/>
+                                    <field name="certified_value"/>
+                                    <field name="next_calibration_date"/>
+                                    <field name="metrology_status" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Categories" name="categories">
+                            <field name="category_ids" readonly="1">
+                                <list><field name="complete_name"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_calibration_instructions" model="ir.actions.act_window">
+        <field name="name">Work Instructions</field>
+        <field name="res_model">maintenance.calibration.instruction</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

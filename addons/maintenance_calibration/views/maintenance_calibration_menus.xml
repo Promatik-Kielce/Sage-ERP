@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_calibration_root" name="Calibration" parent="maintenance.menu_maintenance_title"
+        sequence="3" groups="group_calibration_user"/>
+    <menuitem id="menu_calibration_register" name="Equipment Register" parent="menu_calibration_root"
+        action="action_metrology_register" sequence="1"/>
+    <menuitem id="menu_calibration_protocols" name="Protocols" parent="menu_calibration_root"
+        action="action_calibration_protocols" sequence="2"/>
+    <menuitem id="menu_calibration_to_approve" name="To Approve" parent="menu_calibration_root"
+        action="action_calibration_to_approve" sequence="3" groups="group_calibration_manager"/>
+    <menuitem id="menu_calibration_planning" name="Planning" parent="menu_calibration_root"
+        action="action_metrology_planning" sequence="4"/>
+    <menuitem id="menu_calibration_authorizations" name="Authorizations" parent="menu_calibration_root"
+        action="action_calibration_authorizations" sequence="5"/>
+    <menuitem id="menu_calibration_impacts" name="Impact Assessments" parent="menu_calibration_root"
+        action="action_calibration_impacts" sequence="6"/>
+    <menuitem id="menu_calibration_configuration" name="Configuration" parent="menu_calibration_root"
+        sequence="99" groups="group_calibration_manager"/>
+    <menuitem id="menu_calibration_instructions" name="Work Instructions" parent="menu_calibration_configuration"
+        action="action_calibration_instructions" sequence="1"/>
+</odoo>

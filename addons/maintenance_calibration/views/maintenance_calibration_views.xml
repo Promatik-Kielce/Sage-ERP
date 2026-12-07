@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_calibration_view_list" model="ir.ui.view">
+        <field name="name">maintenance.calibration.list</field>
+        <field name="model">maintenance.calibration</field>
+        <field name="arch" type="xml">
+            <list string="Calibration Protocols" decoration-muted="state in ('cancelled', 'revoked')"
+                decoration-info="state == 'confirmed'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="registration_number"/>
+                <field name="equipment_id"/>
+                <field name="calibration_type" optional="show"/>
+                <field name="instruction_id" optional="hide"/>
+                <field name="performer_id" widget="many2one_avatar_employee" optional="show"/>
+                <field name="batch_ref" optional="hide"/>
+                <field name="result" widget="badge" decoration-success="result == 'fit'"
+                    decoration-warning="result == 'restricted'" decoration-danger="result == 'unfit'"/>
+                <field name="next_date" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'confirmed'"
+                    decoration-success="state == 'approved'" decoration-warning="state == 'at_lab'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="maintenance_calibration_view_search" model="ir.ui.view">
+        <field name="name">maintenance.calibration.search</field>
+        <field name="model">maintenance.calibration</field>
+        <field name="arch" type="xml">
+            <search string="Calibration Protocols">
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="registration_number"/>
+                <field name="batch_ref"/>
+                <field name="performer_id"/>
+                <filter string="To Do" name="to_do" domain="[('state', 'in', ('draft', 'at_lab'))]"/>
+                <filter string="To Approve" name="to_approve" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <separator/>
+                <filter string="Withdrawn" name="unfit" domain="[('result', '=', 'unfit')]"/>
+                <filter string="At Laboratory" name="at_lab" domain="[('state', '=', 'at_lab')]"/>
+                <separator/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Type" name="group_by_type" context="{'group_by': 'calibration_type'}"/>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Session" name="group_by_batch" context="{'group_by': 'batch_ref'}"/>
+                    <filter string="Category" name="group_by_category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="maintenance_calibration_view_form" model="ir.ui.view">
+        <field name="name">maintenance.calibration.form</field>
+        <field name="model">maintenance.calibration</field>
+        <field name="arch" type="xml">
+            <form string="Calibration Protocol">
+                <header>
+                    <button name="action_send_to_lab" type="object" string="Send to Laboratory" class="btn-primary"
+                        invisible="calibration_type != 'external' or state != 'draft'"/>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                        invisible="state not in ('draft', 'at_lab')"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                        invisible="state != 'confirmed'" groups="maintenance_calibration.group_calibration_manager"/>
+                    <button name="%(action_calibration_reason_wizard)d" type="action" string="Return for Correction"
+                        invisible="state != 'confirmed'" context="{'default_action': 'reject'}"
+                        groups="maintenance_calibration.group_calibration_manager"/>
+                    <button name="%(action_calibration_reason_wizard)d" type="action" string="Revoke"
+                        invisible="state != 'approved'" context="{'default_action': 'revoke'}"
+                        groups="maintenance_calibration.group_calibration_manager"/>
+                    <button name="action_reload_lines" type="object" string="Reload Points"
+                        invisible="state != 'draft' or calibration_type == 'external'"
+                        confirm="The points are recreated from the work instruction and the readings are cleared. Continue?"/>
+                    <button name="%(action_calibration_reason_wizard)d" type="action" string="Cancel"
+                        invisible="state in ('approved', 'revoked', 'cancelled')" context="{'default_action': 'cancel'}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(action_calibration_impacts)d" type="action" class="oe_stat_button"
+                            icon="fa-exclamation-triangle" invisible="not impact_id"
+                            context="{'search_default_equipment_id': equipment_id}">
+                            <span>Impact Assessment</span>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Withdrawn" bg_color="text-bg-danger"
+                        invisible="state != 'approved' or result != 'unfit'"/>
+                    <widget name="web_ribbon" title="Revoked" bg_color="text-bg-warning" invisible="state != 'revoked'"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <field name="scheme" invisible="1"/>
+                    <field name="max_readings" invisible="1"/>
+                    <field name="decision_rule_u" invisible="1"/>
+                    <field name="impact_id" invisible="1"/>
+                    <group>
+                        <group string="Equipment" name="equipment">
+                            <field name="equipment_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="calibration_type" readonly="state != 'draft'"/>
+                            <field name="manufacturer"/>
+                            <field name="model"/>
+                            <field name="serial_no"/>
+                            <field name="range_display"/>
+                            <field name="holder_snapshot" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Calibration" name="calibration">
+                            <field name="date" readonly="state not in ('draft', 'at_lab')"/>
+                            <field name="next_date" readonly="state not in ('draft', 'at_lab')"/>
+                            <field name="performer_id" readonly="state not in ('draft', 'at_lab')"
+                                invisible="calibration_type == 'external'"/>
+                            <field name="instruction_id" readonly="state != 'draft'"
+                                invisible="calibration_type == 'external'" options="{'no_create': True}"/>
+                            <field name="place" readonly="state not in ('draft', 'at_lab')"/>
+                            <field name="batch_ref" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                        <group string="Conditions" name="conditions" invisible="calibration_type != 'internal'">
+                            <field name="temperature" readonly="state != 'draft'"/>
+                            <field name="humidity" readonly="state != 'draft'"/>
+                            <field name="stabilized" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Verdict" name="verdict">
+                            <field name="suggested_result" widget="badge" invisible="calibration_type == 'external'"
+                                decoration-success="suggested_result == 'fit'" decoration-danger="suggested_result == 'unfit'"/>
+                            <field name="result" widget="radio" readonly="state not in ('draft', 'at_lab')"/>
+                            <field name="restriction_note" invisible="result != 'restricted'"
+                                readonly="state not in ('draft', 'at_lab')" required="result == 'restricted'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Results" name="results" invisible="calibration_type == 'external'">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom" decoration-success="result == 'pass'" decoration-danger="result == 'fail'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_type" column_invisible="True"/>
+                                    <field name="required" column_invisible="True"/>
+                                    <field name="readings_required" column_invisible="True"/>
+                                    <field name="section" optional="show"/>
+                                    <field name="label" optional="show"/>
+                                    <field name="nominal" optional="show"/>
+                                    <field name="standard_id" optional="hide" options="{'no_create': True}"/>
+                                    <field name="reference_value"/>
+                                    <field name="visual_ok" readonly="line_type != 'visual'"/>
+                                    <field name="r1" readonly="line_type == 'visual'"/>
+                                    <field name="r2" column_invisible="parent.max_readings &lt; 2" readonly="readings_required &lt; 2"/>
+                                    <field name="r3" column_invisible="parent.max_readings &lt; 3" readonly="readings_required &lt; 3"/>
+                                    <field name="r4" column_invisible="parent.max_readings &lt; 4" readonly="readings_required &lt; 4"/>
+                                    <field name="r5" column_invisible="parent.max_readings &lt; 5" readonly="readings_required &lt; 5"/>
+                                    <field name="r6" column_invisible="parent.max_readings &lt; 6" readonly="readings_required &lt; 6"/>
+                                    <field name="r7" column_invisible="parent.max_readings &lt; 7" readonly="readings_required &lt; 7"/>
+                                    <field name="r8" column_invisible="parent.max_readings &lt; 8" readonly="readings_required &lt; 8"/>
+                                    <field name="r9" column_invisible="parent.max_readings &lt; 9" readonly="readings_required &lt; 9"/>
+                                    <field name="r10" column_invisible="parent.max_readings &lt; 10" readonly="readings_required &lt; 10"/>
+                                    <field name="error_um"/>
+                                    <field name="hysteresis_um" column_invisible="parent.scheme != 'dial'"/>
+                                    <field name="limit_um" column_invisible="parent.scheme == 'limits'"/>
+                                    <field name="limit_low" column_invisible="parent.scheme != 'limits'"/>
+                                    <field name="limit_high" column_invisible="parent.scheme != 'limits'"/>
+                                    <field name="result" widget="badge" decoration-success="result == 'pass'"
+                                        decoration-danger="result == 'fail'" decoration-warning="result == 'incomplete'"/>
+                                </list>
+                            </field>
+                            <group invisible="scheme != 'dial'" string="Dial Indicator Summary">
+                                <group>
+                                    <label for="span_um"/>
+                                    <div class="o_row"><field name="span_um"/> / <field name="span_limit_um"/> µm <field name="span_result" widget="badge"/></div>
+                                    <label for="hysteresis_um"/>
+                                    <div class="o_row"><field name="hysteresis_um"/> / <field name="hysteresis_limit_um"/> µm <field name="hysteresis_result" widget="badge"/></div>
+                                    <label for="local_um"/>
+                                    <div class="o_row"><field name="local_um"/> / <field name="local_limit_um"/> µm <field name="local_result" widget="badge"/></div>
+                                </group>
+                            </group>
+                            <group invisible="not decision_rule_u">
+                                <field name="uncertainty_um" readonly="state != 'draft'"/>
+                            </group>
+                        </page>
+                        <page string="Standards" name="standards" invisible="calibration_type == 'external'">
+                            <field name="standard_ids" readonly="state != 'draft'" options="{'no_create': True}">
+                                <list>
+                                    <field name="registration_number"/>
+                                    <field name="name"/>
+                                    <field name="last_certificate_ref"/>
+                                    <field name="next_calibration_date"/>
+                                    <field name="metrology_status" widget="badge"/>
+                                </list>
+                            </field>
+                            <field name="standards_snapshot" invisible="not standards_snapshot" readonly="1"/>
+                        </page>
+                        <page string="Certificate" name="certificate" invisible="calibration_type != 'external'">
+                            <group>
+                                <group>
+                                    <field name="lab_partner_id" readonly="state not in ('draft', 'at_lab')"/>
+                                    <field name="sent_date" readonly="state not in ('draft', 'at_lab')"/>
+                                    <field name="certificate_number" readonly="state not in ('draft', 'at_lab')"/>
+                                    <field name="certificate_file" filename="certificate_filename"
+                                        readonly="state not in ('draft', 'at_lab')"/>
+                                    <field name="certificate_filename" invisible="1"/>
+                                </group>
+                                <group>
+                                    <field name="certified_value" readonly="state not in ('draft', 'at_lab')"/>
+                                    <field name="certificate_accepted" readonly="state != 'confirmed'"
+                                        groups="maintenance_calibration.group_calibration_manager"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Instruction" name="instruction" invisible="calibration_type == 'external'">
+                            <field name="instruction_content" readonly="1"/>
+                        </page>
+                        <page string="Approval" name="approval">
+                            <group>
+                                <group>
+                                    <field name="instruction_code"/>
+                                    <field name="instruction_revision"/>
+                                    <field name="authorization_id"/>
+                                </group>
+                                <group>
+                                    <field name="approver_id"/>
+                                    <field name="approval_date"/>
+                                    <field name="self_approved" invisible="not self_approved"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" readonly="state not in ('draft', 'at_lab')"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_calibration_protocols" model="ir.actions.act_window">
+        <field name="name">Calibration Protocols</field>
+        <field name="res_model">maintenance.calibration</field>
+        <field name="path">calibration-protocols</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No calibration protocol yet</p>
+            <p>Start a calibration from a measuring instrument with the Calibrate button, or plan a whole session from the register.</p>
+        </field>
+    </record>
+
+    <record id="action_calibration_to_approve" model="ir.actions.act_window">
+        <field name="name">Protocols to Approve</field>
+        <field name="res_model">maintenance.calibration</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_to_approve': 1}</field>
+    </record>
+
+    <!-- Approve a whole calibration session at once from the list. -->
+    <record id="action_server_calibration_approve" model="ir.actions.server">
+        <field name="name">Approve</field>
+        <field name="model_id" ref="model_maintenance_calibration"/>
+        <field name="binding_model_id" ref="model_maintenance_calibration"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.action_approve()</field>
+        <field name="group_ids" eval="[Command.link(ref('group_calibration_manager'))]"/>
+    </record>
+</odoo>

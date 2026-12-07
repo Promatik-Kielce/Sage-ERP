@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- F-07-01: the register, printed from any selection of equipment. -->
+    <template id="report_metrology_register">
+        <t t-call="web.html_container">
+            <t t-set="lang" t-value="docs[:1].company_id.partner_id.lang or env.lang"/>
+            <t t-set="o" t-value="docs[:1].with_context(lang=lang)"/>
+            <t t-set="items" t-value="docs.with_context(lang=lang).sorted('registration_number')"/>
+            <t t-call="web.external_layout">
+                <div class="page o_calibration_report o_calibration_register">
+                    <h4 class="text-center">REGISTER OF MONITORING AND MEASURING EQUIPMENT</h4>
+                    <table class="table table-sm table-bordered o_calibration_table">
+                        <thead>
+                            <tr>
+                                <th>Pos.</th>
+                                <th>Reg. No.</th>
+                                <th>Instrument</th>
+                                <th>Type / Manufacturer / Serial No.</th>
+                                <th>Range / Resolution</th>
+                                <th>Supervision</th>
+                                <th>Method and Place of Calibration</th>
+                                <th>Instruction / Laboratory</th>
+                                <th>Interval (months)</th>
+                                <th>Last Calibration</th>
+                                <th>Next Calibration</th>
+                                <th>Certificate / Protocol No.</th>
+                                <th>Department / Location (Holder)</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="items" t-as="equipment">
+                                <td t-out="equipment_index + 1 or ''"/>
+                                <td class="o_calibration_nowrap"><strong t-out="equipment.registration_number"/></td>
+                                <td t-out="equipment.name or ''"/>
+                                <td><t t-out="equipment.model"/> <t t-out="equipment.manufacturer"/> <t t-out="equipment.serial_no"/></td>
+                                <td t-out="equipment.range_display or ''"/>
+                                <td><span t-field="equipment.supervision_category"/></td>
+                                <td t-out="equipment._get_register_method_text() or ''"/>
+                                <td t-out="equipment.calibration_instruction_id.code or equipment.external_lab_id.name or ''"/>
+                                <td class="text-end" t-out="equipment.calibration_interval if equipment.supervision_category != 'indicator' else '—'"/>
+                                <td><span t-field="equipment.last_calibration_date"/></td>
+                                <td><span t-field="equipment.next_calibration_date"/></td>
+                                <td t-out="equipment.last_certificate_ref or ''"/>
+                                <td t-out="equipment._get_holder_snapshot() or ''"/>
+                                <td><span t-field="equipment.metrology_status"/></td>
+                                <td t-out="equipment.restriction_note or ''"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <t t-call="maintenance_calibration.report_qms_form_reference">
+                        <t t-set="form_code" t-value="'F-07-01'"/>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Status labels (P-07-01 §3, §4, §6): registration number and due date, red when
+         withdrawn, yellow for indicator tools. -->
+    <template id="report_calibration_label_content">
+        <t t-set="variant" t-value="equipment._get_label_variant()"/>
+        <div t-attf-class="o_calibration_label o_calibration_label_{{ variant }}" t-att-style="label_style">
+            <div class="o_label_company" t-out="equipment.company_id.name"/>
+            <div class="o_label_number" t-out="equipment.registration_number or equipment.name"/>
+            <t t-if="variant == 'unfit'">
+                <div class="o_label_status">UNFIT / WITHDRAWN FROM USE</div>
+            </t>
+            <t t-elif="variant == 'indicator'">
+                <div class="o_label_status">FOR INDICATION ONLY</div>
+                <div class="o_label_line">Not subject to calibration</div>
+            </t>
+            <t t-elif="variant == 'restricted'">
+                <div class="o_label_status">APPROVED WITH RESTRICTION</div>
+                <div class="o_label_line" t-out="equipment.restriction_note"/>
+                <div class="o_label_line">Valid until <span t-field="equipment.next_calibration_date"/></div>
+            </t>
+            <t t-elif="variant == 'valid'">
+                <div class="o_label_line">Calibrated <span t-field="equipment.last_calibration_date"/></div>
+                <div class="o_label_status">Valid until <span t-field="equipment.next_calibration_date"/></div>
+            </t>
+            <t t-else="">
+                <div class="o_label_status">AWAITING CALIBRATION</div>
+            </t>
+        </div>
+    </template>
+
+    <!-- web.basic_layout: without an "article" wrapper the PDF body would lose the report styles. -->
+    <template id="report_calibration_labels">
+        <t t-set="lang" t-value="docs[:1].company_id.partner_id.lang or env.lang"/>
+        <t t-set="o" t-value="docs[:1].with_context(lang=lang)"/>
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs.with_context(lang=lang)" t-as="equipment">
+                <div class="o_calibration_label_page">
+                    <t t-call="maintenance_calibration.report_calibration_label_content"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_calibration_labels_sheet">
+        <t t-set="company" t-value="docs[:1].company_id or env.company"/>
+        <t t-set="lang" t-value="company.partner_id.lang or env.lang"/>
+        <t t-set="o" t-value="docs[:1].with_context(lang=lang)"/>
+        <t t-set="label_style" t-value="'width: %smm; height: %smm;' % (company.calibration_label_width, company.calibration_label_height)"/>
+        <t t-call="web.basic_layout">
+            <div class="o_calibration_label_sheet">
+                <t t-foreach="docs.with_context(lang=lang)" t-as="equipment">
+                    <t t-call="maintenance_calibration.report_calibration_label_content"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <!-- What to collect from whom before a calibration session. -->
+    <template id="report_calibration_collection">
+        <t t-call="web.html_container">
+            <t t-set="lang" t-value="docs[:1].company_id.partner_id.lang or env.lang"/>
+            <t t-set="o" t-value="docs[:1].with_context(lang=lang)"/>
+            <t t-call="web.external_layout">
+                <div class="page o_calibration_report">
+                    <h4 class="text-center">EQUIPMENT TO COLLECT FOR CALIBRATION</h4>
+                    <div t-foreach="docs.with_context(lang=lang)._group_by_holder()" t-as="group" class="o_calibration_group">
+                        <h6 class="mt-3" t-out="group[0]"/>
+                        <table class="table table-sm table-bordered o_calibration_table o_calibration_fixed">
+                            <colgroup>
+                                <col style="width: 13%"/>
+                                <col style="width: 37%"/>
+                                <col style="width: 16%"/>
+                                <col style="width: 18%"/>
+                                <col style="width: 8%"/>
+                                <col style="width: 8%"/>
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>Reg. No.</th>
+                                    <th>Instrument</th>
+                                    <th>Next Calibration</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Collected</th>
+                                    <th class="text-center">Returned</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="group[1]" t-as="equipment">
+                                    <td><strong t-out="equipment.registration_number"/></td>
+                                    <td t-out="equipment.name or ''"/>
+                                    <td><span t-field="equipment.next_calibration_date"/></td>
+                                    <td><span t-field="equipment.metrology_status"/></td>
+                                    <td class="text-center"><span class="o_calibration_box"/></td>
+                                    <td class="text-center"><span class="o_calibration_box"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- F-07-02: training card and authorization. -->
+    <template id="report_calibration_authorization_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <t t-set="card" t-value="o.sudo()"/>
+            <div class="page o_calibration_report">
+                <h4 class="text-center">INTERNAL TRAINING CARD AND AUTHORIZATION TO PERFORM INTERNAL CALIBRATIONS</h4>
+                <p class="text-center">Document No. <strong t-out="o.name"/> · Date: <span t-field="o.training_date"/></p>
+                <h6>1. Trainee</h6>
+                <table class="table table-sm table-bordered o_calibration_table">
+                    <tr><th class="w-25">Full Name</th><td t-out="card.employee_id.name or ''"/></tr>
+                    <tr><th>Position</th><td t-out="o.job_title or ''"/></tr>
+                    <tr><th>Department</th><td t-out="card.department_id.name or ''"/></tr>
+                </table>
+                <h6>2. Trainer</h6>
+                <table class="table table-sm table-bordered o_calibration_table">
+                    <tr><th class="w-25">Full Name</th><td t-out="card.trainer_id.name or ''"/></tr>
+                    <tr><th>Position / Qualifications</th><td t-out="o.trainer_qualification or ''"/></tr>
+                </table>
+                <h6>3. Scope of the training</h6>
+                <p class="mb-1">The theoretical and practical (on-the-job) training covered:</p>
+                <ul class="small">
+                    <li>the requirements of procedure P-07-01 and of PN-EN ISO 9001 (7.1.5 and 7.2) for measuring equipment and measurement traceability;</li>
+                    <li>the environmental conditions of calibration (20 °C ± 2 °C, clean workplace, handling standards with gloves);</li>
+                    <li>preparing, cleaning and inspecting the instruments before calibration;</li>
+                    <li>performing the measurements and reading the indications according to the work instructions;</li>
+                    <li>evaluating the results against the maximum permissible errors and wear limits, recording the protocol (F-07-03), updating the register (F-07-01) and labelling the instruments.</li>
+                </ul>
+                <h6>4. Instrument groups and work instructions covered</h6>
+                <table class="table table-sm table-bordered o_calibration_table">
+                    <tr t-foreach="o.env['maintenance.calibration.instruction'].search([('scheme', '!=', 'check')])" t-as="instruction">
+                        <td class="text-center" style="width: 8%">
+                            <span t-attf-class="o_calibration_box {{ 'o_calibration_checkbox_checked' if instruction in o.instruction_ids else '' }}"
+                                t-out="'X' if instruction in o.instruction_ids else ''"/>
+                        </td>
+                        <td><t t-out="instruction.code"/>: <t t-out="instruction.name"/></td>
+                    </tr>
+                </table>
+                <h6>5. Practical exam</h6>
+                <p class="mb-1">
+                    The employee performed a calibration of each group marked above under the supervision of the trainer,
+                    obtained correct and repeatable results and filled in the protocol correctly.
+                </p>
+                <p class="mb-1">Result: <strong t-field="o.exam_result"/></p>
+                <p t-if="o.trainer_remarks" class="mb-1">Trainer remarks: <t t-out="o.trainer_remarks"/></p>
+                <table class="table table-borderless o_calibration_signatures mt-4">
+                    <tr>
+                        <td class="text-center">..................................................<br/>Date and signature of the trainee</td>
+                        <td class="text-center">..................................................<br/>Date and signature of the trainer</td>
+                    </tr>
+                </table>
+                <h6>6. AUTHORIZATION TO PERFORM INTERNAL CALIBRATIONS</h6>
+                <p>
+                    On the basis of the positive result of the training, <strong t-out="card.employee_id.name"/> is
+                    authorized to perform internal calibrations on their own, to fill in calibration protocols (F-07-03),
+                    to update the register of measuring equipment (F-07-01) and to label the status of the equipment,
+                    for the instrument groups marked in section 4.
+                </p>
+                <p class="mb-1">Valid from: <strong t-field="o.valid_from"/></p>
+                <p class="mb-1">Revoked on: <t t-if="o.revoked_date"><strong t-field="o.revoked_date"/> (<t t-out="o.revocation_reason"/>)</t><t t-else="">..............................</t></p>
+                <p t-if="o.approved_by_id" class="small text-muted">Granted in the ERP system by <t t-out="o.approved_by_id.name"/>, <span t-field="o.approval_date"/>.</p>
+                <table class="table table-borderless o_calibration_signatures mt-4">
+                    <tr><td class="text-end">..................................................<br/>Date, stamp and signature of the Quality Manager</td></tr>
+                </table>
+                <t t-call="maintenance_calibration.report_qms_form_reference">
+                    <t t-set="form_code" t-value="'F-07-02'"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_calibration_authorization">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.company_id.partner_id.lang or env.lang"/>
+                <t t-call="maintenance_calibration.report_calibration_authorization_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Impact assessment of nonconforming measuring equipment (P-07-01 §6). -->
+    <template id="report_calibration_impact_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <div class="page o_calibration_report">
+                <h4 class="text-center">IMPACT ASSESSMENT OF NONCONFORMING MEASURING EQUIPMENT</h4>
+                <p class="text-center">No. <strong t-out="o.name"/></p>
+                <table class="table table-sm table-bordered o_calibration_table">
+                    <tr><th class="w-25">Equipment</th><td t-out="o.equipment_id.display_name or ''"/><th class="w-25">Reason</th><td><span t-field="o.reason"/></td></tr>
+                    <tr><th>Detected on</th><td><span t-field="o.detected_date"/></td><th>Holder</th><td t-out="o.holder_snapshot or ''"/></tr>
+                    <tr><th>Period concerned</th><td colspan="3"><span t-field="o.period_start"/> – <span t-field="o.period_end"/></td></tr>
+                    <tr t-if="o.calibration_id"><th>Protocol</th><td colspan="3" t-out="o.calibration_id.name or ''"/></tr>
+                </table>
+                <h6>What was found</h6>
+                <p class="o_calibration_preline" t-out="o.description"/>
+                <t t-if="o.affected_calibration_ids">
+                    <h6>Protocols that used it as a standard</h6>
+                    <ul><li t-foreach="o.affected_calibration_ids" t-as="protocol"><t t-out="protocol.name"/>: <t t-out="protocol.equipment_id.display_name"/></li></ul>
+                </t>
+                <table class="table table-sm table-bordered o_calibration_table">
+                    <tr><th class="w-25">Products / batches concerned</th><td class="o_calibration_preline" t-out="o.affected_products or ''"/></tr>
+                    <tr><th>Risk</th><td><span t-field="o.risk"/></td></tr>
+                    <tr><th>Decision</th><td><span t-field="o.decision"/></td></tr>
+                    <tr><th>Actions taken</th><td class="o_calibration_preline" t-out="o.corrective_action or ''"/></tr>
+                    <tr><th>Assessed by</th><td t-out="', '.join(o.assessor_ids.mapped('name')) or ''"/></tr>
+                    <tr><th>Status</th><td><span t-field="o.state"/></td></tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_calibration_impact">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.company_id.partner_id.lang or env.lang"/>
+                <t t-call="maintenance_calibration.report_calibration_impact_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

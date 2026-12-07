@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_calibration" model="res.groups.privilege">
+        <field name="name">Calibration</field>
+        <field name="category_id" ref="base.module_category_supply_chain"/>
+    </record>
+
+    <!-- Reads the register, the protocols and the authorizations: quality
+         inspectors, foremen. -->
+    <record id="group_calibration_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_calibration"/>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Calibrates (with an F-07-02 authorization), keeps the measuring
+         equipment up to date and withdraws damaged equipment. -->
+    <record id="group_calibration_technician" model="res.groups">
+        <field name="name">Technician</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_calibration"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_calibration_user'))]"/>
+    </record>
+
+    <!-- Quality manager / CNC manager: registers equipment, approves protocols,
+         grants authorizations, decides on impact assessments. -->
+    <record id="group_calibration_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_calibration"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_calibration_technician'))]"/>
+        <field name="user_ids" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+    </record>
+
+    <data noupdate="1">
+        <!-- Regular users only see the equipment they follow (core rule). The
+             calibration groups see all measuring equipment, whoever holds it. -->
+        <record id="equipment_rule_calibration_user" model="ir.rule">
+            <field name="name">Calibration users read measuring equipment</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="domain_force">[('metrology_managed', '=', True)]</field>
+            <field name="groups" eval="[Command.link(ref('group_calibration_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="equipment_rule_calibration_technician" model="ir.rule">
+            <field name="name">Calibration technicians maintain measuring equipment</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="domain_force">[('metrology_managed', '=', True)]</field>
+            <field name="groups" eval="[Command.link(ref('group_calibration_technician'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        <record id="calibration_company_rule" model="ir.rule">
+            <field name="name">Calibration protocols: multi-company</field>
+            <field name="model_id" ref="model_maintenance_calibration"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="calibration_authorization_company_rule" model="ir.rule">
+            <field name="name">Calibration authorizations: multi-company</field>
+            <field name="model_id" ref="model_maintenance_calibration_authorization"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="calibration_impact_company_rule" model="ir.rule">
+            <field name="name">Impact assessments: multi-company</field>
+            <field name="model_id" ref="model_maintenance_calibration_impact"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

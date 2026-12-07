@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- A4 landscape for the register (F-07-01): 15 columns. -->
+        <record id="paperformat_calibration_landscape" model="report.paperformat">
+            <field name="name">A4 Landscape (calibration register)</field>
+            <field name="format">A4</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">40</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">7</field>
+            <field name="margin_right">7</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">35</field>
+            <field name="dpi">90</field>
+        </record>
+        <!-- One status label per page, for a label printer. Change the size here to match the roll. -->
+        <record id="paperformat_calibration_label" model="report.paperformat">
+            <field name="name">Calibration label 50 x 25 mm</field>
+            <field name="format">custom</field>
+            <field name="page_width">50</field>
+            <field name="page_height">25</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">0</field>
+            <field name="margin_bottom">0</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+            <field name="header_spacing">0</field>
+            <field name="disable_shrinking" eval="True"/>
+            <field name="dpi">96</field>
+        </record>
+        <!-- A4 sticker sheets: the label size comes from the calibration settings. -->
+        <record id="paperformat_calibration_label_sheet" model="report.paperformat">
+            <field name="name">Calibration labels on A4 sheet</field>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">10</field>
+            <field name="margin_bottom">10</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+            <field name="header_spacing">0</field>
+            <field name="disable_shrinking" eval="True"/>
+            <field name="dpi">96</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_calibration_authorization_view_list" model="ir.ui.view">
+        <field name="name">maintenance.calibration.authorization.list</field>
+        <field name="model">maintenance.calibration.authorization</field>
+        <field name="arch" type="xml">
+            <list string="Calibration Authorizations" decoration-muted="state == 'revoked'">
+                <field name="name"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="instruction_ids" widget="many2many_tags"/>
+                <field name="valid_from"/>
+                <field name="revoked_date" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-muted="state == 'revoked'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="maintenance_calibration_authorization_view_search" model="ir.ui.view">
+        <field name="name">maintenance.calibration.authorization.search</field>
+        <field name="model">maintenance.calibration.authorization</field>
+        <field name="arch" type="xml">
+            <search string="Calibration Authorizations">
+                <field name="employee_id"/>
+                <field name="instruction_ids"/>
+                <filter string="Active" name="active_authorizations" domain="[('state', '=', 'active')]"/>
+                <filter string="Revoked" name="revoked" domain="[('state', '=', 'revoked')]"/>
+                <group>
+                    <filter string="Employee" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="maintenance_calibration_authorization_view_form" model="ir.ui.view">
+        <field name="name">maintenance.calibration.authorization.form</field>
+        <field name="model">maintenance.calibration.authorization</field>
+        <field name="arch" type="xml">
+            <form string="Calibration Authorization (F-07-02)">
+                <header>
+                    <button name="action_approve" type="object" string="Grant Authorization" class="btn-primary"
+                        invisible="state != 'draft'" groups="maintenance_calibration.group_calibration_manager"/>
+                    <button name="action_revoke" type="object" string="Revoke" invisible="state != 'active'"
+                        groups="maintenance_calibration.group_calibration_manager"
+                        confirm="Revoke this authorization from the revocation date (today if empty)?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Trainee">
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="job_title"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group string="Trainer">
+                            <field name="trainer_id"/>
+                            <field name="trainer_qualification"/>
+                            <field name="training_date"/>
+                        </group>
+                    </group>
+                    <group string="Instrument Groups">
+                        <field name="instruction_ids" widget="many2many_checkboxes" nolabel="1" colspan="2"
+                            readonly="state != 'draft'"/>
+                    </group>
+                    <group>
+                        <group string="Practical Exam">
+                            <field name="exam_result" readonly="state != 'draft'"/>
+                            <field name="trainer_remarks"/>
+                        </group>
+                        <group string="Authorization">
+                            <field name="valid_from" readonly="state != 'draft'"/>
+                            <field name="approved_by_id"/>
+                            <field name="approval_date"/>
+                            <field name="revoked_date" invisible="state == 'draft'"/>
+                            <field name="revocation_reason" invisible="state == 'draft'"/>
+                            <field name="signed_document" filename="signed_document_name"/>
+                            <field name="signed_document_name" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_calibration_authorizations" model="ir.actions.act_window">
+        <field name="name">Calibration Authorizations</field>
+        <field name="res_model">maintenance.calibration.authorization</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active_authorizations': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No authorization yet</p>
+            <p>Record the training of each calibrator (F-07-02): only authorized employees can confirm internal calibrations.</p>
+        </field>
+    </record>
+</odoo>
