@@ -47,7 +47,17 @@ the company procedure P-07-01:
         'views/maintenance_calibration_authorization_views.xml',
         'views/res_config_settings_views.xml',
         'views/maintenance_calibration_menus.xml',
+        'data/ir_exports_data.xml',
+        'report/calibration_paperformat.xml',
+        'report/report_calibration_protocol.xml',
+        'report/report_calibration_documents.xml',
+        'report/calibration_report_actions.xml',
     ],
+    'assets': {
+        'web.report_assets_common': [
+            'maintenance_calibration/static/src/scss/calibration_report.scss',
+        ],
+    },
     'installable': True,
     'application': False,
 }

@@ -11,5 +11,16 @@
             <field name="interval_number">1</field>
             <field name="interval_type">days</field>
         </record>
+
+        <!-- Archives the PDF of approved protocols. Triggered by every approval, so that
+             approving a whole session at once stays fast; the daily run catches up. -->
+        <record id="ir_cron_calibration_protocol_pdf" model="ir.cron">
+            <field name="name">Calibration: Archive Approved Protocols</field>
+            <field name="model_id" ref="model_maintenance_calibration"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_archive_protocol_pdfs()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
     </data>
 </odoo>

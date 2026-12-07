@@ -9,6 +9,7 @@ from . import (
     test_instructions,
     test_plan_wizard,
     test_registration,
+    test_reports,
     test_security,
     test_status_cron,
     test_ui_actions,

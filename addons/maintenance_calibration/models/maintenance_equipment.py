@@ -249,6 +249,41 @@ class MaintenanceEquipment(models.Model):
         return action
 
     # ------------------------------------------------------------
+    # Documents
+    # ------------------------------------------------------------
+
+    def _get_label_variant(self):
+        """ Which status label the equipment must carry (P-07-01 §3, §4, §6). """
+        self.ensure_one()
+        if self.fitness_state == 'unfit' or self.metrology_status == 'overdue':
+            return 'unfit'
+        if self.supervision_category == 'indicator':
+            return 'indicator'
+        if self.fitness_state == 'restricted':
+            return 'restricted'
+        if self.next_calibration_date:
+            return 'valid'
+        return 'pending'
+
+    def _group_by_holder(self):
+        """ ``[(holder, equipment)]`` sorted by holder, for the collection list. """
+        groups = {}
+        for equipment in self.sorted('registration_number'):
+            groups.setdefault(equipment._get_holder_snapshot() or _("Not assigned"), self.browse())
+            groups[equipment._get_holder_snapshot() or _("Not assigned")] |= equipment
+        return sorted(groups.items())
+
+    def _get_register_method_text(self):
+        """ "Method and place of calibration" column of F-07-01. """
+        self.ensure_one()
+        if self.supervision_category == 'indicator':
+            return _("Not calibrated (indicator only)")
+        if self.calibration_method == 'external':
+            return _("External (%s)", self.external_lab_id.name) if self.external_lab_id else _("External")
+        place = self.company_id.calibration_default_place
+        return _("Internal (%s)", place) if place else _("Internal")
+
+    # ------------------------------------------------------------
     # Reminders
     # ------------------------------------------------------------
 

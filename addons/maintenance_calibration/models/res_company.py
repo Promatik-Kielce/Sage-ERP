@@ -15,6 +15,9 @@ class ResCompany(models.Model):
     calibration_allow_self_approval = fields.Boolean(
         'Allow Self-Approval',
         help="Let a manager approve a protocol they performed themselves. Every such approval is logged.")
+    calibration_label_width = fields.Float(
+        'Label Width (mm)', default=48.5, help="Size of one label on the A4 sticker sheet.")
+    calibration_label_height = fields.Float('Label Height (mm)', default=25.4)
     calibration_responsible_id = fields.Many2one(
         'res.users', string='Calibration Responsible',
         help="Receives the calibration reminders of equipment without a technician.")

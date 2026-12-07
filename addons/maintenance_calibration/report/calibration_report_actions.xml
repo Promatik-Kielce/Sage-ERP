@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The approved version of a protocol is stored as an attachment and reused for
+         every later print (P-07-01 §5): drafts are never stored. -->
+    <record id="action_report_calibration_protocol" model="ir.actions.report">
+        <field name="name">Calibration Protocol (F-07-03)</field>
+        <field name="model">maintenance.calibration</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">maintenance_calibration.report_calibration_protocol</field>
+        <field name="report_file">maintenance_calibration.report_calibration_protocol</field>
+        <field name="print_report_name">'F-07-03 %s' % object.name.replace('/', '-')</field>
+        <field name="attachment">object._protocol_attachment_name()</field>
+        <field name="attachment_use" eval="True"/>
+        <field name="binding_model_id" ref="model_maintenance_calibration"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_calibration_worksheet" model="ir.actions.report">
+        <field name="name">Blank Worksheet</field>
+        <field name="model">maintenance.calibration</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">maintenance_calibration.report_calibration_worksheet</field>
+        <field name="report_file">maintenance_calibration.report_calibration_worksheet</field>
+        <field name="print_report_name">'Worksheet %s' % object.registration_number</field>
+        <field name="binding_model_id" ref="model_maintenance_calibration"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_metrology_register" model="ir.actions.report">
+        <field name="name">Register (F-07-01)</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">maintenance_calibration.report_metrology_register</field>
+        <field name="report_file">maintenance_calibration.report_metrology_register</field>
+        <field name="print_report_name">'F-07-01 Register'</field>
+        <field name="paperformat_id" ref="paperformat_calibration_landscape"/>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_calibration_labels" model="ir.actions.report">
+        <field name="name">Status Labels (label printer)</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">maintenance_calibration.report_calibration_labels</field>
+        <field name="report_file">maintenance_calibration.report_calibration_labels</field>
+        <field name="print_report_name">'Labels'</field>
+        <field name="paperformat_id" ref="paperformat_calibration_label"/>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_calibration_labels_sheet" model="ir.actions.report">
+        <field name="name">Status Labels (A4 sheet)</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">maintenance_calibration.report_calibration_labels_sheet</field>
+        <field name="report_file">maintenance_calibration.report_calibration_labels_sheet</field>
+        <field name="print_report_name">'Labels'</field>
+        <field name="paperformat_id" ref="paperformat_calibration_label_sheet"/>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_calibration_collection" model="ir.actions.report">
+        <field name="name">Collection List</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">maintenance_calibration.report_calibration_collection</field>
+        <field name="report_file">maintenance_calibration.report_calibration_collection</field>
+        <field name="print_report_name">'Collection list'</field>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_calibration_authorization" model="ir.actions.report">
+        <field name="name">Training Card and Authorization (F-07-02)</field>
+        <field name="model">maintenance.calibration.authorization</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">maintenance_calibration.report_calibration_authorization</field>
+        <field name="report_file">maintenance_calibration.report_calibration_authorization</field>
+        <field name="print_report_name">'F-07-02 %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_maintenance_calibration_authorization"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_calibration_impact" model="ir.actions.report">
+        <field name="name">Impact Assessment</field>
+        <field name="model">maintenance.calibration.impact</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">maintenance_calibration.report_calibration_impact</field>
+        <field name="report_file">maintenance_calibration.report_calibration_impact</field>
+        <field name="print_report_name">'%s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_maintenance_calibration_impact"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

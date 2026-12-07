@@ -14,3 +14,5 @@ class ResConfigSettings(models.TransientModel):
     calibration_allow_self_approval = fields.Boolean(
         related='company_id.calibration_allow_self_approval', readonly=False)
     calibration_responsible_id = fields.Many2one(related='company_id.calibration_responsible_id', readonly=False)
+    calibration_label_width = fields.Float(related='company_id.calibration_label_width', readonly=False)
+    calibration_label_height = fields.Float(related='company_id.calibration_label_height', readonly=False)

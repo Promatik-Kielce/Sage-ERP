@@ -1,0 +1,130 @@
+// Calibration documents (F-07-01, F-07-02, F-07-03) and status labels.
+
+.o_calibration_report {
+    font-size: 12px;
+
+    .o_calibration_table {
+        th {
+            background-color: #f2f2f2;
+        }
+        th, td {
+            padding: 2px 5px;
+            vertical-align: middle;
+        }
+    }
+    .o_calibration_preline {
+        white-space: pre-line;
+    }
+    .o_calibration_nowrap {
+        white-space: nowrap;
+    }
+    .o_calibration_fixed {
+        table-layout: fixed;
+    }
+    .o_calibration_group {
+        page-break-inside: avoid;
+    }
+    .o_calibration_reading_blank {
+        height: 24px;
+        min-width: 55px;
+    }
+    .o_calibration_reading_na {
+        background-color: #e9e9e9;
+    }
+    .o_calibration_verdict td {
+        width: 33%;
+        font-weight: bold;
+    }
+    .o_calibration_verdict_selected {
+        background-color: #dcdcdc;
+    }
+    .o_calibration_signatures td {
+        padding-top: 30px;
+        font-size: 10px;
+    }
+    .o_calibration_watermark {
+        position: absolute;
+        top: 300px;
+        width: 100%;
+        text-align: center;
+        font-size: 90px;
+        font-weight: bold;
+        color: rgba(200, 0, 0, 0.15);
+        transform: rotate(-30deg);
+    }
+}
+
+.o_calibration_register {
+    font-size: 9px;
+}
+
+.o_calibration_box {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #000;
+    text-align: center;
+    line-height: 13px;
+    font-weight: bold;
+    margin-right: 4px;
+}
+
+// Labels: one per page (label printer) or a grid of fixed-size boxes (A4 sheet).
+.o_calibration_label_page {
+    page-break-after: always;
+    width: 100%;
+    height: 100%;
+}
+.o_calibration_label_page .o_calibration_label {
+    width: 100%;
+    height: 24mm;
+}
+// The PDF body is a Bootstrap container: cancel its padding (as the product label
+// sheets do) so that the configured label width really fills the A4 width.
+.o_calibration_label_sheet {
+    font-size: 0;
+    width: 210mm;
+    margin-left: -4mm;
+    margin-right: -4mm;
+    padding: 0 5mm;
+    box-sizing: border-box;
+}
+.o_calibration_label {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 48.5mm;
+    height: 25.4mm;
+    overflow: hidden;
+    padding: 1mm 2mm;
+    border: 0.3mm solid #000;
+    vertical-align: top;
+    text-align: center;
+    font-family: sans-serif;
+    page-break-inside: avoid;
+
+    .o_label_company {
+        font-size: 6pt;
+    }
+    .o_label_number {
+        font-size: 15pt;
+        font-weight: bold;
+        line-height: 1.15;
+    }
+    .o_label_status {
+        font-size: 8pt;
+        font-weight: bold;
+    }
+    .o_label_line {
+        font-size: 7pt;
+    }
+}
+.o_calibration_label_unfit {
+    background-color: #d00000;
+    color: #fff;
+}
+.o_calibration_label_indicator {
+    background-color: #ffd400;
+}
+.o_calibration_label_restricted {
+    background-color: #ffa94d;
+}

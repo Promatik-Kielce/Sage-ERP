@@ -93,10 +93,13 @@ class MaintenanceCalibration(models.Model):
     local_result = fields.Selection(AGGREGATE_RESULTS, compute='_compute_dial_aggregates')
     suggested_result = fields.Selection(
         RESULTS[:1] + RESULTS[2:] + [('incomplete', 'Incomplete')], compute='_compute_suggested_result')
-    result = fields.Selection(RESULTS, tracking=True, copy=False)
+    result = fields.Selection(RESULTS, string='Verdict', tracking=True, copy=False)
     restriction_note = fields.Char('Restriction', copy=False)
     note = fields.Html()
     impact_id = fields.Many2one('maintenance.calibration.impact', string='Impact Assessment', copy=False, readonly=True)
+    protocol_attachment_id = fields.Many2one(
+        'ir.attachment', string='Archived Protocol', copy=False, readonly=True,
+        help="PDF of the protocol as approved, kept unchanged (P-07-01 §5).")
     # Snapshots taken on confirmation, so the protocol keeps showing what was used.
     instruction_code = fields.Char(copy=False)
     instruction_revision = fields.Char(copy=False)
@@ -349,6 +352,8 @@ class MaintenanceCalibration(models.Model):
             equipment._close_calibration_activities(calibration.name)
             if calibration.result == 'unfit':
                 calibration._open_impact_assessment()
+        # The PDFs are rendered in the background: approving a whole session stays fast.
+        self.env.ref('maintenance_calibration.ir_cron_calibration_protocol_pdf')._trigger()
 
     def _open_impact_assessment(self):
         self.ensure_one()
@@ -356,6 +361,40 @@ class MaintenanceCalibration(models.Model):
         if impact:
             self._write_unlocked({'impact_id': impact.id})
         return impact
+
+    # ------------------------------------------------------------
+    # Documents
+    # ------------------------------------------------------------
+
+    def _get_report_lang(self):
+        return self.company_id.partner_id.lang or self.env.lang
+
+    def _protocol_attachment_name(self):
+        """ Name of the archived PDF; False while the protocol can still change, so that
+        only the approved version is stored (and then reused for every reprint). """
+        self.ensure_one()
+        if self.state not in ('approved', 'revoked'):
+            return False
+        return 'F-07-03 %s.pdf' % self.name.replace('/', '-')
+
+    @api.model
+    def _cron_archive_protocol_pdfs(self, batch_size=50):
+        """ Store the PDF of approved protocols that have none yet. """
+        protocols = self.search([('state', '=', 'approved'), ('protocol_attachment_id', '=', False)])
+        Report = self.env['ir.actions.report']
+        for protocol in protocols[:batch_size]:
+            pdf, _format = Report.with_context(report_pdf_no_attachment=True, lang=protocol._get_report_lang())._render_qweb_pdf(
+                'maintenance_calibration.action_report_calibration_protocol', protocol.ids)
+            attachment = self.env['ir.attachment'].sudo().create({
+                'name': protocol._protocol_attachment_name(),
+                'raw': pdf,
+                'res_model': self._name,
+                'res_id': protocol.id,
+                'mimetype': 'application/pdf',
+            })
+            protocol._write_unlocked({'protocol_attachment_id': attachment.id})
+        if len(protocols) > batch_size:
+            self.env.ref('maintenance_calibration.ir_cron_calibration_protocol_pdf')._trigger()
 
     def action_reject(self, reason):
         self._check_manager()

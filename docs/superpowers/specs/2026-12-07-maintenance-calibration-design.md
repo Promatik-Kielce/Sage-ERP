@@ -391,6 +391,9 @@ template that admins can edit.
 | **Labels** | Small label paperformat (default 50×25 mm, editable) + A4 sheet (CSS grid sized from settings) | Status (reg. no. + "Ważne do"), red **NIEZDATNY / WYCOFANY Z UŻYCIA**, **TYLKO DO CELÓW WSKAŹNIKOWYCH**, restricted |
 | Collection list, Impact assessment | A4 | Simple tables |
 
+Implementation notes (Stage 3): label reports use `web.basic_layout`, table cells use `t-out="value or ''"` and
+`t-field` inside a `<span>`; details in `docs/superpowers/plans/2026-12-07-maintenance-calibration-stage3.md`.
+
 ### B6. Calibration card on the dashboard (Stage 4)
 - Status counts as coloured bars.
 - The next 10 items due.

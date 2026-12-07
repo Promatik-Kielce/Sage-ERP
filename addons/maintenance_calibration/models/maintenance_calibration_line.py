@@ -133,6 +133,32 @@ class MaintenanceCalibrationLine(models.Model):
             return self.label
         return '%s %g mm' % (section, self.nominal) if self.line_type == 'measure' else section
 
+    def _get_report_values(self):
+        """ Texts of this line for the printed protocol, in the language of the environment. """
+        self.ensure_one()
+        decimal_point = self.env['res.lang']._get_data(code=self.env.lang or 'en_US').decimal_point or '.'
+
+        def number(value, digits):
+            text = ('%.*f' % (digits, value)).rstrip('0').rstrip('.')
+            return text.replace('.', decimal_point)
+
+        is_value = self.line_type in ('measure', 'repeatability', 'manual')
+        results = dict(self._fields['result']._description_selection(self.env))
+        visual = dict(self._fields['visual_ok']._description_selection(self.env))
+        if self.calibration_id.scheme == 'limits' and self.line_type == 'measure':
+            limit = '%s … %s' % (number(self.limit_low, 4), number(self.limit_high, 4)) if (self.limit_low or self.limit_high) else ''
+        else:
+            limit = '± %s' % number(self.limit_um, 2) if self.limit_um else ''
+        count = 1 if self.line_type == 'manual' else max(self.readings_required, 1)
+        return {
+            'title': self._get_title(),
+            'reference': number(self.reference_value, 5) if self.line_type in ('measure', 'repeatability') else '',
+            'readings': [self[fname] or '' for fname in READING_FIELDS[:count]] if is_value else [visual.get(self.visual_ok, '')],
+            'error': number(self.error_um, 2) if is_value and self.result in ('pass', 'fail') else '',
+            'limit': limit,
+            'result': results.get(self.result, '') if self.result != 'incomplete' else '',
+        }
+
     @api.onchange('standard_id')
     def _onchange_standard_id(self):
         if self.standard_id:

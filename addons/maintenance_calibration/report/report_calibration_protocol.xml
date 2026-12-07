@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form code and issue of a QMS form, printed under each document. Update the issue
+         here when the form is revised. -->
+    <template id="report_qms_form_reference">
+        <p class="text-end small text-muted mt-3 mb-0">Form <t t-out="form_code"/> · Issue <t t-out="form_issue or '1'"/></p>
+    </template>
+
+    <!-- F-07-03. With ``worksheet`` set, the same layout without results, to fill in by hand. -->
+    <template id="report_calibration_protocol_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <t t-set="performer" t-value="o.sudo().performer_id"/>
+            <div class="page o_calibration_report">
+                <div t-if="o.state == 'revoked'" class="o_calibration_watermark">REVOKED</div>
+                <h4 class="text-center mb-0">
+                    <span t-if="o.calibration_type == 'internal'">INTERNAL CALIBRATION PROTOCOL</span>
+                    <span t-elif="o.calibration_type == 'check'">PERIODIC CHECK OF AN INDICATOR TOOL</span>
+                    <span t-else="">EXTERNAL CALIBRATION RECORD</span>
+                </h4>
+                <p class="text-center mb-2">No. <strong t-out="o.name if o.name != '/' else '..................'"/></p>
+                <table class="table table-sm table-bordered o_calibration_table">
+                    <tr>
+                        <th class="w-25">Instrument</th>
+                        <td><t t-out="o.equipment_id.category_id.name"/>: <t t-out="o.equipment_id.name"/></td>
+                        <th class="w-25">Registration No.</th>
+                        <td><strong t-out="o.registration_number"/></td>
+                    </tr>
+                    <tr>
+                        <th>Manufacturer / Type</th>
+                        <td><t t-out="o.manufacturer"/> <t t-out="o.model"/></td>
+                        <th>Serial No.</th>
+                        <td t-out="o.serial_no or ''"/>
+                    </tr>
+                    <tr>
+                        <th>Range / Resolution</th>
+                        <td t-out="o.range_display or ''"/>
+                        <th>Holder</th>
+                        <td t-out="o.holder_snapshot or '—'"/>
+                    </tr>
+                    <tr>
+                        <th>Calibration Date</th>
+                        <td><span t-if="not worksheet" t-field="o.date"/></td>
+                        <th>Next Calibration</th>
+                        <td><span t-if="not worksheet" t-field="o.next_date"/></td>
+                    </tr>
+                    <tr t-if="o.calibration_type != 'external'">
+                        <th>Place</th>
+                        <td t-out="o.place or ''"/>
+                        <th>Conditions</th>
+                        <td>
+                            Temperature: <span t-if="o.temperature and not worksheet" t-field="o.temperature"/><t t-else="">.........</t> °C
+                            <t t-if="o.instruction_id.temp_tolerance">(required 20 ± <t t-out="'%g' % o.instruction_id.temp_tolerance"/> °C)</t>
+                            <t t-if="o.instruction_id.humidity_required">· Humidity: <span t-if="o.humidity and not worksheet" t-field="o.humidity"/><t t-else="">.........</t> %</t>
+                        </td>
+                    </tr>
+                    <tr t-if="o.calibration_type != 'external'">
+                        <th>Method</th>
+                        <td colspan="3">
+                            <t t-out="o.instruction_id.method_text"/>
+                            (<t t-out="o.instruction_code or o.instruction_id.code"/>, issue <t t-out="o.instruction_revision or o.instruction_id.revision"/>)
+                        </td>
+                    </tr>
+                    <tr t-if="o.calibration_type == 'internal'">
+                        <th>Standards</th>
+                        <td colspan="3" class="o_calibration_preline" t-out="o.standards_snapshot or o._get_standards_snapshot() or ''"/>
+                    </tr>
+                    <tr t-if="o.calibration_type == 'external'">
+                        <th>Laboratory</th>
+                        <td t-out="o.lab_partner_id.name or ''"/>
+                        <th>Certificate No.</th>
+                        <td t-out="o.certificate_number or ''"/>
+                    </tr>
+                </table>
+
+                <t t-if="o.line_ids">
+                    <h5 class="mt-3">Results</h5>
+                    <t t-set="readings_count" t-value="o.max_readings"/>
+                    <table class="table table-sm table-bordered o_calibration_table">
+                        <thead>
+                            <tr>
+                                <th>Pos.</th>
+                                <th>Point</th>
+                                <th class="text-end">Reference [mm]</th>
+                                <th t-foreach="range(1, readings_count + 1)" t-as="index" class="text-end">Reading <t t-out="index"/></th>
+                                <th class="text-end">Error [µm]</th>
+                                <th class="text-end">Limit [µm]</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="o.line_ids" t-as="line">
+                                <t t-set="values" t-value="line._get_report_values()"/>
+                                <td t-out="line_index + 1 or ''"/>
+                                <td t-out="values['title'] or ''"/>
+                                <td class="text-end" t-out="values['reference'] or ''"/>
+                                <t t-foreach="range(readings_count)" t-as="index">
+                                    <td t-if="index &gt;= len(values['readings'])" class="o_calibration_reading_na"/>
+                                    <td t-elif="worksheet" class="o_calibration_reading_blank"/>
+                                    <td t-else="" class="text-end" t-out="values['readings'][index] or ''"/>
+                                </t>
+                                <td class="text-end" t-out="'' if worksheet else values['error']"/>
+                                <td class="text-end" t-out="values['limit'] or ''"/>
+                                <td t-out="'' if worksheet else values['result']"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table t-if="o.scheme == 'dial' and not worksheet" class="table table-sm table-bordered o_calibration_table w-50">
+                        <tr><th>Total error span</th><td class="text-end"><span t-field="o.span_um"/> µm</td><td class="text-end">≤ <span t-field="o.span_limit_um"/> µm</td></tr>
+                        <tr><th>Hysteresis</th><td class="text-end"><span t-field="o.hysteresis_um"/> µm</td><td class="text-end">≤ <span t-field="o.hysteresis_limit_um"/> µm</td></tr>
+                        <tr><th>Local error (0.1 mm)</th><td class="text-end"><span t-field="o.local_um"/> µm</td><td class="text-end">≤ <span t-field="o.local_limit_um"/> µm</td></tr>
+                    </table>
+                    <p t-if="o.decision_rule_u and o.uncertainty_um and not worksheet" class="small">
+                        Decision rule |E| + U ≤ limit, with U = <span t-field="o.uncertainty_um"/> µm.
+                    </p>
+                </t>
+
+                <h5 class="mt-3">FINAL VERDICT</h5>
+                <t t-set="verdict" t-value="False if worksheet else o.result"/>
+                <table class="table table-bordered text-center o_calibration_verdict">
+                    <tr>
+                        <td t-att-class="'o_calibration_verdict_selected' if verdict == 'fit' else ''">
+                            <span class="o_calibration_box" t-out="'X' if verdict == 'fit' else ''"/> APPROVED FOR USE
+                        </td>
+                        <td t-att-class="'o_calibration_verdict_selected' if verdict == 'restricted' else ''">
+                            <span class="o_calibration_box" t-out="'X' if verdict == 'restricted' else ''"/> APPROVED WITH RESTRICTION
+                            <div t-if="verdict == 'restricted'" class="small fw-normal" t-out="o.restriction_note"/>
+                        </td>
+                        <td t-att-class="'o_calibration_verdict_selected' if verdict == 'unfit' else ''">
+                            <span class="o_calibration_box" t-out="'X' if verdict == 'unfit' else ''"/> WITHDRAWN FROM USE
+                        </td>
+                    </tr>
+                </table>
+
+                <table class="table table-sm table-bordered o_calibration_table mt-3">
+                    <tr>
+                        <th class="w-25">Performed by</th>
+                        <td>
+                            <t t-out="performer.name"/>
+                            <div t-if="o.authorization_id" class="small text-muted">Authorization <t t-out="o.authorization_id.name"/></div>
+                        </td>
+                        <th class="w-25">Approved by</th>
+                        <td>
+                            <t t-out="o.approver_id.name"/>
+                            <div t-if="o.approval_date" class="small text-muted"><span t-field="o.approval_date"/></div>
+                        </td>
+                    </tr>
+                </table>
+                <p t-if="o.state in ('approved', 'revoked')" class="small text-muted mb-0">
+                    Confirmed and approved electronically in the ERP system; no handwritten signature is required.
+                </p>
+                <t t-call="maintenance_calibration.report_qms_form_reference">
+                    <t t-set="form_code" t-value="'F-07-03'"/>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_calibration_protocol">
+        <t t-call="web.html_container">
+            <t t-set="worksheet" t-value="False"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o._get_report_lang()"/>
+                <t t-call="maintenance_calibration.report_calibration_protocol_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_calibration_worksheet">
+        <t t-call="web.html_container">
+            <t t-set="worksheet" t-value="True"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o._get_report_lang()"/>
+                <t t-call="maintenance_calibration.report_calibration_protocol_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

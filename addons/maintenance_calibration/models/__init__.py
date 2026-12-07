@@ -2,6 +2,7 @@
 
 from . import (
     calibration_engine,
+    ir_attachment,
     maintenance_calibration,
     maintenance_calibration_authorization,
     maintenance_calibration_impact,
