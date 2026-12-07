@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Everything below this branch is supervised as measuring equipment. The
+         category is a noupdate record of maintenance_equipment_catalog, which a
+         <record> here would skip on update, hence the explicit write. -->
+    <function model="maintenance.equipment.category" name="write">
+        <value eval="[ref('maintenance_equipment_catalog.equipment_category_measuring')]"/>
+        <value eval="{'metrology_managed': True}"/>
+    </function>
+</odoo>

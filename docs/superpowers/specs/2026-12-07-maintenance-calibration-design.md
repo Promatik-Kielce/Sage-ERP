@@ -327,7 +327,9 @@ All the math lives in **`models/calibration_engine.py`** as pure functions, so i
    - The calibrator types readings, sees errors and ✓/✗ live, and gets a suggested verdict.
    - **Confirm** checks:
      - **blocking:** an authorization in scope on the date; every standard valid on the date; all lines complete; a note if restricted
-     - **warning:** temperature/humidity outside the instruction tolerance
+     - **blocking as well** (decided during implementation): temperature missing or outside the instruction tolerance,
+       humidity missing when the instruction requires it. Measurements made outside the conditions are not valid per the
+       IS instructions, and a warning nobody reads would not protect the record.
    - It then numbers the protocol: `WW %(seq)02d/%(range_y)s`, `use_date_range`, `implementation='no_gap'`,
      `sequence_date=date`. **`%(y)s` would give today's year** (`odoo/addons/base/models/ir_sequence.py:206-264`).
    - Use the form pager to move to the next instrument.

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_calibration" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.calibration</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="maintenance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='maintenance']" position="inside">
+                <block title="Calibration" name="calibration_settings">
+                    <setting string="Reminders" help="Days before the due date when the responsible person is reminded.">
+                        <div class="mt8">
+                            <label for="calibration_lead_days_internal" string="Internal"/>
+                            <field name="calibration_lead_days_internal" class="oe_inline mx-2"/>
+                            <label for="calibration_lead_days_external" string="External"/>
+                            <field name="calibration_lead_days_external" class="oe_inline mx-2"/>
+                        </div>
+                    </setting>
+                    <setting string="Calibration Responsible" help="Receives the reminders of equipment without a technician.">
+                        <field name="calibration_responsible_id"/>
+                    </setting>
+                    <setting string="Default Calibration Place">
+                        <field name="calibration_default_place"/>
+                    </setting>
+                    <setting help="Let a manager approve a protocol they performed. Every such approval is logged.">
+                        <field name="calibration_allow_self_approval"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

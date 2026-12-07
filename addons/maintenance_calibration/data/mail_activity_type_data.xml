@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Scheduled by the daily reminder for equipment due or overdue for calibration. -->
+        <record id="mail_act_calibration_due" model="mail.activity.type">
+            <field name="name">Calibration Due</field>
+            <field name="summary">Calibration due</field>
+            <field name="icon">fa-tachometer</field>
+            <field name="res_model">maintenance.equipment</field>
+        </record>
+    </data>
+</odoo>

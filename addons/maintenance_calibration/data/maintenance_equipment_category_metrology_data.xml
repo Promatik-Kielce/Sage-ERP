@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Measuring equipment subcategories: each brings the supervision, calibration method, interval and
+         work instruction proposed when its equipment is registered (P-07-01, F-07-01). -->
+    <record id="equipment_category_calipers" model="maintenance.equipment.category">
+        <field name="name">Calipers</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">1</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">controlled</field>
+        <field name="default_calibration_method">internal</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_mw_01"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_micrometers_external" model="maintenance.equipment.category">
+        <field name="name">External Micrometers</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">2</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">controlled</field>
+        <field name="default_calibration_method">internal</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_mw_02"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_micrometers_internal" model="maintenance.equipment.category">
+        <field name="name">Internal Micrometers</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">3</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">controlled</field>
+        <field name="default_calibration_method">internal</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_mw_03"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_dial_indicators" model="maintenance.equipment.category">
+        <field name="name">Dial Indicators</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">4</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">controlled</field>
+        <field name="default_calibration_method">internal</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_mw_04"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_height_gauges" model="maintenance.equipment.category">
+        <field name="name">Height Gauges</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">5</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">controlled</field>
+        <field name="default_calibration_method">internal</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_mw_05"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_bore_gauges_3p" model="maintenance.equipment.category">
+        <field name="name">3-Point Bore Gauges</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">6</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">controlled</field>
+        <field name="default_calibration_method">internal</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_mw_06"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_bore_gauges_2p" model="maintenance.equipment.category">
+        <field name="name">2-Point Bore Gauges</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">7</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">controlled</field>
+        <field name="default_calibration_method">internal</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_mw_07"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_gauge_blocks" model="maintenance.equipment.category">
+        <field name="name">Gauge Blocks</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">8</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">controlled</field>
+        <field name="default_calibration_method">internal</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_mw_08"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_master_rings" model="maintenance.equipment.category">
+        <field name="name">Master Rings</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">9</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">reference</field>
+        <field name="default_calibration_method">external</field>
+        <field name="default_calibration_interval">24</field>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_plug_gauges" model="maintenance.equipment.category">
+        <field name="name">Plug Gauges</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">10</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">controlled</field>
+        <field name="default_calibration_method">internal</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_mw_09"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_electrical" model="maintenance.equipment.category">
+        <field name="name">Electrical Measuring Instruments</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">11</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">indicator</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_ws_01"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_workshop" model="maintenance.equipment.category">
+        <field name="name">Workshop Measuring Tools</field>
+        <field name="parent_id" ref="maintenance_equipment_catalog.equipment_category_measuring"/>
+        <field name="sequence">12</field>
+        <field name="metrology_managed" eval="True"/>
+        <field name="default_supervision_category">indicator</field>
+        <field name="default_calibration_interval">12</field>
+        <field name="calibration_instruction_id" ref="instruction_is_ws_01"/>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Sort measuring equipment into the subcategories above. The first matching rule wins, so the
+         voltage testers ("ŚRUBOKRĘT PRÓBNIK NAPIĘCIA") come first and "mikrometr wewn" before "mikrometr". -->
+    <record id="category_rule_metrology_01" model="maintenance.equipment.category.rule">
+        <field name="sequence">1</field>
+        <field name="keywords">próbnik, multimetr, miernik</field>
+        <field name="target_category_id" ref="equipment_category_electrical"/>
+    </record>
+    <record id="category_rule_metrology_02" model="maintenance.equipment.category.rule">
+        <field name="sequence">2</field>
+        <field name="keywords">mikrometr wewn</field>
+        <field name="target_category_id" ref="equipment_category_micrometers_internal"/>
+    </record>
+    <record id="category_rule_metrology_03" model="maintenance.equipment.category.rule">
+        <field name="sequence">2</field>
+        <field name="keywords">suwmiar</field>
+        <field name="target_category_id" ref="equipment_category_calipers"/>
+    </record>
+    <record id="category_rule_metrology_04" model="maintenance.equipment.category.rule">
+        <field name="sequence">2</field>
+        <field name="keywords">mikrometr</field>
+        <field name="target_category_id" ref="equipment_category_micrometers_external"/>
+    </record>
+    <record id="category_rule_metrology_05" model="maintenance.equipment.category.rule">
+        <field name="sequence">2</field>
+        <field name="keywords">czujnik</field>
+        <field name="target_category_id" ref="equipment_category_dial_indicators"/>
+    </record>
+    <record id="category_rule_metrology_06" model="maintenance.equipment.category.rule">
+        <field name="sequence">2</field>
+        <field name="keywords">wysokościomierz</field>
+        <field name="target_category_id" ref="equipment_category_height_gauges"/>
+    </record>
+    <record id="category_rule_metrology_07" model="maintenance.equipment.category.rule">
+        <field name="sequence">2</field>
+        <field name="keywords">średnicówk</field>
+        <field name="target_category_id" ref="equipment_category_bore_gauges_3p"/>
+    </record>
+    <record id="category_rule_metrology_08" model="maintenance.equipment.category.rule">
+        <field name="sequence">2</field>
+        <field name="keywords">płytka wzorc, płytki wzorc, płytek wzorc</field>
+        <field name="target_category_id" ref="equipment_category_gauge_blocks"/>
+    </record>
+    <record id="category_rule_metrology_09" model="maintenance.equipment.category.rule">
+        <field name="sequence">2</field>
+        <field name="keywords">pierścień wzorc, pierścienie wzorc</field>
+        <field name="target_category_id" ref="equipment_category_master_rings"/>
+    </record>
+    <record id="category_rule_metrology_10" model="maintenance.equipment.category.rule">
+        <field name="sequence">2</field>
+        <field name="keywords">sprawdzian</field>
+        <field name="target_category_id" ref="equipment_category_plug_gauges"/>
+    </record>
+    <record id="category_rule_metrology_11" model="maintenance.equipment.category.rule">
+        <field name="sequence">3</field>
+        <field name="keywords">miara, miarka, taśma miernicza, przymiar, kątownik, kątomierz, poziomica, szczelinomierz</field>
+        <field name="target_category_id" ref="equipment_category_workshop"/>
+    </record>
+</odoo>

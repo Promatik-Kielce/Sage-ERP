@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Refreshes the calibration status (it depends on today's date), posts on
+             equipment that became overdue and schedules the reminders. -->
+        <record id="ir_cron_calibration_reminders" model="ir.cron">
+            <field name="name">Calibration: Status and Reminders</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_calibration_reminders()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+    </data>
+</odoo>

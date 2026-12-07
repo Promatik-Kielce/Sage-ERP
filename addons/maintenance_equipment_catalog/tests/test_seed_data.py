@@ -30,4 +30,6 @@ class TestSeedData(TransactionCase):
         }
         for name, category in expectations.items():
             equipment = self.env['maintenance.equipment'].new({'name': name})
-            self.assertEqual(match(equipment).target_category_id, category, name)
+            target = match(equipment).target_category_id
+            # modules depending on this one may add rules for subcategories (e.g. calipers)
+            self.assertTrue(target.parent_path.startswith(category.parent_path), '%s -> %s' % (name, target.complete_name))

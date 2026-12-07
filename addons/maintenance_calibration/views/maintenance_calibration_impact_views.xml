@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_calibration_impact_view_list" model="ir.ui.view">
+        <field name="name">maintenance.calibration.impact.list</field>
+        <field name="model">maintenance.calibration.impact</field>
+        <field name="arch" type="xml">
+            <list string="Impact Assessments" decoration-danger="state == 'open'" decoration-muted="state == 'closed'">
+                <field name="name"/>
+                <field name="detected_date"/>
+                <field name="registration_number"/>
+                <field name="equipment_id"/>
+                <field name="reason"/>
+                <field name="decision" optional="show"/>
+                <field name="deadline" optional="show"/>
+                <field name="state" widget="badge" decoration-danger="state == 'open'"
+                    decoration-warning="state == 'assessed'" decoration-success="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="maintenance_calibration_impact_view_search" model="ir.ui.view">
+        <field name="name">maintenance.calibration.impact.search</field>
+        <field name="model">maintenance.calibration.impact</field>
+        <field name="arch" type="xml">
+            <search string="Impact Assessments">
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <filter string="Open" name="not_closed" domain="[('state', '!=', 'closed')]"/>
+                <group>
+                    <filter string="Reason" name="group_reason" context="{'group_by': 'reason'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="maintenance_calibration_impact_view_form" model="ir.ui.view">
+        <field name="name">maintenance.calibration.impact.form</field>
+        <field name="model">maintenance.calibration.impact</field>
+        <field name="arch" type="xml">
+            <form string="Impact Assessment">
+                <header>
+                    <button name="action_assess" type="object" string="Mark as Assessed" class="btn-primary"
+                        invisible="state != 'open'" groups="maintenance_calibration.group_calibration_manager"/>
+                    <button name="action_close" type="object" string="Close" class="btn-primary"
+                        invisible="state != 'assessed'" groups="maintenance_calibration.group_calibration_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Equipment">
+                            <field name="equipment_id" readonly="1"/>
+                            <field name="calibration_id" readonly="1"/>
+                            <field name="reason" readonly="state != 'open'"/>
+                            <field name="holder_snapshot"/>
+                        </group>
+                        <group string="Period Concerned">
+                            <field name="detected_date"/>
+                            <field name="period_start"/>
+                            <field name="period_end"/>
+                            <field name="deadline"/>
+                        </group>
+                    </group>
+                    <group string="What Was Found">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Protocols Using It as Standard" invisible="not affected_calibration_ids">
+                        <field name="affected_calibration_ids" nolabel="1" colspan="2" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="equipment_id"/>
+                                <field name="result"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Assessment">
+                        <group>
+                            <field name="risk" readonly="state == 'closed'"/>
+                            <field name="decision" readonly="state == 'closed'"/>
+                            <field name="assessor_ids" widget="many2many_avatar_user"/>
+                        </group>
+                        <group>
+                            <field name="affected_products" readonly="state == 'closed'"/>
+                            <field name="corrective_action" readonly="state == 'closed'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_calibration_impacts" model="ir.actions.act_window">
+        <field name="name">Impact Assessments</field>
+        <field name="res_model">maintenance.calibration.impact</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_not_closed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No impact assessment</p>
+            <p>Withdrawn or failed measuring equipment opens an assessment of the products measured since its last good calibration.</p>
+        </field>
+    </record>
+</odoo>
