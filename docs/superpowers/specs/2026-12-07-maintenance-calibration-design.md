@@ -504,7 +504,12 @@ maintenance_calibration/
 2. Install B.
    - Groups: the maintenance technician who approves = Manager; the current calibrator = Technician; QM = Manager.
    - Enter the F-07-02 authorizations of the current calibrators, then the settings.
-3. Register import.
+3. Register import. **Order matters: import the paper register before registering anything with the wizard**, which hands
+   out the next free numbers and would otherwise take the WZ-/WW- numbers of the paper register.
+   The workbook `calibrationModuleDocuments/onboarding/F-07-01_import.xlsx` (generated from the F-07-01 docx and the
+   production export, Polish instructions inside) holds: sheet 1, the 13 instruments to create (verified with Odoo's
+   importer); sheet 2, the 17 instruments already in production with the values to set; sheet 3, 24 discrepancies
+   found in the paper register (typos, the KH616 / KH61616 serial, a probable duplicate of WZ-20, ...).
    - I'll generate an import XLSX from the F-07-01 docx (30 rows) with the typos fixed and flagged.
    - Items already in production (WZ-14..21, WW-01..09 among the 18 calipers) are matched by exporting them **with External ID**, filling
      the metrology columns, and re-importing. WZ-01..13 are created new.
