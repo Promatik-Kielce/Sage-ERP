@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_maintenance_category_rules"
+        name="Categorization Rules"
+        parent="maintenance.menu_maintenance_configuration"
+        action="maintenance_equipment_category_rule_action"
+        sequence="3"/>
+    <menuitem id="menu_maintenance_categorize_wizard"
+        name="Auto-categorize Equipment"
+        parent="maintenance.menu_maintenance_configuration"
+        action="maintenance_equipment_categorize_wizard_action"
+        sequence="4"/>
+</odoo>

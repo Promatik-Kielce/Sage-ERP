@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_equipment_category_rule_view_list" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.rule.list</field>
+        <field name="model">maintenance.equipment.category.rule</field>
+        <field name="arch" type="xml">
+            <list string="Categorization Rules" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="keywords" placeholder="e.g. śrubokręt, wkrętak"/>
+                <field name="source_category_ids" widget="many2many_tags" optional="show"/>
+                <field name="target_category_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_category_rule_view_search" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.rule.search</field>
+        <field name="model">maintenance.equipment.category.rule</field>
+        <field name="arch" type="xml">
+            <search string="Categorization Rules">
+                <field name="keywords"/>
+                <field name="target_category_id" operator="child_of"/>
+                <field name="source_category_ids"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Target Category" name="group_target" context="{'group_by': 'target_category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_category_rule_action" model="ir.actions.act_window">
+        <field name="name">Categorization Rules</field>
+        <field name="res_model">maintenance.equipment.category.rule</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a categorization rule</p>
+            <p>
+                Rules are checked from top to bottom and the first one that matches
+                decides the category. Drag the rules to change their order.
+            </p>
+        </field>
+    </record>
+</odoo>

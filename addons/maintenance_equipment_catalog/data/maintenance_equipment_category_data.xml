@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Main branches of the equipment tree. The categories that already exist
+         in a database (computers, licenses, machines...) are moved under these
+         by hand instead of being duplicated. Categories belong to the main
+         company: categories without company are visible in every company. -->
+    <record id="equipment_category_measuring" model="maintenance.equipment.category">
+        <field name="name">Measuring Instruments</field>
+        <field name="icon">fa-tachometer</field>
+        <field name="sequence">1</field>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_tools" model="maintenance.equipment.category">
+        <field name="name">Tools</field>
+        <field name="icon">fa-wrench</field>
+        <field name="sequence">2</field>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_tools_hand" model="maintenance.equipment.category">
+        <field name="name">Hand Tools</field>
+        <field name="parent_id" ref="equipment_category_tools"/>
+        <field name="sequence">1</field>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_tools_electrical" model="maintenance.equipment.category">
+        <field name="name">Electrical Assembly Tools</field>
+        <field name="parent_id" ref="equipment_category_tools"/>
+        <field name="sequence">2</field>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_tools_power" model="maintenance.equipment.category">
+        <field name="name">Power Tools and Batteries</field>
+        <field name="parent_id" ref="equipment_category_tools"/>
+        <field name="sequence">3</field>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_tools_cutting" model="maintenance.equipment.category">
+        <field name="name">Cutting and Threading Tools</field>
+        <field name="parent_id" ref="equipment_category_tools"/>
+        <field name="sequence">4</field>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_tools_ppe" model="maintenance.equipment.category">
+        <field name="name">Personal Protective Equipment</field>
+        <field name="parent_id" ref="equipment_category_tools"/>
+        <field name="sequence">5</field>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_it" model="maintenance.equipment.category">
+        <field name="name">IT Hardware</field>
+        <field name="icon">fa-desktop</field>
+        <field name="sequence">3</field>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="equipment_category_software" model="maintenance.equipment.category">
+        <field name="name">Software and Licenses</field>
+        <field name="icon">fa-key</field>
+        <field name="sequence">4</field>
+        <field name="technician_user_id" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+</odoo>

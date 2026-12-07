@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sidebar with the category tree and departments, both with counts.
+         Picking a parent category shows everything below it. -->
+    <record id="hr_equipment_view_search_inherit_catalog" model="ir.ui.view">
+        <field name="name">maintenance.equipment.search.inherit.catalog</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_search"/>
+        <field name="arch" type="xml">
+            <field name="category_id" position="attributes">
+                <attribute name="operator">child_of</attribute>
+            </field>
+            <filter name="category" position="after">
+                <filter string="Main Category" name="root_category" context="{'group_by': 'root_category_id'}"/>
+            </filter>
+            <xpath expr="//search" position="inside">
+                <searchpanel view_types="kanban,list,pivot,graph">
+                    <field name="category_id" string="Categories" icon="fa-sitemap" enable_counters="1" limit="false"/>
+                    <field name="department_id" string="Departments" icon="fa-users" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_equipment_view_kanban_inherit_catalog" model="ir.ui.view">
+        <field name="name">maintenance.equipment.kanban.inherit.catalog</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']/div[1]" position="after">
+                <field name="category_id" class="text-muted small" t-if="record.category_id.raw_value"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_equipment_view_tree_inherit_catalog" model="ir.ui.view">
+        <field name="name">maintenance.equipment.list.inherit.catalog</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="serial_no" position="before">
+                <field name="model" optional="show"/>
+            </field>
+            <field name="category_id" position="before">
+                <field name="root_category_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_view_pivot" model="ir.ui.view">
+        <field name="name">maintenance.equipment.pivot</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="arch" type="xml">
+            <pivot string="Equipment" sample="1">
+                <field name="root_category_id" type="row"/>
+                <field name="department_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_view_graph" model="ir.ui.view">
+        <field name="name">maintenance.equipment.graph</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="arch" type="xml">
+            <graph string="Equipment" type="bar" sample="1">
+                <field name="root_category_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="maintenance.hr_equipment_action" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,pivot,graph,form</field>
+    </record>
+</odoo>

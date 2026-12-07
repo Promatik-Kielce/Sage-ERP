@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Keyword stems taken from the names in use. The first matching rule wins,
+         so the specific groups come before the broad hand-tool list: a
+         "ŚRUBOKRĘT PRÓBNIK NAPIĘCIA" is a voltage tester, not a screwdriver. -->
+    <record id="category_rule_measuring" model="maintenance.equipment.category.rule">
+        <field name="sequence">5</field>
+        <field name="keywords">suwmiar, mikrometr, czujnik, wysokościomierz, średnicówk, płytka wzorc, płytki wzorc, płytek wzorc, pierścień wzorc, pierścienie wzorc, sprawdzian, miara, miarka, taśma miernicza, przymiar, kątownik, kątomierz, poziomica, szczelinomierz, multimetr, miernik, próbnik</field>
+        <field name="target_category_id" ref="equipment_category_measuring"/>
+    </record>
+    <record id="category_rule_electrical" model="maintenance.equipment.category.rule">
+        <field name="sequence">10</field>
+        <field name="keywords">ściągacz izolacji, ściągacz do izolacji, ściączacz, nóż do izolacji, nóż do ściągania izolacji, praska, zaciskarka, harting</field>
+        <field name="target_category_id" ref="equipment_category_tools_electrical"/>
+    </record>
+    <record id="category_rule_cutting" model="maintenance.equipment.category.rule">
+        <field name="sequence">15</field>
+        <field name="keywords">wiertło, wiertła, wierteł, gwintownik, pogłębiacz, rozwiertak, brzeszczot, uchwyt do gwint, uchwyt poziomy do gwint</field>
+        <field name="target_category_id" ref="equipment_category_tools_cutting"/>
+    </record>
+    <record id="category_rule_power" model="maintenance.equipment.category.rule">
+        <field name="sequence">20</field>
+        <field name="keywords">wkrętarka, ładowarka, bateria, akumulator, szlifierka, lutownica, opalarka, wyrzynarka, pistolet do kleju, palnik, przedłużacz, uchwyt do wkrętarki, uchwyt kątowy, adapter kątowy, uchwyt wiertarski</field>
+        <field name="target_category_id" ref="equipment_category_tools_power"/>
+    </record>
+    <record id="category_rule_ppe" model="maintenance.equipment.category.rule">
+        <field name="sequence">25</field>
+        <field name="keywords">okulary, słuchawki ochronne, słuchawki nauszne, nauszniki</field>
+        <field name="target_category_id" ref="equipment_category_tools_ppe"/>
+    </record>
+    <record id="category_rule_it" model="maintenance.equipment.category.rule">
+        <field name="sequence">30</field>
+        <field name="keywords">laptop, komputer</field>
+        <field name="target_category_id" ref="equipment_category_it"/>
+    </record>
+    <record id="category_rule_hand" model="maintenance.equipment.category.rule">
+        <field name="sequence">50</field>
+        <field name="keywords">śrubokręt, wkrętak, klucz, imbus, torx, nasad, szczyp, szypce, kombinerki, obcinaczk, ucinaczk, obcinak, obcęgi, młot, pilnik, iglak, imad, ścisk, grzechotk, nóż, tapeciak, latarka, lusterko, punktak, szpachel, piła, piłka, ściągacz, wera, gedore, knipex, organizer</field>
+        <field name="target_category_id" ref="equipment_category_tools_hand"/>
+    </record>
+</odoo>

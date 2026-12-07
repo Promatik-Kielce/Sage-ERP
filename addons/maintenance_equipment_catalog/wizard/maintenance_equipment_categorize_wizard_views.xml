@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_equipment_categorize_wizard_view_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.categorize.wizard.form</field>
+        <field name="model">maintenance.equipment.categorize.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Auto-categorize Equipment">
+                <field name="state" invisible="1"/>
+                <field name="equipment_ids" invisible="1"/>
+                <div invisible="state != 'scope'">
+                    <p class="text-muted">
+                        Each item is checked against the categorization rules, from top to bottom.
+                        Nothing changes until you confirm the preview.
+                    </p>
+                    <p invisible="not equipment_ids">
+                        <field name="equipment_count" class="fw-bold oe_inline"/> selected items will be checked.
+                    </p>
+                    <group invisible="equipment_ids">
+                        <field name="source_category_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="include_uncategorized"/>
+                    </group>
+                </div>
+                <div invisible="state != 'preview'">
+                    <div class="alert alert-warning" role="alert" invisible="not properties_warning">
+                        Highlighted items have property values. Values that their new category does not define will be lost.
+                    </div>
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom" create="0" decoration-warning="has_properties">
+                            <field name="apply" widget="boolean_toggle"/>
+                            <field name="equipment_id" readonly="1"/>
+                            <field name="current_category_id"/>
+                            <field name="proposed_category_id" options="{'no_create': True}"/>
+                            <field name="rule_id" readonly="1" optional="show"/>
+                            <field name="has_properties" column_invisible="True"/>
+                        </list>
+                    </field>
+                    <separator string="Not matched by any rule"/>
+                    <field name="unmatched_equipment_ids" nolabel="1" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="category_id"/>
+                            <field name="employee_id"/>
+                        </list>
+                    </field>
+                </div>
+                <footer>
+                    <button name="action_preview" type="object" string="Preview" class="btn-primary" invisible="state != 'scope'"/>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary" invisible="state != 'preview'"/>
+                    <button name="action_back" type="object" string="Back" invisible="state != 'preview'"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_categorize_wizard_action" model="ir.actions.act_window">
+        <field name="name">Auto-categorize</field>
+        <field name="res_model">maintenance.equipment.categorize.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="group_ids" eval="[Command.link(ref('maintenance.group_equipment_manager'))]"/>
+    </record>
+</odoo>
