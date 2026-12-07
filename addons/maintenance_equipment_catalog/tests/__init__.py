@@ -5,5 +5,6 @@ from . import (
     test_categorize_wizard,
     test_category_hierarchy,
     test_equipment_search,
+    test_overview,
     test_seed_data,
 )

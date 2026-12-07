@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="maintenance_equipment_catalog.EquipmentOverview">
+        <div class="o_action o_equipment_overview h-100 overflow-auto">
+            <div class="container-fluid py-3">
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                    <h3 class="mb-0 me-auto">Equipment Overview</h3>
+                    <div class="o_equipment_overview_search position-relative">
+                        <input type="search" class="form-control" t-att-placeholder="searchPlaceholder"
+                            t-att-value="state.query" t-on-input="onSearchInput"/>
+                        <div t-if="state.results" class="o_equipment_overview_results card position-absolute w-100 mt-1 shadow">
+                            <div t-if="!state.results.equipment.length and !state.results.employees.length" class="p-2 text-muted">No match</div>
+                            <button t-foreach="state.results.employees" t-as="person" t-key="'employee_' + person.id"
+                                class="list-group-item list-group-item-action d-flex align-items-center gap-2 border-0 px-3 py-2"
+                                t-on-click="() => this.open('employee', person.id)">
+                                <i class="fa fa-user text-muted"/>
+                                <span class="me-auto" t-esc="person.name"/>
+                                <span class="badge text-bg-light" t-esc="person.count"/>
+                            </button>
+                            <button t-foreach="state.results.equipment" t-as="item" t-key="'equipment_' + item.id"
+                                class="list-group-item list-group-item-action d-block text-start border-0 px-3 py-2"
+                                t-on-click="() => this.open('equipment', item.id)">
+                                <div t-esc="item.name"/>
+                                <div class="small text-muted">
+                                    <t t-esc="item.category"/>
+                                    <t t-if="item.holder"> · <t t-esc="item.holder"/></t>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <t t-if="state.data">
+                    <t t-set="totals" t-value="state.data.totals"/>
+                    <p class="text-muted">
+                        <t t-esc="totals.equipment"/> items · <t t-esc="totals.assigned"/> assigned ·
+                        <t t-esc="totals.unassigned"/> unassigned
+                    </p>
+                    <div class="row g-3 mb-3">
+                        <div t-foreach="state.data.tiles" t-as="tile" t-key="tile.id or 'uncategorized'" class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+                            <button class="card w-100 h-100 text-start o_equipment_overview_tile" t-att-disabled="!tile.total"
+                                t-on-click="() => this.open(tile.id ? 'category' : 'uncategorized', tile.id)">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <i t-attf-class="fa fa-fw fa-lg {{ tile.icon }} text-primary"/>
+                                        <span class="fw-bold" t-esc="tile.name"/>
+                                    </div>
+                                    <div class="fs-2 fw-bold" t-esc="tile.total"/>
+                                    <div class="progress o_equipment_overview_bar my-1" t-att-title="tile.assigned + ' / ' + tile.total">
+                                        <div class="progress-bar bg-primary" t-att-style="'width: ' + percent(tile.assigned, tile.total) + '%'"/>
+                                    </div>
+                                    <div class="small text-muted">
+                                        <t t-esc="tile.assigned"/> assigned · <t t-esc="tile.unassigned"/> unassigned
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <t t-foreach="cards" t-as="card" t-key="card.key">
+                            <t t-component="card.Component" data="state.data" open.bind="open"/>
+                        </t>
+                        <div class="col-12 col-lg-6">
+                            <div class="card h-100">
+                                <div class="card-header fw-bold"><i class="fa fa-users me-2"/>Departments</div>
+                                <div class="list-group list-group-flush">
+                                    <div t-if="!state.data.departments.length" class="list-group-item text-muted">No equipment assigned to a department</div>
+                                    <button t-foreach="state.data.departments" t-as="department" t-key="department.id"
+                                        class="list-group-item list-group-item-action d-flex justify-content-between"
+                                        t-on-click="() => this.open('department', department.id)">
+                                        <span t-esc="department.name"/>
+                                        <span class="badge text-bg-light" t-esc="department.count"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <div class="card h-100">
+                                <div class="card-header fw-bold"><i class="fa fa-user me-2"/>Holders</div>
+                                <div class="list-group list-group-flush">
+                                    <div t-if="!state.data.employees.length" class="list-group-item text-muted">No equipment assigned to a person</div>
+                                    <button t-foreach="state.data.employees" t-as="employee" t-key="employee.id"
+                                        class="list-group-item list-group-item-action d-flex justify-content-between"
+                                        t-on-click="() => this.open('employee', employee.id)">
+                                        <span t-esc="employee.name"/>
+                                        <span class="badge text-bg-light" t-esc="employee.count"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

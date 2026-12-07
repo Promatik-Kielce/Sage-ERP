@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 13:31+0000\n"
-"PO-Revision-Date: 2026-12-07 13:31+0000\n"
+"POT-Creation-Date: 2026-12-07 13:40+0000\n"
+"PO-Revision-Date: 2026-12-07 13:40+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -549,6 +549,8 @@ msgid "Calibrated: %s"
 msgstr "Wywzorcowano: %s"
 
 #. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__calibration_id
 #: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_root
 #: model:res.groups.privilege,name:maintenance_calibration.res_groups_privilege_calibration
@@ -1092,6 +1094,12 @@ msgid "Due Soon"
 msgstr "Wkrótce termin"
 
 #. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "Due for calibration"
+msgstr "Zbliżający się termin wzorcowania"
+
+#. module: maintenance_calibration
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_collection
 msgid "EQUIPMENT TO COLLECT FOR CALIBRATION"
 msgstr "WYKAZ PRZYRZĄDÓW DO ODEBRANIA DO WZORCOWANIA"
@@ -1469,6 +1477,12 @@ msgstr "Oceny wpływu"
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__impact_count
 msgid "Impact Count"
 msgstr "Liczba ocen wpływu"
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "Impact assessments"
+msgstr "Oceny wpływu"
 
 #. module: maintenance_calibration
 #: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__hysteresis_result__incomplete
@@ -2070,6 +2084,12 @@ msgstr "Notatka"
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
 msgid "Notes"
 msgstr "Uwagi"
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "Nothing is due soon."
+msgstr "Brak przyrządów z bliskim terminem wzorcowania."
 
 #. module: maintenance_calibration
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__name
@@ -3038,6 +3058,18 @@ msgstr "Do zatwierdzenia"
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
 msgid "To Do"
 msgstr "Do zrobienia"
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "To approve"
+msgstr "Do zatwierdzenia"
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "To do"
+msgstr "Do wykonania"
 
 #. module: maintenance_calibration
 #: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction_limit__kind__span

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sage ERP Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 13:31+0000\n"
-"PO-Revision-Date: 2026-12-07 13:31+0000\n"
+"POT-Creation-Date: 2026-12-07 13:40+0000\n"
+"PO-Revision-Date: 2026-12-07 13:40+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -520,6 +520,8 @@ msgid "Calibrated: %s"
 msgstr ""
 
 #. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__calibration_id
 #: model:ir.ui.menu,name:maintenance_calibration.menu_calibration_root
 #: model:res.groups.privilege,name:maintenance_calibration.res_groups_privilege_calibration
@@ -1057,6 +1059,12 @@ msgid "Due Soon"
 msgstr ""
 
 #. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "Due for calibration"
+msgstr ""
+
+#. module: maintenance_calibration
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_collection
 msgid "EQUIPMENT TO COLLECT FOR CALIBRATION"
 msgstr ""
@@ -1423,6 +1431,12 @@ msgstr ""
 #. module: maintenance_calibration
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__impact_count
 msgid "Impact Count"
+msgstr ""
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "Impact assessments"
 msgstr ""
 
 #. module: maintenance_calibration
@@ -2011,6 +2025,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_metrology_register
 msgid "Notes"
+msgstr ""
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "Nothing is due soon."
 msgstr ""
 
 #. module: maintenance_calibration
@@ -2947,6 +2967,18 @@ msgstr ""
 #. module: maintenance_calibration
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
 msgid "To Do"
+msgstr ""
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "To approve"
+msgstr ""
+
+#. module: maintenance_calibration
+#. odoo-javascript
+#: code:addons/maintenance_calibration/static/src/overview/calibration_card.xml:0
+msgid "To do"
 msgstr ""
 
 #. module: maintenance_calibration

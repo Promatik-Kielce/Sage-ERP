@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_equipment_overview" model="ir.actions.client">
+        <field name="name">Equipment Overview</field>
+        <field name="tag">maintenance_equipment_catalog.overview</field>
+        <field name="path">equipment-overview</field>
+    </record>
+
+    <menuitem id="menu_equipment_overview" name="Overview" parent="maintenance.menu_maintenance_title"
+        action="action_equipment_overview" sequence="1"/>
+</odoo>

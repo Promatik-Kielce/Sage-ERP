@@ -1,0 +1,25 @@
+.o_equipment_overview {
+    background-color: $o-webclient-background-color;
+
+    .o_equipment_overview_search {
+        width: 100%;
+        max-width: 420px;
+    }
+    .o_equipment_overview_results {
+        z-index: 10;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+    .o_equipment_overview_tile {
+        transition: box-shadow 0.15s;
+        &:hover:not(:disabled) {
+            box-shadow: $box-shadow-sm;
+        }
+        &:disabled {
+            opacity: 0.55;
+        }
+    }
+    .o_equipment_overview_bar {
+        height: 6px;
+    }
+}

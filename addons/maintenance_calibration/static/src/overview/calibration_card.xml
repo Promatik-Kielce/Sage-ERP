@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="maintenance_calibration.CalibrationOverviewCard">
+        <div t-if="calibration" class="col-12">
+            <div class="card">
+                <div class="card-header d-flex flex-wrap align-items-center gap-2">
+                    <span class="fw-bold me-auto"><i class="fa fa-tachometer me-2"/>Calibration</span>
+                    <button class="btn btn-sm btn-light" t-on-click="() => props.open('calibration_to_do')">
+                        To do <span class="badge text-bg-secondary ms-1" t-esc="calibration.to_do"/>
+                    </button>
+                    <button class="btn btn-sm btn-light" t-on-click="() => props.open('calibration_to_approve')">
+                        To approve <span class="badge text-bg-primary ms-1" t-esc="calibration.to_approve"/>
+                    </button>
+                    <button class="btn btn-sm btn-light" t-on-click="() => props.open('calibration_impacts')">
+                        Impact assessments <span t-attf-class="badge ms-1 {{ calibration.open_impacts ? 'text-bg-danger' : 'text-bg-secondary' }}" t-esc="calibration.open_impacts"/>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-12 col-lg-5">
+                            <button t-foreach="calibration.statuses" t-as="status" t-key="status.key"
+                                class="btn btn-link d-block w-100 text-start text-reset text-decoration-none p-0 mb-2"
+                                t-att-disabled="!status.count" t-on-click="() => props.open('metrology_status', status.key)">
+                                <div class="d-flex justify-content-between small">
+                                    <span t-esc="status.label"/>
+                                    <span class="fw-bold" t-esc="status.count"/>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div t-attf-class="progress-bar {{ statusColor(status.key) }}" t-att-style="'width: ' + percent(status.count) + '%'"/>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="col-12 col-lg-7">
+                            <div class="fw-bold mb-2">Due for calibration</div>
+                            <div t-if="!calibration.due.length" class="text-muted">Nothing is due soon.</div>
+                            <table t-else="" class="table table-sm table-hover mb-0">
+                                <tbody>
+                                    <tr t-foreach="calibration.due" t-as="item" t-key="item.id" class="cursor-pointer"
+                                        t-on-click="() => props.open('equipment', item.id)">
+                                        <td class="fw-bold text-nowrap" t-esc="item.registration_number"/>
+                                        <td t-esc="item.name"/>
+                                        <td class="text-muted" t-esc="item.holder"/>
+                                        <td t-attf-class="text-nowrap text-end {{ item.status === 'overdue' ? 'text-danger fw-bold' : 'text-warning' }}" t-esc="item.next_date"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

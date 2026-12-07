@@ -4,6 +4,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.fields import Domain
 from odoo.tools import format_date
 
 from .maintenance_equipment_category import CALIBRATION_METHODS, SUPERVISION_CATEGORIES
@@ -282,6 +283,58 @@ class MaintenanceEquipment(models.Model):
             return _("External (%s)", self.external_lab_id.name) if self.external_lab_id else _("External")
         place = self.company_id.calibration_default_place
         return _("Internal (%s)", place) if place else _("Internal")
+
+    # ------------------------------------------------------------
+    # Overview dashboard
+    # ------------------------------------------------------------
+
+    @api.model
+    def get_overview_data(self):
+        data = super().get_overview_data()
+        if self.env.user.has_group('maintenance_calibration.group_calibration_user'):
+            data['calibration'] = self._get_calibration_overview()
+        return data
+
+    @api.model
+    def _get_calibration_overview(self, limit=10):
+        domain = self._get_overview_domain() & Domain('metrology_managed', '=', True)
+        counts = dict(self._read_group(domain, ['metrology_status'], ['__count']))
+        labels = dict(self._fields['metrology_status']._description_selection(self.env))
+        due = self.search(domain & Domain('metrology_status', 'in', ['overdue', 'due_soon']),
+                          order='next_calibration_date, id', limit=limit)
+        Calibration = self.env['maintenance.calibration']
+        return {
+            'statuses': [{'key': key, 'label': labels[key], 'count': counts.get(key, 0)} for key in (
+                'valid', 'due_soon', 'overdue', 'at_lab', 'withdrawn', 'pending', 'unregistered')],
+            'total': sum(counts.values()),
+            'due': [{
+                'id': item.id,
+                'registration_number': item.registration_number,
+                'name': item.name,
+                'next_date': format_date(self.env, item.next_calibration_date),
+                'holder': item._get_holder_snapshot(),
+                'status': item.metrology_status,
+            } for item in due],
+            'to_approve': Calibration.search_count([('state', '=', 'confirmed')]),
+            'to_do': Calibration.search_count([('state', 'in', ('draft', 'at_lab'))]),
+            'open_impacts': self.env['maintenance.calibration.impact'].search_count([('state', '!=', 'closed')]),
+        }
+
+    @api.model
+    def get_overview_action(self, kind, res_id=False):
+        ActWindow = self.env['ir.actions.act_window']
+        if kind == 'metrology_status':
+            action = ActWindow._for_xml_id('maintenance_calibration.action_metrology_register')
+            action['domain'] = [('metrology_managed', '=', True), ('metrology_status', '=', res_id)]
+            action['name'] = dict(self._fields['metrology_status']._description_selection(self.env)).get(res_id)
+            return action
+        if kind in ('calibration_to_approve', 'calibration_to_do'):
+            action = ActWindow._for_xml_id('maintenance_calibration.action_calibration_protocols')
+            action['context'] = {'search_default_%s' % kind.removeprefix('calibration_'): 1}
+            return action
+        if kind == 'calibration_impacts':
+            return ActWindow._for_xml_id('maintenance_calibration.action_calibration_impacts')
+        return super().get_overview_action(kind, res_id)
 
     # ------------------------------------------------------------
     # Reminders

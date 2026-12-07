@@ -54,6 +54,10 @@ the company procedure P-07-01:
         'report/calibration_report_actions.xml',
     ],
     'assets': {
+        'web.assets_backend': [
+            'maintenance_calibration/static/src/overview/*.xml',
+            'maintenance_calibration/static/src/overview/*.js',
+        ],
         'web.report_assets_common': [
             'maintenance_calibration/static/src/scss/calibration_report.scss',
         ],

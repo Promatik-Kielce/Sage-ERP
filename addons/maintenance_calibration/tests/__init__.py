@@ -7,6 +7,7 @@ from . import (
     test_engine,
     test_impact,
     test_instructions,
+    test_overview,
     test_plan_wizard,
     test_registration,
     test_reports,
