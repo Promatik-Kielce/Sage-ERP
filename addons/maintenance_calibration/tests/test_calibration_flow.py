@@ -6,7 +6,7 @@ from datetime import date
 from dateutil.relativedelta import relativedelta
 
 from odoo import Command, fields
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 
 from .common import CalibrationCase
@@ -291,3 +291,100 @@ class TestCalibrationFlow(CalibrationCase):
         self.assertEqual(protocol.state, 'approved')
         self.assertRegex(protocol.name, r'^WS \d{2}/\d{2}$')
         self.assertEqual(tape.metrology_status, 'valid')
+
+    # ------------------------------------------------------------
+    # Paper protocol
+    # ------------------------------------------------------------
+
+    SCAN = base64.b64encode(b'%PDF-1.4 scanned paper protocol')
+
+    def _paper_protocol(self, **values):
+        """ Protocol filled in by hand and uploaded as a scan: no readings, no conditions typed. """
+        return self.env['maintenance.calibration'].with_user(self.technician_user).create(dict({
+            'equipment_id': self.caliper.id,
+            'date': self.today - relativedelta(days=2),
+            'paper_protocol': True,
+            'paper_file': self.SCAN,
+            'paper_filename': 'skan.pdf',
+            'paper_verdict': 'approved',
+        }, **values))
+
+    def _scan_attachment(self, protocol):
+        return self.env['ir.attachment'].search([
+            ('res_model', '=', 'maintenance.calibration'), ('res_id', '=', protocol.id), ('res_field', '=', 'paper_file')])
+
+    def test_paper_verdict_sets_the_result(self):
+        protocol = self._paper_protocol()
+        self.assertEqual(protocol.result, 'fit')
+        protocol.paper_verdict = 'not_approved'
+        self.assertEqual(protocol.result, 'unfit')
+        protocol.result = 'fit'
+        self.assertEqual(protocol.paper_verdict, 'approved')
+        protocol.result = 'restricted'
+        self.assertFalse(protocol.paper_verdict)
+
+    def test_paper_verdict_does_not_change_a_typed_protocol(self):
+        protocol = self._filled_protocol()
+        protocol.write({'result': 'restricted', 'restriction_note': 'Only up to 100 mm', 'paper_verdict': False})
+        self.assertEqual(protocol.result, 'restricted')
+
+    def test_paper_protocol_needs_the_scan_and_a_verdict(self):
+        protocol = self._paper_protocol(paper_file=False, paper_verdict=False)
+        with self.assertRaisesRegex(UserError, 'scan'):
+            protocol.action_confirm()
+        protocol.paper_file = self.SCAN
+        with self.assertRaises(UserError):
+            protocol.action_confirm()  # no verdict yet
+        protocol.result = 'restricted'
+        protocol.restriction_note = 'Only up to 100 mm'
+        with self.assertRaises(UserError):
+            protocol.action_confirm()  # a paper protocol is approved or not, never restricted
+        protocol.paper_verdict = 'approved'
+        protocol.action_confirm()
+        self.assertEqual(protocol.state, 'confirmed')
+
+    def test_approved_paper_protocol_updates_the_register(self):
+        protocol = self._paper_protocol()
+        self.assertTrue(protocol.line_ids)
+        self.assertEqual(protocol.suggested_result, 'incomplete')
+        self.assertFalse(protocol.temperature)
+        protocol.action_confirm()
+        self.assertRegex(protocol.name, r'^WW \d{2}/\d{2}$')
+        self.assertEqual(protocol.authorization_id, self.authorization)
+        self._approve(protocol)
+        self.assertEqual(protocol.state, 'approved')
+        self.assertEqual(self.caliper.last_calibration_date, protocol.date)
+        self.assertEqual(self.caliper.next_calibration_date, protocol.date + relativedelta(months=12))
+        self.assertEqual(self.caliper.fitness_state, 'fit')
+
+    def test_not_approved_paper_protocol_withdraws_equipment(self):
+        protocol = self._paper_protocol(paper_verdict='not_approved')
+        protocol.action_confirm()
+        self._approve(protocol)
+        self.assertEqual(protocol.result, 'unfit')
+        self.assertEqual(self.caliper.metrology_status, 'withdrawn')
+        self.assertTrue(protocol.impact_id)
+
+    def test_paper_protocol_still_needs_authorization_and_valid_standards(self):
+        with self.assertRaisesRegex(UserError, 'F-07-02'):
+            self._paper_protocol(performer_id=self.holder.id).action_confirm()
+        protocol = self._paper_protocol()
+        self.gauge_blocks.next_calibration_date = protocol.date - relativedelta(days=1)
+        with self.assertRaisesRegex(UserError, self.gauge_blocks.registration_number):
+            protocol.action_confirm()
+
+    def test_paper_scan_is_kept_once_confirmed(self):
+        draft = self._paper_protocol()
+        self._scan_attachment(draft).unlink()  # a draft can still change its scan
+        protocol = self._paper_protocol()
+        protocol.action_confirm()
+        with self.assertRaises(UserError):
+            protocol.paper_file = base64.b64encode(b'another scan')
+        with self.assertRaises(UserError):
+            self._scan_attachment(protocol).unlink()
+        protocol.with_user(self.manager_user).action_reject('wrong page scanned')
+        protocol.paper_file = base64.b64encode(b'the right page')
+
+    def test_external_calibration_cannot_be_a_paper_protocol(self):
+        with self.assertRaises(ValidationError):
+            self.env['maintenance.calibration'].create({'equipment_id': self.ring.id, 'paper_protocol': True})

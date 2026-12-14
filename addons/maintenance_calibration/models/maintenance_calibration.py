@@ -3,7 +3,7 @@
 from dateutil.relativedelta import relativedelta
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tools import format_date
 
 from .calibration_engine import dial_aggregates, suggested_result
@@ -27,6 +27,12 @@ RESULTS = [
     ('unfit', 'Withdrawn from Use'),
 ]
 AGGREGATE_RESULTS = [('pass', 'Pass'), ('fail', 'Fail'), ('incomplete', 'Incomplete')]
+# A paper protocol is only marked approved or not: each choice stands for one verdict.
+PAPER_VERDICTS = [
+    ('approved', 'Approved (fit for use)'),
+    ('not_approved', 'Not Approved (withdrawn from use)'),
+]
+PAPER_VERDICT_RESULTS = {'approved': 'fit', 'not_approved': 'unfit'}
 # A protocol is frozen once it leaves the draft: only these fields can still change.
 WRITABLE_WHEN_CONFIRMED = {'certificate_accepted'}
 WRITABLE_ALWAYS = {'protocol_attachment_id', 'message_main_attachment_id', 'impact_id'}
@@ -96,6 +102,15 @@ class MaintenanceCalibration(models.Model):
     result = fields.Selection(RESULTS, string='Verdict', tracking=True, copy=False)
     restriction_note = fields.Char('Restriction', copy=False)
     note = fields.Html()
+    # Paper protocol: filled in by hand away from the PC; the scan replaces the typed readings.
+    paper_protocol = fields.Boolean(
+        'Paper Protocol', copy=False, tracking=True,
+        help="The calibration was recorded on paper: attach its scan and mark it approved or not, "
+             "instead of typing the readings.")
+    paper_file = fields.Binary('Scan', attachment=True, copy=False)
+    paper_filename = fields.Char(copy=False)
+    paper_verdict = fields.Selection(
+        PAPER_VERDICTS, string='Paper Verdict', compute='_compute_paper_verdict', inverse='_inverse_paper_verdict')
     impact_id = fields.Many2one('maintenance.calibration.impact', string='Impact Assessment', copy=False, readonly=True)
     protocol_attachment_id = fields.Many2one(
         'ir.attachment', string='Archived Protocol', copy=False, readonly=True,
@@ -190,6 +205,25 @@ class MaintenanceCalibration(models.Model):
                                               calibration.local_result) if result]
             calibration.suggested_result = suggested_result(results)
 
+    @api.depends('result')
+    def _compute_paper_verdict(self):
+        verdicts = {result: verdict for verdict, result in PAPER_VERDICT_RESULTS.items()}
+        for calibration in self:
+            calibration.paper_verdict = verdicts.get(calibration.result, False)
+
+    def _inverse_paper_verdict(self):
+        # The form may send a recomputed (empty) paper verdict for a typed protocol: only a choice made
+        # on a paper protocol sets the verdict, so a restricted result is never cleared by it.
+        for calibration in self:
+            if calibration.paper_protocol and calibration.paper_verdict:
+                calibration.result = PAPER_VERDICT_RESULTS[calibration.paper_verdict]
+
+    @api.constrains('paper_protocol', 'calibration_type')
+    def _check_paper_protocol(self):
+        if any(calibration.paper_protocol and calibration.calibration_type == 'external' for calibration in self):
+            raise ValidationError(_(
+                "An external calibration cannot be a paper protocol: attach the laboratory certificate instead."))
+
     # ------------------------------------------------------------
     # CRUD
     # ------------------------------------------------------------
@@ -282,7 +316,13 @@ class MaintenanceCalibration(models.Model):
             if not self.certificate_number or not self.certificate_file:
                 problems.append(_("enter the certificate number and attach the certificate"))
             return problems
-        if self.suggested_result == 'incomplete':
+        if self.paper_protocol:
+            # The readings and the conditions are on the paper: only its scan and verdict are checked.
+            if not self.paper_file:
+                problems.append(_("attach the scan of the paper protocol"))
+            if self.result and self.result not in PAPER_VERDICT_RESULTS.values():
+                problems.append(_("mark the paper protocol approved or not approved"))
+        elif self.suggested_result == 'incomplete':
             missing = self.line_ids.filtered(lambda line: line.result == 'incomplete')
             problems.append(_("complete the readings and checks: %(lines)s",
                               lines=', '.join(line._get_title() for line in missing) or _("dial indicator summary")))
@@ -296,13 +336,13 @@ class MaintenanceCalibration(models.Model):
                 employee=self.performer_id.name or _("The performer"), instruction=self.instruction_id.code,
                 date=format_date(self.env, self.date)))
         tolerance = self.instruction_id.temp_tolerance
-        if tolerance:
+        if tolerance and not self.paper_protocol:
             if not self.temperature:
                 problems.append(_("record the temperature"))
             elif abs(self.temperature - 20.0) > tolerance + 1e-9:
                 problems.append(_("the temperature %(temperature)s °C is outside 20 ± %(tolerance)s °C required by %(instruction)s",
                                   temperature=self.temperature, tolerance=tolerance, instruction=self.instruction_id.code))
-        if self.instruction_id.humidity_required and not self.humidity:
+        if self.instruction_id.humidity_required and not self.humidity and not self.paper_protocol:
             problems.append(_("record the humidity"))
         if not self._get_all_standards():
             problems.append(_("select the standards used"))
@@ -367,7 +407,12 @@ class MaintenanceCalibration(models.Model):
     # ------------------------------------------------------------
 
     def _get_report_lang(self):
-        return self.company_id.partner_id.lang or self.env.lang
+        return (self.company_id or self.env.company)._get_calibration_report_lang()
+
+    def _get_report_tz(self):
+        """ Time zone of the times printed on the protocol: the archiving job runs without a user, which
+        would print them in UTC. """
+        return self.approver_id.tz or self.company_id.partner_id.tz or self.env.user.tz or 'Europe/Warsaw'
 
     def _protocol_attachment_name(self):
         """ Name of the archived PDF; False while the protocol can still change, so that
@@ -383,7 +428,9 @@ class MaintenanceCalibration(models.Model):
         protocols = self.search([('state', '=', 'approved'), ('protocol_attachment_id', '=', False)])
         Report = self.env['ir.actions.report']
         for protocol in protocols[:batch_size]:
-            pdf, _format = Report.with_context(report_pdf_no_attachment=True, lang=protocol._get_report_lang())._render_qweb_pdf(
+            pdf, _format = Report.with_context(
+                report_pdf_no_attachment=True, lang=protocol._get_report_lang(), tz=protocol._get_report_tz(),
+            )._render_qweb_pdf(
                 'maintenance_calibration.action_report_calibration_protocol', protocol.ids)
             attachment = self.env['ir.attachment'].sudo().create({
                 'name': protocol._protocol_attachment_name(),

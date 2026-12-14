@@ -14,6 +14,7 @@
                 <field name="instruction_id" optional="hide"/>
                 <field name="performer_id" widget="many2one_avatar_employee" optional="show"/>
                 <field name="batch_ref" optional="hide"/>
+                <field name="paper_protocol" optional="hide"/>
                 <field name="result" widget="badge" decoration-success="result == 'fit'"
                     decoration-warning="result == 'restricted'" decoration-danger="result == 'unfit'"/>
                 <field name="next_date" optional="show"/>
@@ -40,6 +41,7 @@
                 <separator/>
                 <filter string="Withdrawn" name="unfit" domain="[('result', '=', 'unfit')]"/>
                 <filter string="At Laboratory" name="at_lab" domain="[('state', '=', 'at_lab')]"/>
+                <filter string="Paper Protocols" name="paper_protocol" domain="[('paper_protocol', '=', True)]"/>
                 <separator/>
                 <filter string="Date" name="filter_date" date="date"/>
                 <group>
@@ -71,7 +73,7 @@
                         invisible="state != 'approved'" context="{'default_action': 'revoke'}"
                         groups="maintenance_calibration.group_calibration_manager"/>
                     <button name="action_reload_lines" type="object" string="Reload Points"
-                        invisible="state != 'draft' or calibration_type == 'external'"
+                        invisible="state != 'draft' or calibration_type == 'external' or paper_protocol"
                         confirm="The points are recreated from the work instruction and the readings are cleared. Continue?"/>
                     <button name="%(action_calibration_reason_wizard)d" type="action" string="Cancel"
                         invisible="state in ('approved', 'revoked', 'cancelled')" context="{'default_action': 'cancel'}"/>
@@ -110,27 +112,35 @@
                             <field name="next_date" readonly="state not in ('draft', 'at_lab')"/>
                             <field name="performer_id" readonly="state not in ('draft', 'at_lab')"
                                 invisible="calibration_type == 'external'"/>
+                            <field name="paper_protocol" widget="boolean_toggle" readonly="state != 'draft'"
+                                invisible="calibration_type == 'external'"/>
                             <field name="instruction_id" readonly="state != 'draft'"
                                 invisible="calibration_type == 'external'" options="{'no_create': True}"/>
                             <field name="place" readonly="state not in ('draft', 'at_lab')"/>
                             <field name="batch_ref" readonly="state != 'draft'"/>
                             <field name="company_id" groups="base.group_multi_company" readonly="1"/>
                         </group>
-                        <group string="Conditions" name="conditions" invisible="calibration_type != 'internal'">
+                        <group string="Conditions" name="conditions" invisible="calibration_type != 'internal' or paper_protocol">
                             <field name="temperature" readonly="state != 'draft'"/>
                             <field name="humidity" readonly="state != 'draft'"/>
                             <field name="stabilized" readonly="state != 'draft'"/>
                         </group>
                         <group string="Verdict" name="verdict">
-                            <field name="suggested_result" widget="badge" invisible="calibration_type == 'external'"
+                            <field name="suggested_result" widget="badge" invisible="calibration_type == 'external' or paper_protocol"
                                 decoration-success="suggested_result == 'fit'" decoration-danger="suggested_result == 'unfit'"/>
-                            <field name="result" widget="radio" readonly="state not in ('draft', 'at_lab')"/>
+                            <field name="result" widget="radio" readonly="state not in ('draft', 'at_lab')"
+                                invisible="paper_protocol"/>
+                            <field name="paper_file" filename="paper_filename" invisible="not paper_protocol"
+                                readonly="state != 'draft'"/>
+                            <field name="paper_filename" invisible="1"/>
+                            <field name="paper_verdict" widget="radio" invisible="not paper_protocol"
+                                readonly="state != 'draft'"/>
                             <field name="restriction_note" invisible="result != 'restricted'"
                                 readonly="state not in ('draft', 'at_lab')" required="result == 'restricted'"/>
                         </group>
                     </group>
                     <notebook>
-                        <page string="Results" name="results" invisible="calibration_type == 'external'">
+                        <page string="Results" name="results" invisible="calibration_type == 'external' or paper_protocol">
                             <field name="line_ids" readonly="state != 'draft'">
                                 <list editable="bottom" decoration-success="result == 'pass'" decoration-danger="result == 'fail'">
                                     <field name="sequence" widget="handle"/>

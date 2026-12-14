@@ -1,9 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Every calibration document prints in Polish (``_get_calibration_report_lang``) whoever prints
+         it: each report action renders a "_print" wrapper that calls the document with ``t-lang``. -->
+    <template id="report_metrology_register_print">
+        <t t-set="lang" t-value="(docs[:1].company_id or env.company)._get_calibration_report_lang()"/>
+        <t t-call="maintenance_calibration.report_metrology_register" t-lang="lang"/>
+    </template>
+
+    <template id="report_calibration_labels_print">
+        <t t-set="lang" t-value="(docs[:1].company_id or env.company)._get_calibration_report_lang()"/>
+        <t t-call="maintenance_calibration.report_calibration_labels" t-lang="lang"/>
+    </template>
+
+    <template id="report_calibration_labels_sheet_print">
+        <t t-set="lang" t-value="(docs[:1].company_id or env.company)._get_calibration_report_lang()"/>
+        <t t-call="maintenance_calibration.report_calibration_labels_sheet" t-lang="lang"/>
+    </template>
+
+    <template id="report_calibration_collection_print">
+        <t t-set="lang" t-value="(docs[:1].company_id or env.company)._get_calibration_report_lang()"/>
+        <t t-call="maintenance_calibration.report_calibration_collection" t-lang="lang"/>
+    </template>
+
     <!-- F-07-01: the register, printed from any selection of equipment. -->
     <template id="report_metrology_register">
         <t t-call="web.html_container">
-            <t t-set="lang" t-value="docs[:1].company_id.partner_id.lang or env.lang"/>
             <t t-set="o" t-value="docs[:1].with_context(lang=lang)"/>
             <t t-set="items" t-value="docs.with_context(lang=lang).sorted('registration_number')"/>
             <t t-call="web.external_layout">
@@ -88,7 +109,6 @@
 
     <!-- web.basic_layout: without an "article" wrapper the PDF body would lose the report styles. -->
     <template id="report_calibration_labels">
-        <t t-set="lang" t-value="docs[:1].company_id.partner_id.lang or env.lang"/>
         <t t-set="o" t-value="docs[:1].with_context(lang=lang)"/>
         <t t-call="web.basic_layout">
             <t t-foreach="docs.with_context(lang=lang)" t-as="equipment">
@@ -101,7 +121,6 @@
 
     <template id="report_calibration_labels_sheet">
         <t t-set="company" t-value="docs[:1].company_id or env.company"/>
-        <t t-set="lang" t-value="company.partner_id.lang or env.lang"/>
         <t t-set="o" t-value="docs[:1].with_context(lang=lang)"/>
         <t t-set="label_style" t-value="'width: %smm; height: %smm;' % (company.calibration_label_width, company.calibration_label_height)"/>
         <t t-call="web.basic_layout">
@@ -116,7 +135,6 @@
     <!-- What to collect from whom before a calibration session. -->
     <template id="report_calibration_collection">
         <t t-call="web.html_container">
-            <t t-set="lang" t-value="docs[:1].company_id.partner_id.lang or env.lang"/>
             <t t-set="o" t-value="docs[:1].with_context(lang=lang)"/>
             <t t-call="web.external_layout">
                 <div class="page o_calibration_report">
@@ -233,7 +251,7 @@
     <template id="report_calibration_authorization">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
-                <t t-set="lang" t-value="o.company_id.partner_id.lang or env.lang"/>
+                <t t-set="lang" t-value="o.company_id._get_calibration_report_lang()"/>
                 <t t-call="maintenance_calibration.report_calibration_authorization_document" t-lang="lang"/>
             </t>
         </t>
@@ -273,7 +291,7 @@
     <template id="report_calibration_impact">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
-                <t t-set="lang" t-value="o.company_id.partner_id.lang or env.lang"/>
+                <t t-set="lang" t-value="o.company_id._get_calibration_report_lang()"/>
                 <t t-call="maintenance_calibration.report_calibration_impact_document" t-lang="lang"/>
             </t>
         </t>

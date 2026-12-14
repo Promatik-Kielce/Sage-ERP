@@ -382,6 +382,16 @@ msgid "Allow Self-Approval"
 msgstr "Zezwalaj na samodzielne zatwierdzanie"
 
 #. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid ""
+"An external calibration cannot be a paper protocol: attach the laboratory "
+"certificate instead."
+msgstr ""
+"Wzorcowanie zewnętrzne nie może być protokołem papierowym: zamiast tego "
+"załącz świadectwo z laboratorium."
+
+#. module: maintenance_calibration
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
 msgid "Approval"
 msgstr "Zatwierdzenie"
@@ -403,6 +413,11 @@ msgstr "Zatwierdź"
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
 msgid "Approved"
 msgstr "Zatwierdzony"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__paper_verdict__approved
+msgid "Approved (fit for use)"
+msgstr "Zatwierdzony (dopuszczony do użytkowania)"
 
 #. module: maintenance_calibration
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__approver_id
@@ -1952,6 +1967,12 @@ msgstr ""
 "chyba że je tu zmienisz."
 
 #. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_calendar_event_id
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Następna Czynność wydarzenia w kalendarzu"
+
+#. module: maintenance_calibration
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__activity_date_deadline
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__activity_date_deadline
 msgid "Next Activity Deadline"
@@ -2045,6 +2066,11 @@ msgstr "Wymiar nominalny przyrządu"
 #: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__result__na
 msgid "Not Applicable"
 msgstr "Nie dotyczy"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration__paper_verdict__not_approved
+msgid "Not Approved (withdrawn from use)"
+msgstr "Niezatwierdzony (wycofany z użytku)"
 
 #. module: maintenance_calibration
 #: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_line__visual_ok__nok
@@ -2216,6 +2242,26 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
 msgid "PERIODIC CHECK OF AN INDICATOR TOOL"
 msgstr "PRZEGLĄD OKRESOWY NARZĘDZIA WSKAŹNIKOWEGO"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__paper_filename
+msgid "Paper Filename"
+msgstr "Nazwa pliku skanu"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__paper_protocol
+msgid "Paper Protocol"
+msgstr "Protokół papierowy"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_search
+msgid "Paper Protocols"
+msgstr "Protokoły papierowe"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__paper_verdict
+msgid "Paper Verdict"
+msgstr "Orzeczenie końcowe"
 
 #. module: maintenance_calibration
 #: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration_instruction_limit__per_mm_um
@@ -2420,6 +2466,13 @@ msgstr "Początek zakresu + wartość"
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_equipment__range_max
 msgid "Range To (mm)"
 msgstr "Zakres do (mm)"
+
+#. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__rating_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_authorization__rating_ids
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_impact__rating_ids
+msgid "Ratings"
+msgstr "Oceny"
 
 #. module: maintenance_calibration
 #: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_impact__decision__reinspection
@@ -2639,6 +2692,15 @@ msgid "Results"
 msgstr "Wyniki wzorcowania"
 
 #. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid ""
+"Results are recorded on the paper protocol; its scan is kept with this "
+"record in the ERP system."
+msgstr ""
+"Wyniki wzorcowania zapisano w protokole papierowym; jego skan jest "
+"przechowywany w systemie ERP przy tym protokole."
+
+#. module: maintenance_calibration
 #: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_reason_wizard__action__reject
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.maintenance_calibration_view_form
 msgid "Return for Correction"
@@ -2719,6 +2781,11 @@ msgid "SMS Delivery error"
 msgstr "Błąd dostarczenia wiadomości SMS"
 
 #. module: maintenance_calibration
+#: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__paper_file
+msgid "Scan"
+msgstr "Skan protokołu"
+
+#. module: maintenance_calibration
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__scheme
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_instruction__scheme
 msgid "Scheme"
@@ -2730,6 +2797,11 @@ msgstr "Schemat"
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration_line__section
 msgid "Section"
 msgstr "Rodzaj pomiaru"
+
+#. module: maintenance_calibration
+#: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_protocol_document
+msgid "See the paper protocol."
+msgstr "Zob. protokół papierowy."
 
 #. module: maintenance_calibration
 #: model:ir.model.fields,field_description:maintenance_calibration.field_maintenance_calibration__self_approved
@@ -2966,6 +3038,15 @@ msgstr ""
 " ponownego wzorcowania (P-07-01 §6)."
 
 #. module: maintenance_calibration
+#: model:ir.model.fields,help:maintenance_calibration.field_maintenance_calibration__paper_protocol
+msgid ""
+"The calibration was recorded on paper: attach its scan and mark it approved "
+"or not, instead of typing the readings."
+msgstr ""
+"Wzorcowanie zapisano na papierze: zamiast wpisywać odczyty, załącz skan "
+"protokołu i zaznacz, czy został zatwierdzony."
+
+#. module: maintenance_calibration
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
 msgid ""
 "The employee performed a calibration of each group marked above under the supervision of the trainer,\n"
@@ -3025,6 +3106,13 @@ msgid ""
 msgstr ""
 "Wyniki świadectwa spełniają wymagania dla tego wyposażenia (ISO 9001 "
 "§7.1.5.2)."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/ir_attachment.py:0
+msgid "The scan of a confirmed paper protocol cannot be deleted (P-07-01 §5)."
+msgstr ""
+"Nie można usunąć skanu potwierdzonego protokołu papierowego (P-07-01 §5)."
 
 #. module: maintenance_calibration
 #: model_terms:ir.ui.view,arch_db:maintenance_calibration.report_calibration_authorization_document
@@ -3342,6 +3430,12 @@ msgstr "jest w laboratorium wzorcującym"
 
 #. module: maintenance_calibration
 #. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "attach the scan of the paper protocol"
+msgstr "załącz skan protokołu papierowego"
+
+#. module: maintenance_calibration
+#. odoo-python
 #: code:addons/maintenance_calibration/models/maintenance_equipment.py:0
 msgid "calibration expired on %(date)s"
 msgstr "ważność wzorcowania upłynęła %(date)s"
@@ -3405,6 +3499,12 @@ msgstr ""
 " pomiarowych (F-07-03), aktualizacji Rejestru Wyposażenia Pomiarowego "
 "(F-07-01) oraz oznaczania statusu zdatności wyposażenia w zakresie grup "
 "przyrządów zaznaczonych znakiem „X” w punkcie 4 niniejszego dokumentu."
+
+#. module: maintenance_calibration
+#. odoo-python
+#: code:addons/maintenance_calibration/models/maintenance_calibration.py:0
+msgid "mark the paper protocol approved or not approved"
+msgstr "zaznacz, czy protokół papierowy został zatwierdzony"
 
 #. module: maintenance_calibration
 #: model:ir.model.fields.selection,name:maintenance_calibration.selection__maintenance_calibration_instruction__reading_unit__mm

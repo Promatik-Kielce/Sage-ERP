@@ -113,6 +113,7 @@ class TestStatusCron(CalibrationCase):
 
     def test_lead_time_setting_applies_immediately(self):
         with freeze_time('2026-11-01'):  # 70 days before the due date
+            self._cron()  # the stored status was computed on the real date
             self.assertEqual(self.caliper.metrology_status, 'valid')
             self.company.calibration_lead_days_internal = 90
             self.assertEqual(self.caliper.metrology_status, 'due_soon')

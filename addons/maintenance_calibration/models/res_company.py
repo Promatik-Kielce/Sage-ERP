@@ -21,3 +21,9 @@ class ResCompany(models.Model):
     calibration_responsible_id = fields.Many2one(
         'res.users', string='Calibration Responsible',
         help="Receives the calibration reminders of equipment without a technician.")
+
+    def _get_calibration_report_lang(self):
+        """ Language of every printed calibration document: the QMS forms (F-07-01..03, labels) are
+        Polish documents, so they print in Polish whoever prints them; the company's language is only
+        a fallback for a database without Polish. """
+        return self.env['res.lang']._get_code('pl_PL') or self.partner_id.lang or self.env.lang

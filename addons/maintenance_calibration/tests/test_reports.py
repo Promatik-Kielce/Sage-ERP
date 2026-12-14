@@ -1,5 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
+import base64
 from datetime import date
 from unittest.mock import patch
 
@@ -57,6 +58,11 @@ class TestReports(CalibrationCase):
         html, _format = self.env['ir.actions.report']._render_qweb_html(report_xmlid, records.ids)
         return html.decode()
 
+    def _label(self, model, field, value):
+        """ A selection label as printed: in the language of the calibration documents. """
+        records = self.env[model].with_context(lang=self.company._get_calibration_report_lang())
+        return dict(records._fields[field]._description_selection(records.env))[value]
+
     def test_protocol(self):
         html = self._html('maintenance_calibration.action_report_calibration_protocol', self.protocol)
         for expected in (self.protocol.name, self.caliper.registration_number, 'SN-RPT-1', 'IS-MW-01',
@@ -64,6 +70,25 @@ class TestReports(CalibrationCase):
                          'Daniel Calibrator', 'Calib Manager', '150,004', 'F-07-03'):
             self.assertIn(expected, html)
         self.assertIn('o_calibration_verdict_selected', html)
+
+    def test_protocol_prints_results_table(self):
+        self.assertIn('o_calibration_results', self._html('maintenance_calibration.action_report_calibration_protocol', self.protocol))
+
+    def test_paper_protocol_points_to_its_scan(self):
+        protocol = self.env['maintenance.calibration'].with_user(self.technician_user).create({
+            'equipment_id': self.caliper.id, 'paper_protocol': True, 'paper_verdict': 'approved',
+            'paper_file': base64.b64encode(b'%PDF-1.4 scan'), 'paper_filename': 'skan-suwmiarki.pdf',
+        })
+        protocol.action_confirm()
+        html = self._html('maintenance_calibration.action_report_calibration_protocol', protocol)
+        self.assertIn('o_calibration_paper_note', html)
+        self.assertIn('skan-suwmiarki.pdf', html)
+        self.assertNotIn('o_calibration_results', html)
+        self.assertIn('o_calibration_verdict_selected', html)
+        # The worksheet of the same protocol is still the blank form to fill in by hand.
+        worksheet = self._html('maintenance_calibration.action_report_calibration_worksheet', protocol)
+        self.assertIn('o_calibration_reading_blank', worksheet)
+        self.assertNotIn('o_calibration_paper_note', worksheet)
 
     def test_worksheet_lists_points_without_readings(self):
         draft = self.env['maintenance.calibration'].create({'equipment_id': self.caliper.id})
@@ -98,7 +123,9 @@ class TestReports(CalibrationCase):
     def test_register(self):
         html = self._html('maintenance_calibration.action_report_metrology_register', self.caliper | self.gauge_blocks)
         for expected in ('F-07-01', self.caliper.registration_number, self.gauge_blocks.registration_number,
-                         'INSIZE', 'WS/1216/2026/12', 'Michał Holder', 'Reference Standard', 'Subject to Calibration'):
+                         'INSIZE', 'WS/1216/2026/12', 'Michał Holder',
+                         self._label('maintenance.equipment', 'supervision_category', 'reference'),
+                         self._label('maintenance.equipment', 'supervision_category', 'controlled')):
             self.assertIn(expected, html)
 
     def test_register_rows_keep_all_columns_when_values_are_empty(self):
@@ -141,3 +168,45 @@ class TestReports(CalibrationCase):
         html = self._html('maintenance_calibration.action_report_calibration_impact', impact)
         self.assertIn(impact.name, html)
         self.assertIn('Fell from the bench', html)
+
+
+@tagged('post_install', '-at_install', 'maintenance_calibration')
+class TestReportsPolish(TestReports):
+    """ The same documents with Polish installed: every one of them prints in Polish, also for a user
+    working in English. """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env['res.lang']._activate_lang('pl_PL')
+        cls.env['ir.module.module']._load_module_terms(['maintenance_equipment_catalog', 'maintenance_calibration'], ['pl_PL'])
+
+    def test_documents_print_in_polish_for_an_english_user(self):
+        self.assertEqual(self.company._get_calibration_report_lang(), 'pl_PL')
+        tape = self.env['maintenance.equipment'].create({
+            'name': 'Miara', 'category_id': self.env.ref('maintenance_calibration.equipment_category_workshop').id})
+        self._register(tape)
+        Report = self.env['ir.actions.report'].with_context(lang='en_US')
+        impact = self.caliper._open_impact_assessment('dropped', description='Upadek ze stołu')
+        expected = {
+            'action_report_calibration_protocol': (self.protocol, ['PROTOKÓŁ WEWNĘTRZNEGO WZORCOWANIA', 'Wyniki wzorcowania']),
+            'action_report_calibration_worksheet': (self.protocol, ['PROTOKÓŁ WEWNĘTRZNEGO WZORCOWANIA']),
+            'action_report_metrology_register': (self.caliper | self.gauge_blocks, ['REJESTR WYPOSAŻENIA', 'Wzorzec odniesienia']),
+            'action_report_calibration_labels': (self.caliper, ['Ważne do']),
+            'action_report_calibration_labels_sheet': (self.caliper | tape, ['Ważne do']),
+            'action_report_calibration_collection': (self.caliper, ['WYKAZ PRZYRZĄDÓW DO ODEBRANIA']),
+            'action_report_calibration_impact': (impact, ['OCENA WPŁYWU']),
+        }
+        for report, (records, markers) in expected.items():
+            with self.subTest(report=report):
+                html = Report._render_qweb_html('maintenance_calibration.' + report, records.ids)[0].decode()
+                for marker in markers:
+                    self.assertIn(marker, html)
+                self.assertNotIn('Valid until', html)
+
+    def test_point_titles_use_a_decimal_comma(self):
+        draft = self.env['maintenance.calibration'].create({'equipment_id': self.caliper.id})
+        line = draft.line_ids.filtered(lambda line: line.line_type == 'measure')[:1]
+        line.write({'label': False, 'nominal': 0.5})
+        self.assertIn('0,5 mm', line.with_context(lang='pl_PL')._get_title())
+        self.assertIn('0.5 mm', line.with_context(lang='en_US')._get_title())

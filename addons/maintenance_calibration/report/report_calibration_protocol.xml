@@ -11,6 +11,9 @@
         <t t-call="web.external_layout">
             <t t-set="o" t-value="o.with_context(lang=lang)"/>
             <t t-set="performer" t-value="o.sudo().performer_id"/>
+            <!-- A paper protocol keeps its readings on the scanned paper, not in the system. -->
+            <t t-set="paper" t-value="o.paper_protocol and not worksheet"/>
+            <t t-set="decimal_point" t-value="env['res.lang']._get_data(code=lang or 'en_US').decimal_point or '.'"/>
             <div class="page o_calibration_report">
                 <div t-if="o.state == 'revoked'" class="o_calibration_watermark">REVOKED</div>
                 <h4 class="text-center mb-0">
@@ -48,9 +51,10 @@
                         <th>Place</th>
                         <td t-out="o.place or ''"/>
                         <th>Conditions</th>
-                        <td>
+                        <td t-if="paper">See the paper protocol.</td>
+                        <td t-else="">
                             Temperature: <span t-if="o.temperature and not worksheet" t-field="o.temperature"/><t t-else="">.........</t> °C
-                            <t t-if="o.instruction_id.temp_tolerance">(required 20 ± <t t-out="'%g' % o.instruction_id.temp_tolerance"/> °C)</t>
+                            <t t-if="o.instruction_id.temp_tolerance">(required 20 ± <t t-out="('%g' % o.instruction_id.temp_tolerance).replace('.', decimal_point)"/> °C)</t>
                             <t t-if="o.instruction_id.humidity_required">· Humidity: <span t-if="o.humidity and not worksheet" t-field="o.humidity"/><t t-else="">.........</t> %</t>
                         </td>
                     </tr>
@@ -73,10 +77,17 @@
                     </tr>
                 </table>
 
-                <t t-if="o.line_ids">
+                <t t-if="paper">
+                    <h5 class="mt-3">Results</h5>
+                    <p class="o_calibration_paper_note">
+                        Results are recorded on the paper protocol; its scan is kept with this record in the ERP system.
+                        <span t-if="o.paper_filename" class="text-muted">(<t t-out="o.paper_filename"/>)</span>
+                    </p>
+                </t>
+                <t t-elif="o.line_ids">
                     <h5 class="mt-3">Results</h5>
                     <t t-set="readings_count" t-value="o.max_readings"/>
-                    <table class="table table-sm table-bordered o_calibration_table">
+                    <table class="table table-sm table-bordered o_calibration_table o_calibration_results">
                         <thead>
                             <tr>
                                 <th>Pos.</th>
