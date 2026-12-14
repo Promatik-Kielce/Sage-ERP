@@ -131,7 +131,10 @@ class MaintenanceCalibrationLine(models.Model):
         section = dict(self._fields['section']._description_selection(self.env)).get(self.section, '')
         if self.label:
             return self.label
-        return '%s %g mm' % (section, self.nominal) if self.line_type == 'measure' else section
+        if self.line_type != 'measure':
+            return section
+        decimal_point = self.env['res.lang']._get_data(code=self.env.lang or 'en_US').decimal_point or '.'
+        return '%s %s mm' % (section, ('%g' % self.nominal).replace('.', decimal_point))
 
     def _get_report_values(self):
         """ Texts of this line for the printed protocol, in the language of the environment. """

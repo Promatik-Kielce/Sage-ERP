@@ -28,8 +28,8 @@
         <field name="name">Register (F-07-01)</field>
         <field name="model">maintenance.equipment</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">maintenance_calibration.report_metrology_register</field>
-        <field name="report_file">maintenance_calibration.report_metrology_register</field>
+        <field name="report_name">maintenance_calibration.report_metrology_register_print</field>
+        <field name="report_file">maintenance_calibration.report_metrology_register_print</field>
         <field name="print_report_name">'F-07-01 Register'</field>
         <field name="paperformat_id" ref="paperformat_calibration_landscape"/>
         <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
@@ -39,8 +39,8 @@
         <field name="name">Status Labels (label printer)</field>
         <field name="model">maintenance.equipment</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">maintenance_calibration.report_calibration_labels</field>
-        <field name="report_file">maintenance_calibration.report_calibration_labels</field>
+        <field name="report_name">maintenance_calibration.report_calibration_labels_print</field>
+        <field name="report_file">maintenance_calibration.report_calibration_labels_print</field>
         <field name="print_report_name">'Labels'</field>
         <field name="paperformat_id" ref="paperformat_calibration_label"/>
         <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
@@ -50,8 +50,8 @@
         <field name="name">Status Labels (A4 sheet)</field>
         <field name="model">maintenance.equipment</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">maintenance_calibration.report_calibration_labels_sheet</field>
-        <field name="report_file">maintenance_calibration.report_calibration_labels_sheet</field>
+        <field name="report_name">maintenance_calibration.report_calibration_labels_sheet_print</field>
+        <field name="report_file">maintenance_calibration.report_calibration_labels_sheet_print</field>
         <field name="print_report_name">'Labels'</field>
         <field name="paperformat_id" ref="paperformat_calibration_label_sheet"/>
         <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
@@ -61,8 +61,8 @@
         <field name="name">Collection List</field>
         <field name="model">maintenance.equipment</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">maintenance_calibration.report_calibration_collection</field>
-        <field name="report_file">maintenance_calibration.report_calibration_collection</field>
+        <field name="report_name">maintenance_calibration.report_calibration_collection_print</field>
+        <field name="report_file">maintenance_calibration.report_calibration_collection_print</field>
         <field name="print_report_name">'Collection list'</field>
         <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
         <field name="binding_type">report</field>
